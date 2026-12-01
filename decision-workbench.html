@@ -77,11 +77,27 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .prompt-card small{color:#2356cd;font-size:11px}.prompt-card strong{font-size:13px}.prompt-card span{color:var(--sub);font-size:11px}
 .prompt-welcome{padding:6px 0}.prompt-welcome h3{font-size:14px;margin:0 0 8px}.prompt-welcome .prompt-grid{gap:9px}
 @media(max-width:400px){.prompt-welcome .prompt-grid{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}.org-split{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,2fr);gap:12px;align-items:start}
+.org-tree{padding:0 10px 12px}.org-tree ul{padding-left:15px;margin:3px 0;list-style:none}.org-tree>ul{padding-left:0}
+.org-tree button{width:100%;text-align:left;border-color:transparent}.org-tree button[aria-current=true]{background:#e4eeff;color:#064aca}
+.org-form label{display:grid;gap:4px;margin:0 0 11px}.org-form input[type=text]{padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.org-form fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;padding:9px}.org-form legend{font-weight:600}
+.org-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:5px;max-height:210px;overflow:auto}
+.org-checks label{display:flex;align-items:center;gap:6px;margin:0}.org-actions{display:flex;justify-content:flex-end}#organizationError{color:#b32638}#organizationNav{margin-top:18px}
+@media(max-width:850px){.org-split{grid-template-columns:1fr}}
+.org-tree-line{display:flex;align-items:center;gap:2px}.org-tree-line .tree-toggle{width:27px;flex:0 0 27px;text-align:center;padding:4px}.org-tree-line .tree-choice{padding:6px;min-width:0}
+.org-tree-line small,.org-role-choice small{margin-left:6px;color:var(--sub)}.org-role-picker{padding:0 10px 12px}
+.org-role-picker input{width:100%;min-width:0;margin:0 0 6px;padding:7px;border:1px solid var(--line);border-radius:6px}
+.org-role-choice{display:block;width:100%;text-align:left;margin:3px 0}.org-role-choice[aria-current=true]{background:#e4eeff;color:#064aca}
+.org-permissions{padding:12px 14px}.org-permissions li{margin:5px 0}.org-status{white-space:nowrap}
+.menu-assignment{display:grid;gap:12px}.menu-assignment fieldset{margin:0;padding:12px;border:1px solid var(--line);border-radius:7px}.menu-assignment legend{font-weight:600}
+.menu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.menu-actions output{margin-left:auto;color:var(--sub)}
+.role-shop-actions{margin:0 0 10px}.role-shop-actions strong{margin-right:auto}.role-shop-cell{display:inline-flex;align-items:center;gap:7px}.role-shop-cell input{margin:0}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><span class="logo">学</span>学米后台</div><div class="preview"><small>角色预览</small><div id="roles" class="controls" role="group" aria-label="角色预览"><button data-role="operator">运营</button><button data-role="lead" aria-pressed="true">运营负责人</button><button data-role="owner">老板</button></div><select id="platform" aria-label="预览业务线"><option value="amazon">亚马逊</option><option value="multi">多平台</option></select><select id="operatorPreview" aria-label="预览运营账号" hidden></select></div></div></header>
-<div class="admin-shell"><aside class="admin-sidebar"><div class="admin-nav-label">经营管理</div><nav aria-label="后台菜单">
+<div class="admin-shell"><aside class="admin-sidebar"><div class="admin-nav-label">经营管理</div><nav id="businessNav" aria-label="后台菜单">
 <a id="workNav" href="#workbench" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-4m4 4V8m4 8v-6"/></svg>经营看板</a>
 <a id="productNav" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg>产品列表</a>
 <a id="skuNav" href="#listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v14H4zM8 10h8m-8 4h6"/></svg>在售商品</a>
@@ -89,7 +105,12 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <a id="orderNav" href="#orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8m-8 4h8m-8 4h5"/></svg>订单列表</a>
 <a id="adNav" href="#ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 10 15-5v14L4 14zm3 5 2 5h3l-2-4m11-5h2"/></svg>广告表现</a>
 <a id="inventoryNav" href="#inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9l9-5 9 5v11H3zm4 11v-8h10v8m-10-4h10"/></svg>库存明细</a>
-</nav></aside><main>
+</nav>
+<div id="organizationNav"><div class="admin-nav-label">组织与权限</div><nav aria-label="组织与权限">
+<a href="#departments" data-organization-page="departments">部门管理</a>
+<a href="#users" data-organization-page="users">用户管理</a>
+<a href="#roles" data-organization-page="roles">角色管理</a>
+</nav></div></aside><main>
 <div class="page-head"><h1 id="title"></h1><div class="page-actions"><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><button id="editLayout" type="button">自定义布局</button></div></div>
 <section id="work"><div class="layout-board" id="layoutBoard"><div class="wide" id="metrics"></div>
 <div class="wide digest-grid" id="dailyDigest">
@@ -118,7 +139,38 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <section id="ads" class="panel" hidden><div id="adTable"></div></section>
 <section id="inventory" class="panel" hidden><div id="inventoryTable"></div></section>
 <section id="settlements" class="panel" hidden><div id="settlementTable"></div></section>
+<section id="organizationPage" hidden>
+  <div class="org-split" id="departmentPage" hidden>
+    <aside class="panel org-tree-panel"><div class="section-head"><h2>组织架构</h2><button type="button" data-org-action="add-dept">新增部门</button></div>
+      <div class="org-tree" id="departmentTree"></div></aside>
+    <section class="panel"><div class="section-head"><div><h2 id="departmentName"></h2><p class="note" id="departmentMeta"></p></div>
+      <div class="digest-actions"><label><input type="checkbox" id="includeChildDepartments"> 包含下级部门</label><button type="button" data-org-action="edit-dept">编辑部门</button><button type="button" data-org-action="assign-dept">分配用户</button><button type="button" data-org-action="add-user">新增成员</button></div></div><div id="departmentMembers"></div></section>
+  </div>
+  <section id="userPage" class="panel" hidden><div class="section-head"><h2>用户账号</h2><button class="primary" type="button" data-org-action="add-user">新增用户</button></div><div id="organizationUsers"></div></section>
+  <div id="rolePage" class="org-split" hidden>
+    <aside class="panel"><div class="section-head"><h2>角色</h2><button class="primary" type="button" data-org-action="add-role">新增角色</button></div>
+      <div class="org-role-picker"><input id="organizationRoleSearch" type="search" aria-label="搜索角色" placeholder="搜索角色"><div id="organizationRoles"></div></div></aside>
+    <section class="panel"><div class="section-head"><h2 id="organizationRoleTitle"></h2><button type="button" data-org-action="edit-current-role">编辑角色</button></div>
+      <nav id="organizationRoleTabs" class="sku-tabs" aria-label="角色详情">
+        <button type="button" data-role-tab="users">角色用户</button><button type="button" data-role-tab="features">功能权限</button>
+        <button type="button" data-role-tab="data">数据权限</button>
+      </nav>
+      <div id="organizationRoleUsers"><div class="sku-toolbar"><button type="button" data-org-action="assign-role">分配用户</button></div><div id="organizationRoleMembers"></div></div>
+      <div class="org-permissions" id="organizationRolePermissions" hidden></div>
+    </section>
+  </div>
+</section>
 </main></div>
+<dialog id="organizationDialog" aria-labelledby="organizationDialogTitle">
+  <div class="dialog-head"><h2 id="organizationDialogTitle"></h2><form method="dialog"><button>关闭</button></form></div>
+  <form id="organizationForm" class="dialog-body org-form"><div id="organizationFields"></div>
+    <p id="organizationError" role="alert"></p><div class="org-actions"><button class="primary" type="submit">保存</button></div>
+  </form>
+</dialog>
+<dialog id="organizationAccessDialog" aria-labelledby="organizationAccessTitle">
+  <div class="dialog-head"><h2 id="organizationAccessTitle"></h2><form method="dialog"><button>关闭</button></form></div>
+  <div class="dialog-body"><div id="organizationAccessTable"></div></div>
+</dialog>
 <dialog id="recordDialog" aria-labelledby="recordTitle">
   <div class="dialog-head"><h2 id="recordTitle"></h2><form method="dialog"><button>关闭</button></form></div>
   <div id="recordBody" class="dialog-body"></div>
@@ -172,7 +224,7 @@ const profiles = {
   multi:{title:'运营工作台',intro:'查看需要处理的 SKU、影响和待核实事项。',scope:['Walmart','TikTok Shop'],user:'运营D',peer:'运营E'},
   lead_amazon:{title:'团队经营工作台',intro:'跟进异常并协调处理人和下一步。',scope:['Amazon'],user:'陈晨',peer:'刘宁'},
   lead_multi:{title:'团队经营工作台',intro:'跟进异常并协调处理人和下一步。',scope:['Walmart','TikTok Shop'],user:'沈青',peer:'王凯'},
-  owner:{title:'公司经营工作台',intro:'查看影响经营结果的重点事项和待协调决策。',scope:['Amazon','Walmart','TikTok Shop'],user:'周宁',peer:'李青'}
+  owner:{title:'公司经营工作台',intro:'查看影响经营结果的重点事项和待协调决策。',scope:['Amazon','Walmart','TikTok Shop'],user:'胡总',peer:'李青'}
 };
 const cases = [
   {id:'stock-cup',type:'stock',sku:'CUP-001',name:'便携式咖啡杯',title:'补货前供货不足',owner:'林晨',due:'11-19 12:00',eta:5,stock:150,channels:[{name:'Amazon',rate:30,now:11900,before:11200},{name:'Walmart',rate:15,now:6900,before:6300}]},
@@ -210,25 +262,37 @@ const sum = (list,key) => list.reduce((total,row)=>total+row[key],0);
 const freshState = () => ({role:'lead_amazon',peer:false,version:1,forecastStock:150,filter:'all',page:'work',active:null,tasks:new Set(),cache:new Map(),pending:new Map(),calls:0,hits:0,joined:0,queries:0});
 let state=freshState();
 const profile = () => profiles[state.role];
-const viewer = () => state.operatorPreview|| (state.peer?profile().peer:profile().user);
-const visibleChannels = issue => issue.channels.filter(row=>profile().scope.includes(row.name));
-const canSeePool = issue => visibleChannels(issue).length===issue.channels.length;
+const viewer = () => state.accountPreview||(state.peer?profile().peer:profile().user);
+function visibleChannels(issue){
+  if(issue.store)return issue.channels.filter(row=>canSeeStore({channel:row.name,store:issue.store}));
+  return issue.channels.flatMap(row=>{
+    const items=storeProducts.filter(item=>item.product.sku===issue.sku&&item.channel===row.name&&canSeeStore(item));
+    return items.length?[{...row,now:sum(items,'now'),before:sum(items,'before'),
+      rate:Math.round(sum(items.map(item=>operatingFacts.get(item)),'units')/7)}]:[];
+  });
+}
+const canSeePool = issue => currentAccessRole().scope==='company'&&
+  issue.channels.every(row=>storeDirectory[row.name].every(([store])=>canSeeStore({channel:row.name,store})));
 const delta = rows => sum(rows,'now')-sum(rows,'before');
 const gap = (issue,days=issue.eta) => Math.max(0,sum(issue.channels,'rate')*days-state.forecastStock);
 const label = issue => issue.type==='stock'?'库存冲突':'业绩异动';
 const scopedCatalog = () => catalog.filter(product=>visibleChannels(product).length);
-function channelRows(){
-  const totals=profile().scope.map(name=>{
+function channelTotals(){
+  return profile().scope.map(name=>{
     const facts=channelFacts[name], rows=catalog.flatMap(product=>product.channels.filter(row=>row.name===name));
     const now=sum(rows,'now'),before=sum(rows,'before');
     const contribution=now-facts.refund-facts.fees-facts.fulfillment-facts.cost-facts.ads;
     return {name,now,before,contribution,...facts};
   });
-  if(!['amazon','multi'].includes(state.role))return totals;
+}
+function channelRows(){
+  const totals=channelTotals();
+  if(!activeManagedAccount())return [];
   const stores=storeRows(totals).filter(canSeeStore);
   return totals.filter(row=>stores.some(store=>store.channel===row.name)).map(row=>{
     const own=stores.filter(store=>store.channel===row.name);
-    return {...row,now:sum(own,'now'),before:sum(own,'before'),orders:sum(own,'orders'),refund:sum(own,'refund'),ads:sum(own,'ads')};
+    const amounts=Object.fromEntries(['now','before','orders','refund','ads','fees','fulfillment','cost','contribution'].map(key=>[key,sum(own,key)]));
+    return {name:row.name,...amounts};
   });
 }
 const rateText = (current,prior) => prior ? ((current-prior)/prior*100).toFixed(1)+'%' : '—';
@@ -266,15 +330,19 @@ function storeRows(channels){
   if(!channels.length)return [];
   return channels.flatMap(channel=>{
     const stores=storeDirectory[channel.name], weights=storeWeights(stores,2);
-    const refunds=distribute(channel.refund,weights), orders=distribute(channel.orders,weights), ads=distribute(channel.ads,weights);
+    const allocations=Object.fromEntries(['refund','orders','ads','fees','fulfillment','cost'].map(key=>
+      [key,distribute(channel[key],weights)]));
     return stores.map(([name,owner],index)=>{
       const products=storeProducts.filter(row=>row.store===name);
-      return {name,owner,channel:channel.name,now:sum(products,'now'),before:sum(products,'before'),refund:refunds[index],orders:orders[index],ads:ads[index]};
+      const now=sum(products,'now'),amounts=Object.fromEntries(Object.entries(allocations).map(([key,values])=>[key,values[index]]));
+      const {refund,ads,fees,fulfillment,cost}=amounts;
+      return {name,owner,channel:channel.name,now,before:sum(products,'before'),...amounts,contribution:now-refund-ads-fees-fulfillment-cost};
     });
   });
 }
 function canSeeStore(store){
-  return profile().scope.includes(store.channel)&&(!['amazon','multi'].includes(state.role)||store.owner===viewer());
+  const account=activeManagedAccount();
+  return Boolean(account&&profile().scope.includes(store.channel)&&accountCanSeeShop(account,store.store??store.name));
 }
 function productStoreRows(){
   return catalog.flatMap(product=>product.channels.flatMap(channel=>{
@@ -326,6 +394,7 @@ const businessPages={orders:'订单列表',ads:'广告表现',inventory:'库存�
 const businessPeriods=[['0','11-11 至 11-17'],['1','11-04 至 11-10']];
 const businessMoney=amount=>'$'+amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const businessLink=(page,label,filters={})=>{
+  if(!canOpenBusinessPage(page))return '<span class="muted">无明细访问权限</span>';
   const query=new URLSearchParams(Object.entries(filters).filter(([,value])=>value!==undefined&&value!=='')).toString();
   return '<a class="drill-link" href="'+esc('#'+page+(query?'?'+query:''))+'">'+esc(label)+'</a>';
 };
@@ -619,15 +688,15 @@ const storeIssues=storeProducts.filter(row=>row.now<row.before||row.product.id==
 });
 const handlerOf=issue=>issue.assignee??issue.owner;
 const isOperator=()=>['amazon','multi'].includes(state.role);
-const teamMembers=()=>[...new Set(profile().scope.flatMap(channel=>storeDirectory[channel].map(store=>store[1])))];
-const issueInScope=issue=>profile().scope.includes(issue.channels[0].name)&&(!isOperator()||handlerOf(issue)===viewer());
+const teamMembers=()=>organization.users.filter(user=>user.status==='active'&&
+  roleFor(user.role).audience==='operator'&&profile().scope.some(channel=>user.branch===branchFor(channel))&&
+  (isOperator()||departmentBranch(organization.users.find(row=>row.name===viewer())?.department).has(user.department))).map(user=>user.name);
+const eligibleAssignees=issue=>teamMembers().filter(name=>
+  accountCanSeeShop(organization.users.find(user=>user.name===name),issue.store));
+const issueInScope=issue=>visibleChannels(issue).length>0&&(!isOperator()||handlerOf(issue)===viewer());
 const visibleIssues=()=>storeIssues.filter(issueInScope);
 function currentStores(){
-  if(!['amazon','multi'].includes(state.role))return storeRows(channelRows());
-  return storeRows(profile().scope.map(name=>{
-    const rows=catalog.flatMap(product=>product.channels.filter(row=>row.name===name));
-    return {name,now:sum(rows,'now'),before:sum(rows,'before'),...channelFacts[name]};
-  })).filter(canSeeStore);
+  return storeRows(channelTotals()).filter(canSeeStore);
 }
 function renderStoreComparison(channels,audience,stores){
   const comparison=audience==='owner'?channels:[...stores].sort((first,second)=>second.now-first.now);
@@ -667,7 +736,8 @@ function renderGoals(audience,salesTotal){
 function tablePanel(title,sub,columns,rows){
   return `<div class="section-head"><div><h2>${title}</h2><p class="note">${sub}</p></div></div><div class="table-wrap"><table><thead><tr>${columns.map(col=>'<th>'+col+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
 }
-const scopeKey = () => ['sales','units',...(['amazon','multi'].includes(state.role)?currentStores().map(store=>store.name):[]),...(state.role==='owner'?['profit']:[]),...(profile().scope.includes('Amazon')&&profile().scope.includes('Walmart')?['pool']:[]),...profile().scope].sort().join('|');
+const scopeKey = () => ['sales','units',...currentStores().map(store=>store.name),...(state.role==='owner'?['profit']:[]),
+  currentAccessRole().scope,...profile().scope].sort().join('|');
 const keyFor = (issue,intent) => [issue.id,intent,scopeKey(),'11-11/11-17',issue.type==='stock'?state.version:1].join('::');
 const baseKey = issue => keyFor(issue,'base');
 const impact = issue => issue.change?changeFormat(issue.change.contribution,issue.change.metric):issue.type==='sales'?'销售额 '+signed(delta(visibleChannels(issue))):canSeePool(issue)?'到货前预计缺口 '+gap(issue)+' 件':'到货前需核实供货数量';
@@ -778,17 +848,21 @@ function answer(issue,intent){
   }
   if(intent==='storeSales'){
     const rows=currentStores(), weakest=[...rows].sort((first,second)=>delta([first])-delta([second]))[0];
+    if(!weakest)return '当前账号没有可比较的店铺。';
     return weakest.name+(delta([weakest])<0?' 销售额降幅金额最大：':' 销售额增长金额最小：')+signed(delta([weakest]))+'。建议结合商品销量、活动和退款核对变化原因。';
   }
   if(intent==='profit'){
     const rows=channelRows(), ranked=[...rows].sort((first,second)=>first.contribution/first.now-second.contribution/second.now), lowest=ranked[0];
+    if(!lowest)return '当前账号没有可比较的渠道。';
     return lowest.name+' 的贡献利润率最低（'+(100*lowest.contribution/lowest.now).toFixed(1)+'%），广告费 '+money(lowest.ads)+'，退款额 '+money(lowest.refund)+'。先核对费用与退款构成，再决定是否调整投入。此口径未扣公司固定支出。';
   }
   if(intent==='channelSales'){
     const rows=channelRows(), weakest=[...rows].sort((first,second)=>delta([first])-delta([second]))[0];
+    if(!weakest)return '当前账号没有可比较的渠道。';
     return '当前渠道范围内销售额合计 '+money(sum(rows,'now'))+'，较前 7 天 '+signed(delta(rows))+'。'+weakest.name+(delta([weakest])<0?' 降幅金额最大：':' 增长金额最小：')+signed(delta([weakest]))+'。这说明变化来自哪里，不能单独解释原因。';
   }
   const rows=visibleChannels(issue);
+  if(!rows.length)return '当前账号没有该商品的店铺数据权限。';
   if(issue.store&&issue.type==='stock')return '请核对 '+issue.store+' 的可售库存、已承诺订单与到仓时间。当前事项未提供店铺库存快照，暂不能估算缺口。';
   if(issue.type==='stock'){
     if(intent==='facts')return '日均需求：'+rows.map(row=>row.name+' '+row.rate+' 件').join('；')+'。';
@@ -1027,13 +1101,21 @@ function renderExecutiveDigest(channels){
 }
 function render(){
   const current=profile(),stock=cases[0];
+  const organizationPage=Object.hasOwn(organizationPages,state.page);
+  byId('organizationPage').hidden=!organizationPage;
+  byId('organizationNav').querySelectorAll('[data-organization-page]').forEach(link=>
+    link.setAttribute('aria-current',state.page===link.dataset.organizationPage?'page':'false'));
   if(state.page==='settlements'&&state.role!=='owner')state.page='work';
+  if(!organizationPage&&!canOpenBusinessPage(state.page))state.page='work';
   const dashboard=state.page==='work';
   byId('editLayout').hidden=!dashboard;
-  byId('pagePeriod').hidden=Object.hasOwn(businessPages,state.page);
-  byId('title').textContent=state.page==='work'?current.title:({sku:'产品列表',listings:'在售商品',shops:'店铺列表',...businessPages})[state.page];
+  byId('pagePeriod').hidden=organizationPage||Object.hasOwn(businessPages,state.page);
+  byId('title').textContent=state.page==='work'?current.title:({sku:'产品列表',listings:'在售商品',shops:'店铺列表',...businessPages,...organizationPages})[state.page];
   byId('workNav').setAttribute('aria-current',dashboard?'page':'false');
-  for(const [id,page] of [['productNav','sku'],['skuNav','listings'],['shopNav','shops'],['orderNav','orders'],['adNav','ads'],['inventoryNav','inventory']])byId(id).setAttribute('aria-current',state.page===page?'page':'false');
+  for(const [id,page] of [['productNav','sku'],['skuNav','listings'],['shopNav','shops'],['orderNav','orders'],['adNav','ads'],['inventoryNav','inventory']]){
+    byId(id).hidden=!canOpenBusinessPage(page);
+    byId(id).setAttribute('aria-current',state.page===page?'page':'false');
+  }
   byId('work').hidden=state.page!=='work';byId('catalog').hidden=state.page!=='sku';
   byId('listings').hidden=state.page!=='listings';byId('shops').hidden=state.page!=='shops';
   for(const page of Object.keys(businessPages))byId(page).hidden=state.page!==page;
@@ -1048,6 +1130,7 @@ function render(){
     operatorSelect.value=viewer();
   }
   if(audience!=='owner')byId('platform').value=state.role.endsWith('multi')?'multi':'amazon';
+  if(organizationPage){renderOrganization();return}
   const channels=channelRows(),stores=currentStores(), issues=visibleIssues(), tracking=issues.filter(issue=>state.tasks.has(issue.id)).length;
   if(dashboard&&audience==='owner'){
     dailyDigest=undefined;
@@ -1058,7 +1141,7 @@ function render(){
   renderStoreComparison(channels,audience,stores);
   renderGoals(audience,salesTotal);
   const cards=audience==='owner'
-    ? [['销售额',money(salesTotal),'较前 7 天 '+rateText(salesTotal,priorTotal)],['贡献利润',signed(profit),'未扣公司固定支出'],['贡献利润率',(profit/salesTotal*100).toFixed(1)+'%','贡献利润 ÷ 销售额'],['渠道数',channels.length,'本期有销售记录']]
+    ? [['销售额',money(salesTotal),'较前 7 天 '+rateText(salesTotal,priorTotal)],['贡献利润',signed(profit),'未扣公司固定支出'],['贡献利润率',salesTotal?(profit/salesTotal*100).toFixed(1)+'%':'—','贡献利润 ÷ 销售额'],['渠道数',channels.length,'本期有销售记录']]
     : audience==='lead'
     ? [['团队销售额',money(salesTotal),'较前 7 天 '+rateText(salesTotal,priorTotal)],['团队订单量',sum(channels,'orders').toLocaleString(),'最近 7 天'],['待跟进事项',open,'处理中 '+tracking+' 项'],['退款金额',money(sum(channels,'refund')),'最近 7 天']]
     : [['销售额',money(salesTotal),'较前 7 天 '+rateText(salesTotal,priorTotal)],['订单量',sum(channels,'orders').toLocaleString(),'最近 7 天'],['待跟进事项',open,'处理中 '+tracking+' 项'],['关注商品',new Set(issues.map(issue=>issue.sku)).size+' 个','存在供货或销量异常']];
@@ -1070,7 +1153,7 @@ function render(){
   }).join('')+'</div>';
   const owners=[...new Set(stores.map(row=>row.owner))];
   const storeNames=stores.map(row=>row.name),issueStores=[...new Set(issues.map(issue=>issue.store))];
-  const skuRows=storeProducts.filter(row=>canSeeStore({channel:row.channel,owner:row.owner})).sort((a,b)=>b.now-a.now)
+  const skuRows=storeProducts.filter(canSeeStore).sort((a,b)=>b.now-a.now)
     .map(row=>({search:row.product.sku+' '+row.product.name,store:row.store,owner:row.owner,cells:[row.product.sku+' · '+row.product.name,row.store,money(row.now),signed(delta([row]))]}));
   if(audience!=='owner')dashboardTable('actionPanel',audience==='lead'?'团队跟进事项':'我的跟进事项','按到期时间排序',['事项 / 公司 SKU','店铺','当前影响','负责人 / 期限','状态','操作'],
     [...issues].sort((a,b)=>a.due.localeCompare(b.due)).map(issue=>{
@@ -1100,7 +1183,9 @@ function render(){
   renderComparisons(audience,stores,issues,costRows);
   renderDetailEntries();
   byId('suggestions').innerHTML=promptCards();
-  byId('autoInsight').textContent=audience==='owner'?state.cache.get(keyFor(cases[1],'profit')):audience==='lead'?state.cache.get(keyFor(cases[1],'storeSales')):state.cache.get(baseKey(stock));
+  const insightIssue=audience==='operator'?stock:cases[1];
+  const insightIntent=audience==='owner'?'profit':audience==='lead'?'storeSales':'base';
+  byId('autoInsight').textContent=state.cache.get(keyFor(insightIssue,insightIntent))??answer(insightIssue,insightIntent);
   byId('question').placeholder='例如：'+(audience==='owner'?recommended.owner[0]:storeQuestion);
   applyLayout();
 }
@@ -1118,9 +1203,10 @@ function followupControls(issue){
     return `<h3>处理结果 <span class="badge ok">已完成</span></h3><p class="completion-record">${esc(result)}</p><p class="note">${esc(by)} · ${esc(at)}</p>`;
   }
   if(own&&status==='处理中')return `<h3>处理安排</h3><p>处理中 · ${esc(issue.due)}</p><form id="completionForm" class="completion-form"><label for="completionResult">处理结果</label><textarea id="completionResult" required maxlength="500" placeholder="记录核查结论或已采取的措施"></textarea><button class="primary" type="submit">标记完成</button></form>`;
-  const canAssign=Boolean(issue.store)&&lead&&issueInScope(issue)&&['待处理','待开始'].includes(status);
+  const assignees=issue.store&&lead?eligibleAssignees(issue):[];
+  const canAssign=assignees.length&&issueInScope(issue)&&['待处理','待开始'].includes(status);
   const current=handlerOf(issue);
-  return `<h3>处理安排</h3><p>店铺负责人：${esc(issue.owner)} · ${issue.assigned?'处理人：'+esc(current)+' · ':''}${status} · ${esc(issue.due)}</p>${canAssign?`<div class="completion-form"><label for="assignee">选择处理人</label><select id="assignee">${teamMembers().map(name=>`<option value="${esc(name)}" ${name===current?'selected':''}>${esc(name)}${name===issue.owner?'（店铺负责人）':''}</option>`).join('')}</select><button class="primary" id="task">${issue.assigned?'确认改派':'确认分派'}</button></div>`:own?`<button class="primary" id="task">开始处理</button>`:''}`;
+  return `<h3>处理安排</h3><p>店铺负责人：${esc(issue.owner)} · ${issue.assigned?'处理人：'+esc(current)+' · ':''}${status} · ${esc(issue.due)}</p>${canAssign?`<div class="completion-form"><label for="assignee">选择处理人</label><select id="assignee">${assignees.map(name=>`<option value="${esc(name)}" ${name===current?'selected':''}>${esc(name)}${name===issue.owner?'（店铺负责人）':''}</option>`).join('')}</select><button class="primary" id="task">${issue.assigned?'确认改派':'确认分派'}</button></div>`:own?`<button class="primary" id="task">开始处理</button>`:''}`;
 }
 function bindFollowup(issue){
   const completion=byId('completionForm');
@@ -1140,7 +1226,7 @@ function bindFollowup(issue){
     if(issue.completion||!issue.store||!issueInScope(issue))return;
     if(state.role.startsWith('lead')){
       const assignee=byId('assignee').value;
-      if(!teamMembers().includes(assignee)||state.tasks.has(issue.id))return;
+      if(!eligibleAssignees(issue).includes(assignee)||state.tasks.has(issue.id))return;
       issue.assignee=assignee;issue.assigned=true;
     }else if(isIssueOwner(issue)){
       state.tasks.add(issue.id);
@@ -1187,7 +1273,10 @@ function analysisAccount(){
   const key=analysisAccountKey();
   if(!analysisAccounts.has(key)){
     let saved;
-    try{saved=JSON.parse(localStorage.getItem(key))}catch(error){}
+    try{
+      const legacy=viewer()==='胡总'?localStorage.getItem('xuemi.analysis.routing.v1.周宁'):null;
+      saved=JSON.parse(localStorage.getItem(key)??legacy);
+    }catch(error){}
     analysisAccounts.set(key,{kind:saved?.kind==='agent'?'agent':'model',choices:{model:'gpt',agent:'office',...saved?.choices}});
   }
   return analysisAccounts.get(key);
@@ -1291,7 +1380,11 @@ byId('analysisFiles').onchange=async event=>{
 function conversation(key){
   if(!conversations.has(key)){
     let saved;
-    try{saved=JSON.parse(localStorage.getItem(key))}catch(error){}
+    try{
+      const legacy=key.startsWith('xuemi.conversation.v1.["胡总","owner",')?
+        localStorage.getItem(key.replace('["胡总","owner",','["周宁","owner",')):null;
+      saved=JSON.parse(localStorage.getItem(key)??legacy);
+    }catch(error){}
     conversations.set(key,Array.isArray(saved)?saved.filter(turn=>typeof turn?.question==='string'&&typeof turn.conclusion==='string'):[]);
   }
   return conversations.get(key);
@@ -1449,6 +1542,7 @@ async function ask(question,previous,files=[],route=selectedAnalysis()){
     if(previous.anchor===adEvidenceQuestion)return adEvidenceAnswer(normalized);
     if(priorTarget?.[1]==='storeSales'){
       const rows=currentStores().sort((first,second)=>delta([first])-delta([second]));
+      if(!rows.length)return {text:'当前账号没有可比较的店铺。',source:'直接查询'};
       if(/核查|怎么做/.test(normalized)){
         const store=rows[0];
         return {text:'先检查 '+store.name+'。建议在「业绩变化拆解」选择这家店，查看变动最大的 SKU，再核对同期广告、退款与库存记录。确认原因后，再建跟进事项。',source:'沿用上文'};
@@ -1526,7 +1620,9 @@ function syncPage(){
   const [path,query]=location.hash.slice(1).split('?');
   businessRoute=new URLSearchParams(query);
   const page=({products:'sku',listings:'listings',shops:'shops'})[path]??(Object.hasOwn(businessPages,path)?path:'work');
-  state.page=page==='settlements'&&state.role!=='owner'?'work':page;
+  state.page=Object.hasOwn(organizationPages,path)?path:page;
+  if(byId('organizationDialog').open)byId('organizationDialog').close();
+  if(byId('organizationAccessDialog').open)byId('organizationAccessDialog').close();
   if(byId('dataDialog').open)byId('dataDialog').close();
   if(byId('analysisDrawer').open)byId('analysisDrawer').close();
   if(byId('alertsDialog').open)byId('alertsDialog').close();
@@ -1569,7 +1665,10 @@ window.addEventListener('hashchange',syncPage);
 function selectProfile(audience,platform,operator=''){
   const selectedPlatform=platform==='multi'?'multi':'amazon';
   state.role=audience==='owner'?'owner':audience==='lead'?'lead_'+selectedPlatform:selectedPlatform;
-  state.peer=false;state.operatorPreview=isOperator()&&teamMembers().includes(operator)?operator:'';
+  state.peer=false;
+  const candidates=organization.users.filter(user=>user.status==='active'&&roleFor(user.role).audience===audience&&
+    (audience==='owner'||user.branch===selectedPlatform));
+  state.accountPreview=candidates.find(user=>user.name===(operator||profile().user))?.name??candidates[0]?.name??'无可用账号';
   catalogPage.index=1;openCatalogSku='';pairPage.index=1;
   byId('question').value='';clearAttachmentDraft();renderConversation(true);
   if(byId('detail').open)byId('detail').close();
@@ -1579,7 +1678,10 @@ function selectProfile(audience,platform,operator=''){
   if(state.page==='settlements'&&state.role!=='owner'){location.hash='#workbench';syncPage()}
   else render();
 }
-byId('roles').onclick=event=>{const button=event.target.closest('[data-role]');if(button)selectProfile(button.dataset.role,byId('platform').value)};
+byId('roles').onclick=event=>{
+  const role=event.target.closest('[data-role]')?.dataset.role;
+  if(role)selectProfile(role,byId('platform').value);
+};
 byId('platform').onchange=()=>selectProfile(state.role.startsWith('lead')?'lead':'operator',byId('platform').value);
 byId('operatorPreview').onchange=event=>selectProfile('operator',byId('platform').value,event.target.value);
 const moduleTitles={metrics:'核心指标',dailyDigest:'异常指标与经营日报',executiveDigest:'经营决策摘要',aiPanel:'AI 经营分析',chartDeck:'业绩变化拆解',goalPanel:'我的指标',inventoryComparison:'店铺库存结构',operationsComparison:'经营对比',costStructure:'经营成本构成'};
@@ -1716,7 +1818,7 @@ const sourceStore=row=>storeDirectory[row.channel]?.find(store=>store[0]===row.s
 function readableListings(){
   return pairRecords.filter(row=>{
     const store=sourceStore(row);
-    return store&&canSeeStore({channel:row.channel,owner:store[1]});
+    return store&&canSeeStore({channel:row.channel,store:store[0],owner:store[1]});
   });
 }
 function renderSourceDirectory(){
@@ -2104,6 +2206,419 @@ byId('batchForm').onsubmit=event=>{
     const entry=batchScope.find(item=>item.row.id===input.value);if(entry)confirmPair(entry.row.id,entry.result.target);
   }
   byId('batchDialog').close();renderPairs();
+};
+const organizationPages={departments:'部门管理',users:'用户管理',roles:'角色管理'};
+const accessPages={work:'经营看板',sku:'产品列表',listings:'在售商品',shops:'店铺列表',orders:'订单列表',ads:'广告表现',inventory:'库存明细'};
+const accessScopes={assigned:'账号单独授权的店铺',department:'本部门及下级成员关联的店铺',company:'按角色名单（可跨平台）'};
+const scopeDescriptions={
+  assigned:'需同时在角色和账号的授权名单内，并属于该账号的业务线。',
+  department:'需同时在角色授权名单和本部门及下级启用成员的关联店铺中，并属于该账号的业务线。',
+  company:'可访问角色获准的店铺，支持跨平台。'
+};
+const branchFor=channel=>channel==='Amazon'?'amazon':'multi';
+const allShops=Object.entries(storeDirectory).flatMap(([channel,rows])=>rows.map(([name,owner])=>({name,channel,owner})));
+function initialOrganization(){
+  const departments=[
+    {id:'company',name:'学米',parent:'',supervisor:'胡总'},
+    {id:'operations',name:'电商运营中心',parent:'company',supervisor:''},
+    {id:'amazon',name:'亚马逊运营部',parent:'operations',supervisor:'陈晨'},
+    {id:'multi',name:'多平台运营部',parent:'operations',supervisor:'沈青'},
+    {id:'walmart',name:'沃尔玛运营组',parent:'multi',supervisor:''},
+    {id:'tiktok',name:'TikTok Shop 运营组',parent:'multi',supervisor:''}
+  ];
+  const roles=[
+    {id:'operator',name:'运营',audience:'operator',scope:'assigned',menus:Object.keys(accessPages)},
+    {id:'lead',name:'运营负责人',audience:'lead',scope:'department',menus:Object.keys(accessPages)},
+    {id:'owner',name:'老板',audience:'owner',scope:'company',menus:Object.keys(accessPages)}
+  ];
+  for(const role of roles)role.stores=allShops.map(shop=>shop.name);
+  const users=[['胡总','company','owner','amazon'],['陈晨','amazon','lead','amazon'],
+    ['沈青','multi','lead','multi']]
+    .map(([name,department,role,branch])=>({name,department,role,branch,status:'active',shops:[]}));
+  for(const shop of allShops){
+    let user=users.find(row=>row.name===shop.owner);
+    if(!user){
+      const department=shop.channel==='Amazon'?'amazon':shop.channel==='Walmart'?'walmart':'tiktok';
+      user={name:shop.owner,department,role:'operator',branch:branchFor(shop.channel),status:'active',shops:[]};
+      users.push(user);
+    }
+    user.shops.push(shop.name);
+  }
+  return {departments,roles,users};
+}
+const organizationKey='xuemi.organization.v1';
+function loadOrganization(){
+  try{
+    const stored=JSON.parse(localStorage.getItem(organizationKey));
+    if(['departments','users','roles'].every(key=>Array.isArray(stored?.[key]))){
+      stored.users=stored.users.filter(user=>user.role!=='admin');
+      stored.roles=stored.roles.filter(role=>role.id!=='admin');
+      for(const role of stored.roles){
+        delete role.fields;
+        if(!Array.isArray(role.stores))role.stores=allShops.map(shop=>shop.name);
+      }
+      const owner=stored.users.find(user=>user.name==='周宁'&&user.role==='owner');
+      if(owner&&!stored.users.some(user=>user.name==='胡总')){
+        owner.name='胡总';
+        owner.realName='胡总';
+        for(const department of stored.departments)if(department.supervisor==='周宁')department.supervisor='胡总';
+      }
+      return stored;
+    }
+  }catch(error){}
+  return initialOrganization();
+}
+const organization=loadOrganization();
+const roleFor=id=>organization.roles.find(row=>row.id===id);
+const activeManagedAccount=()=>organization.users.find(row=>row.name===viewer()&&row.status==='active');
+function currentAccessRole(){
+  const account=organization.users.find(row=>row.name===viewer());
+  const fallback=state.role==='owner'?'owner':state.role.startsWith('lead')?'lead':'operator';
+  return roleFor(account?.role)??roleFor(fallback);
+}
+function canOpenBusinessPage(page){
+  const role=currentAccessRole();
+  if(page==='settlements')return role.audience==='owner';
+  return role.menus.includes(page);
+}
+function departmentBranch(root){
+  const result=new Set(root?[root]:[]);
+  for(const parent of result){
+    for(const item of organization.departments)if(item.parent===parent)result.add(item.id);
+  }
+  return result;
+}
+function accountCanSeeShop(account,name){
+  const role=roleFor(account.role);
+  if(!role.stores.includes(name))return false;
+  const {scope}=role;
+  if(scope==='company')return true;
+  if(scope==='assigned')return account.shops.includes(name);
+  const departments=departmentBranch(account.department);
+  return organization.users.some(user=>user.status==='active'&&departments.has(user.department)&&user.shops.includes(name));
+}
+const departmentFor=id=>organization.departments.find(row=>row.id===id);
+function departmentPath(id){
+  const names=[];
+  for(let item=departmentFor(id);item;item=departmentFor(item.parent))names.unshift(item.name);
+  return names.join(' / ');
+}
+let selectedDepartment='company',selectedOrganizationRole='operator',selectedRoleTab='users',organizationDraft,roleShopDraft;
+const collapsedDepartments=new Set();
+const organizationButton=(action,label,id='')=>`<button type="button" data-org-action="${action}" data-org-id="${esc(id)}">${label}</button>`;
+const accountStatus={active:'启用',disabled:'停用'};
+const statusBadge=row=>`<span class="org-status badge ${row.status==='active'?'ok':''}">${accountStatus[row.status]}</span>`;
+function userShops(row){
+  return row.status==='disabled'?[]:allShops.filter(shop=>
+    (roleFor(row.role).audience==='owner'||branchFor(shop.channel)===row.branch)&&accountCanSeeShop(row,shop.name));
+}
+const userSearch=row=>[row.name,row.realName,row.phone,row.email,departmentPath(row.department),roleFor(row.role).name].join(' ');
+function renderOrganizationRole(){
+  const role=roleFor(selectedOrganizationRole);
+  const query=byId('organizationRoleSearch').value.trim().toLowerCase();
+  byId('organizationRoles').innerHTML=organization.roles.filter(item=>item.name.toLowerCase().includes(query))
+    .map(item=>`<button class="org-role-choice" type="button" data-organization-role="${esc(item.id)}" aria-current="${item.id===role.id}">
+      ${esc(item.name)}<small>${organization.users.filter(row=>row.role===item.id).length} 人</small></button>`).join('')
+    ||'<p class="note">没有匹配的角色</p>';
+  byId('organizationRoleTitle').textContent=role.name;
+  byId('organizationRoleTabs').querySelectorAll('[data-role-tab]').forEach(button=>
+    button.setAttribute('aria-pressed',String(button.dataset.roleTab===selectedRoleTab)));
+  byId('organizationRoleUsers').hidden=selectedRoleTab!=='users';
+  byId('organizationRolePermissions').hidden=selectedRoleTab==='users';
+  if(selectedRoleTab==='users'){
+    dashboardTable('organizationRoleMembers','角色成员','',['账号 / 姓名','直属部门','状态','操作'],
+      organization.users.filter(row=>row.role===role.id).map(row=>({search:userSearch(row),status:row.status,
+        cells:[esc(row.name)+(row.realName&&row.realName!==row.name?'<br><small>'+esc(row.realName)+'</small>':''),esc(departmentPath(row.department)),statusBadge(row),organizationButton('edit-user','编辑用户',row.name)]
+      })),[['status','状态',Object.entries(accountStatus)]]);
+    return;
+  }
+  const permission=byId('organizationRolePermissions');
+  if(selectedRoleTab==='features'){
+    permission.innerHTML=`<form id="roleMenuForm" class="menu-assignment">
+      <fieldset><legend>经营管理菜单</legend>
+        <p class="note">勾选该角色可访问的菜单。经营看板为默认入口。</p>
+        <div class="org-checks"><label><input type="checkbox" checked disabled> 经营看板</label></div>
+        ${orgChecks(Object.entries(accessPages).filter(([key])=>key!=='work'),role.menus,'menu')}
+      </fieldset><div class="menu-actions">
+        <button type="button" data-org-action="check-menus">全选</button><button type="button" data-org-action="clear-menus">清除可选菜单</button>
+        <button type="submit" class="primary">保存菜单权限</button><output id="roleMenuStatus" role="status"></output>
+      </div></form>`;
+    byId('roleMenuForm').onsubmit=event=>{
+      event.preventDefault();
+      role.menus=['work',...Array.from(event.currentTarget.querySelectorAll('[data-org-check="menu"]:checked'),input=>input.value)];
+      saveOrganization();
+      render();
+      byId('roleMenuStatus').textContent='已保存 · '+role.menus.length+' 个菜单';
+    };
+  }else renderRoleShops(role,permission);
+}
+function renderRoleShops(role,permission){
+  if(roleShopDraft?.id!==role.id)roleShopDraft={id:role.id,selected:new Set(role.stores)};
+  const {selected}=roleShopDraft;
+  permission.innerHTML=`<div class="menu-actions role-shop-actions">
+    <strong id="roleShopCount">已选 ${selected.size} 家店铺</strong>
+    <button type="button" data-org-action="select-all-role-shops">全选所有平台店铺</button>
+    <button type="button" data-org-action="clear-role-shops">清空</button>
+    <button type="button" data-org-action="save-role-shops" class="primary">保存店铺权限</button>
+  </div><div id="organizationRoleShopTable"></div><p class="note" id="roleShopStatus" role="status"></p>`;
+  dashboardTable('organizationRoleShopTable','授权店铺',scopeDescriptions[role.scope],['店铺','平台'],
+    allShops.map(shop=>({channel:shop.channel,search:shop.name,
+      get cells(){
+        return [`<label class="role-shop-cell"><input type="checkbox" data-role-shop value="${esc(shop.name)}" ${selected.has(shop.name)?'checked':''}> ${esc(shop.name)}</label>`,
+          esc(shop.channel)];
+      }
+    })),[['channel','平台',Object.keys(storeDirectory)]]);
+  byId('organizationRoleShopTable').onchange=event=>{
+    if(!event.target.matches('[data-role-shop]'))return;
+    const shop=event.target.value;
+    if(event.target.checked)selected.add(shop);else selected.delete(shop);
+    byId('roleShopCount').textContent='已选 '+selected.size+' 家店铺';
+    byId('roleShopStatus').textContent='';
+  };
+}
+function renderOrganization(){
+  const page=state.page;
+  byId('title').textContent=organizationPages[page];
+  byId('departmentPage').hidden=page!=='departments';
+  byId('userPage').hidden=page!=='users';
+  byId('rolePage').hidden=page!=='roles';
+  if(page==='departments'){
+    const tree=parent=>{
+      const children=organization.departments.filter(item=>item.parent===parent);
+      return children.length?'<ul>'+children.map(item=>{
+        const id=esc(item.id),isBranch=organization.departments.some(row=>row.parent===item.id),open=!collapsedDepartments.has(item.id);
+        const branch=departmentBranch(item.id),count=organization.users.filter(row=>branch.has(row.department)).length;
+        return `<li><div class="org-tree-line">${isBranch?`<button type="button" class="tree-toggle" data-department-toggle="${id}" aria-label="${open?'收起':'展开'}${esc(item.name)}" aria-expanded="${open}">${open?'▾':'▸'}</button>`:
+          '<span class="tree-toggle" aria-hidden="true"></span>'}<button class="tree-choice" type="button" data-department="${id}" aria-current="${item.id===selectedDepartment}">${esc(item.name)}<small>${count}</small></button></div>
+          ${open?tree(item.id):''}</li>`;
+      }).join('')+'</ul>':'';
+    };
+    byId('departmentTree').innerHTML=tree('');
+    const department=departmentFor(selectedDepartment);
+    const include=byId('includeChildDepartments').checked;
+    const branch=include?departmentBranch(department.id):new Set([department.id]);
+    const members=organization.users.filter(row=>branch.has(row.department));
+    byId('departmentName').textContent=departmentPath(department.id);
+    byId('departmentMeta').textContent='部门主管 '+(department.supervisor||'未设置')+' · '+(include?'包含下级':'直属成员')+' '+members.length+' 人';
+    dashboardTable('departmentMembers','部门成员','',['账号 / 姓名','直属部门','角色','状态','操作'],members.map(row=>({
+      search:userSearch(row),status:row.status,cells:[esc(row.name)+(row.realName&&row.realName!==row.name?'<br><small>'+esc(row.realName)+'</small>':'')+
+        (departmentFor(row.department)?.supervisor===row.name?' <span class="badge">部门主管</span>':''),esc(departmentPath(row.department)),esc(roleFor(row.role).name),statusBadge(row),
+        organizationButton('edit-user','编辑',row.name)+(row.department===department.id&&row.status==='active'?
+          ' '+organizationButton(department.supervisor===row.name?'clear-supervisor':'set-supervisor',department.supervisor===row.name?'取消主管':'设为主管',row.name):'')]
+    })),[['status','状态',Object.entries(accountStatus)]]);
+  }else if(page==='users'){
+    dashboardTable('organizationUsers','用户列表','',['账号 / 姓名','联系方式','状态','所属部门','角色','可访问店铺','操作'],organization.users.map(row=>{
+      const role=roleFor(row.role);
+      const shops=userShops(row);
+      const basis=role.scope==='department'?'来源：角色授权内的'+(departmentFor(row.department)?.name??'本部门')+'及下级店铺':
+        role.scope==='company'?'来源：角色授权（跨平台）':'来源：角色及账号均授权';
+      const scope=shops.length?organizationButton('show-access',shops.length+' 家店铺 · 查看名单',row.name)+'<br><small>'+esc(basis)+'</small>':
+        row.status==='disabled'?'账号停用':'0 家店铺';
+      return {...row,search:[userSearch(row),...shops.map(shop=>shop.name)].join(' '),
+        cells:[esc(row.name)+(row.realName&&row.realName!==row.name?'<br><small>'+esc(row.realName)+'</small>':''),[row.phone,row.email].filter(Boolean).map(esc).join('<br>')||'—',
+          statusBadge(row),esc(departmentPath(row.department)),esc(role.name),scope,
+          organizationButton('edit-user','编辑',row.name)]};
+    }),[['department','部门',organization.departments.map(row=>[row.id,departmentPath(row.id)])],
+      ['role','角色',organization.roles.map(row=>[row.id,row.name])],['status','状态',Object.entries(accountStatus)]]);
+  }else renderOrganizationRole();
+}
+const orgOptions=(entries,selected)=>entries.map(([value,label])=>
+  `<option value="${esc(value)}"${value===selected?' selected':''}>${esc(label)}</option>`).join('');
+const orgSelect=(label,id,entries,selected)=>`<label>${label}<select id="${id}" required>${orgOptions(entries,selected)}</select></label>`;
+const orgInput=(label,id,value,locked=false,required=true)=>`<label>${label}<input type="text" id="${id}" ${required?'required':''} maxlength="80" value="${esc(value)}" ${locked?'readonly':''}></label>`;
+const orgChecks=(entries,selected,kind)=>`<div class="org-checks">${entries.map(([id,label])=>
+  `<label><input type="checkbox" data-org-check="${kind}" value="${esc(id)}" ${selected.includes(id)?'checked':''}> ${esc(label)}</label>`).join('')}</div>`;
+function refreshShopEditor(){
+  const holder=byId('orgShopChoices'),branch=byId('orgBranch').value,role=roleFor(byId('orgRole').value);
+  holder.hidden=role.scope!=='assigned';
+  holder.innerHTML='<legend>授权店铺</legend>'+orgChecks(allShops.filter(row=>branchFor(row.channel)===branch&&role.stores.includes(row.name))
+    .map(row=>[row.name,row.name]),organizationDraft.shops??[],'shop');
+}
+function openOrganizationEditor(kind,id=''){
+  const dept=kind==='dept',user=kind==='user';
+  const row=dept?departmentFor(id):user?organization.users.find(item=>item.name===id):roleFor(id);
+  if(id&&!row)return;
+  organizationDraft={kind,id,shops:row?.shops??[]};
+  byId('organizationDialogTitle').textContent=(row?'编辑':'新增')+(dept?'部门':user?'用户':'角色');
+  byId('organizationError').textContent='';
+  let markup;
+  if(dept){
+    const excluded=departmentBranch(id);
+    const parents=organization.departments.filter(item=>!excluded.has(item.id)).map(item=>[item.id,departmentPath(item.id)]);
+    const members=organization.users.filter(item=>item.department===id&&item.status==='active');
+    markup=orgInput('部门名称','orgName',row?.name??'')+
+      (id==='company'?'':orgSelect('上级部门','orgParent',parents,row?.parent??selectedDepartment))+
+      '<label>部门主管<select id="orgSupervisor">'+orgOptions([['','未设置'],...members.map(item=>[item.name,item.name])],row?.supervisor??'')+'</select></label>';
+  }else if(user){
+    markup=orgInput('登录账号','orgName',row?.name??'',Boolean(row))+
+      orgInput('真实姓名','orgRealName',row?.realName??'',false,false)+
+      orgInput('手机号','orgPhone',row?.phone??'',false,false)+
+      orgInput('邮箱','orgEmail',row?.email??'',false,false)+
+      orgSelect('所属部门','orgDepartment',organization.departments.map(item=>[item.id,departmentPath(item.id)]),row?.department??selectedDepartment)+
+      orgSelect('业务线','orgBranch',[['amazon','亚马逊'],['multi','多平台']],row?.branch??'amazon')+
+      orgSelect('角色','orgRole',organization.roles.map(item=>[item.id,item.name]),row?.role??'operator')+
+      orgSelect('账号状态','orgStatus',Object.entries(accountStatus),row?.status??'active')+
+      '<fieldset id="orgShopChoices"></fieldset>';
+  }else{
+    const scopes=Object.entries(accessScopes).filter(([key])=>row?.audience==='owner'?key==='company':key!=='company');
+    markup=orgInput('角色名称','orgName',row?.name??'')+
+      (row?'':orgSelect('看板类型','orgAudience',[['operator','运营'],['lead','运营负责人']],'operator'))+
+      orgSelect('店铺数据范围','orgScope',scopes,row?.scope??'assigned');
+  }
+  byId('organizationFields').innerHTML=markup;
+  if(user){
+    refreshShopEditor();
+    byId('orgRole').onchange=refreshShopEditor;
+    byId('orgBranch').onchange=refreshShopEditor;
+    byId('orgShopChoices').onchange=event=>{
+      const choice=event.target;
+      if(choice.checked)organizationDraft.shops=[...new Set([...organizationDraft.shops,choice.value])];
+      else organizationDraft.shops=organizationDraft.shops.filter(shop=>shop!==choice.value);
+    };
+  }
+  byId('organizationDialog').showModal();
+}
+function openOrganizationAssignment(target){
+  const isDepartment=target==='dept',id=isDepartment?selectedDepartment:selectedOrganizationRole;
+  const label=isDepartment?departmentPath(id):roleFor(id).name;
+  const users=organization.users.filter(row=>row[isDepartment?'department':'role']!==id);
+  organizationDraft={kind:'assignment',target,id};
+  byId('organizationDialogTitle').textContent='分配用户';
+  byId('organizationError').textContent='';
+  byId('organizationFields').innerHTML=users.length?
+    '<p>将用户分配到 <strong>'+esc(label)+'</strong>，保存后替换其当前'+(isDepartment?'直属部门':'角色')+'。</p>'+
+    orgSelect('选择现有用户','orgAssignUser',[['','请选择'],...users.map(row=>[row.name,row.name+' · '+
+      (isDepartment?departmentPath(row.department):roleFor(row.role).name)])],''):
+    '<p class="note">没有可分配的用户。</p>';
+  byId('organizationDialog').showModal();
+}
+function saveOrganization(){
+  try{localStorage.setItem(organizationKey,JSON.stringify(organization))}catch(storageError){}
+}
+function clearFormerSupervisor(user){
+  for(const item of organization.departments){
+    if(item.supervisor===user.name&&(item.id!==user.department||user.status==='disabled'))item.supervisor='';
+  }
+}
+function saveOrganizationEditor(event){
+  event.preventDefault();
+  if(!Object.hasOwn(organizationPages,state.page)||!organizationDraft)return;
+  const {kind,id,target}=organizationDraft;
+  if(kind==='assignment'){
+    const user=organization.users.find(row=>row.name===byId('orgAssignUser')?.value);
+    if(!user){byId('organizationError').textContent='请选择要分配的用户。';return}
+    if(target==='dept'){user.department=id;clearFormerSupervisor(user)}
+    else user.role=id;
+    saveOrganization();byId('organizationDialog').close();renderOrganization();
+    return;
+  }
+  const name=byId('orgName').value.trim();
+  const error=message=>{byId('organizationError').textContent=message};
+  if(!name)return error('请输入名称。');
+  if(kind==='dept'){
+    const parent=id==='company'?'':byId('orgParent').value,supervisor=byId('orgSupervisor').value;
+    if((parent&&!departmentFor(parent))||departmentBranch(id).has(parent))return error('请选择有效的上级部门。');
+    if(organization.departments.some(row=>row.id!==id&&row.name===name&&row.parent===parent))return error('同一上级下已存在同名部门。');
+    if(supervisor&&!organization.users.some(row=>row.department===id&&row.name===supervisor&&row.status==='active'))return error('主管须为本部门启用的用户。');
+    const row={id:id||'dept-'+Date.now(),name,parent,supervisor};
+    if(id)Object.assign(departmentFor(id),row);
+    else organization.departments.push(row);
+    selectedDepartment=row.id;
+  }else if(kind==='user'){
+    const existing=organization.users.find(row=>row.name===id);
+    if(organization.users.some(row=>row!==existing&&row.name===name))return error('该登录账号已存在。');
+    const department=byId('orgDepartment').value,role=byId('orgRole').value,branch=byId('orgBranch').value,status=byId('orgStatus').value;
+    if(!departmentFor(department)||!roleFor(role))return error('请选择有效的部门和角色。');
+    const shops=allShops.filter(row=>branchFor(row.channel)===branch&&organizationDraft.shops.includes(row.name)).map(row=>row.name);
+    const [realName,phone,email]=['orgRealName','orgPhone','orgEmail'].map(field=>byId(field).value.trim());
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return error('请输入有效的邮箱地址。');
+    const row={name,realName,phone,email,department,role,branch,status,shops};
+    if(existing)Object.assign(existing,row);
+    else organization.users.push(row);
+    clearFormerSupervisor(row);
+  }else{
+    const existing=roleFor(id);
+    if(organization.roles.some(row=>row!==existing&&row.name===name))return error('该角色名称已存在。');
+    const audience=existing?.audience??byId('orgAudience').value,scope=byId('orgScope').value;
+    const row={id:id||'role-'+Date.now(),name,audience,scope,menus:existing?.menus??['work'],stores:existing?.stores??[]};
+    if(existing)Object.assign(existing,row);
+    else organization.roles.push(row);
+    selectedOrganizationRole=row.id;
+    if(!existing)selectedRoleTab='features';
+    byId('organizationRoleSearch').value='';
+  }
+  saveOrganization();
+  byId('organizationDialog').close();renderOrganization();
+}
+byId('organizationForm').onsubmit=saveOrganizationEditor;
+byId('includeChildDepartments').onchange=()=>{
+  byId('departmentMembersReset')?.click();renderOrganization();
+};
+byId('organizationRoleSearch').oninput=renderOrganizationRole;
+byId('organizationPage').onclick=event=>{
+  if(!Object.hasOwn(organizationPages,state.page))return;
+  const toggle=event.target.closest('[data-department-toggle]');
+  if(toggle){
+    const id=toggle.dataset.departmentToggle;
+    if(collapsedDepartments.has(id))collapsedDepartments.delete(id);
+    else collapsedDepartments.add(id);
+    renderOrganization();
+    byId('departmentTree').querySelector('[data-department-toggle="'+id+'"]')?.focus();
+    return;
+  }
+  const node=event.target.closest('[data-department]');
+  if(node){selectedDepartment=node.dataset.department;byId('departmentMembersReset')?.click();renderOrganization();return}
+  const roleButton=event.target.closest('[data-organization-role]');
+  if(roleButton){
+    selectedOrganizationRole=roleButton.dataset.organizationRole;selectedRoleTab='users';
+    roleShopDraft=undefined;
+    byId('organizationRoleMembersReset')?.click();renderOrganizationRole();return;
+  }
+  const tab=event.target.closest('[data-role-tab]');
+  if(tab){selectedRoleTab=tab.dataset.roleTab;renderOrganizationRole();return}
+  const button=event.target.closest('[data-org-action]');
+  if(!button)return;
+  const {orgAction,orgId}=button.dataset;
+  if(['select-all-role-shops','clear-role-shops','save-role-shops'].includes(orgAction)){
+    const role=roleFor(selectedOrganizationRole);
+    if(selectedRoleTab!=='data'||roleShopDraft?.id!==role.id)return;
+    const {selected}=roleShopDraft;
+    if(orgAction==='save-role-shops'){
+      role.stores=allShops.filter(shop=>selected.has(shop.name)).map(shop=>shop.name);
+      saveOrganization();
+      byId('roleShopStatus').textContent='已保存 · '+role.stores.length+' 家店铺';
+    }else{
+      selected.clear();
+      if(orgAction==='select-all-role-shops')for(const shop of allShops)selected.add(shop.name);
+      renderOrganizationRole();
+    }
+    return;
+  }
+  if(orgAction==='check-menus'||orgAction==='clear-menus'){
+    byId('roleMenuForm').querySelectorAll('[data-org-check="menu"]').forEach(input=>input.checked=orgAction==='check-menus');
+    return;
+  }
+  if(orgAction==='edit-current-role'){openOrganizationEditor('role',selectedOrganizationRole);return}
+  if(orgAction==='assign-dept'||orgAction==='assign-role'){openOrganizationAssignment(orgAction.split('-')[1]);return}
+  if(orgAction==='set-supervisor'||orgAction==='clear-supervisor'){
+    const department=departmentFor(selectedDepartment);
+    const user=organization.users.find(row=>row.name===orgId&&row.department===department.id&&row.status==='active');
+    if(user){department.supervisor=orgAction==='set-supervisor'?user.name:'';saveOrganization();renderOrganization()}
+    return;
+  }
+  if(orgAction==='show-access'){
+    const user=organization.users.find(row=>row.name===orgId);
+    if(!user)return;
+    const shops=userShops(user);
+    byId('organizationAccessTitle').textContent=user.name+' · 可访问店铺';
+    dashboardTable('organizationAccessTable','店铺名单',scopeDescriptions[roleFor(user.role).scope],['平台','店铺'],
+      shops.map(shop=>({channel:shop.channel,search:shop.name,cells:[esc(shop.channel),esc(shop.name)]})),
+      [['channel','平台',[...new Set(shops.map(shop=>shop.channel))]]]);
+    byId('organizationAccessTableReset').click();
+    byId('organizationAccessDialog').showModal();return;
+  }
+  const [action,kind]=orgAction.split('-');
+  openOrganizationEditor(kind,action==='add'?'':kind==='dept'?selectedDepartment:orgId);
 };
 seedAnalysis();syncPage();renderConversation(true);
 </script>
