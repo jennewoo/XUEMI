@@ -114,6 +114,18 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .performance-import{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .performance-import textarea{width:100%;font:inherit;min-height:100px;border:1px solid var(--line);border-radius:6px;padding:8px}
 .performance-import pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.performance-status{margin:0}
+.goal-row.performance-goal-row{grid-template-columns:minmax(100px,1fr) minmax(34px,.8fr) minmax(76px,auto)}
+.goal-pace{display:grid;justify-items:end;gap:1px}.pace-tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;line-height:1.5;white-space:nowrap;background:var(--pace-bg,#edf2f9);color:var(--pace-ink,var(--sub))}
+:is(.goal-row,.pace-tag,.pace-percent)[data-tone=behind]{--pace-bg:#fff0df;--pace-ink:#874900;--pace-fill:#cc6b1e}
+:is(.goal-row,.pace-tag,.pace-percent)[data-tone=on-track]{--pace-bg:#e9f1ff;--pace-ink:#234fb7;--pace-fill:#376bd7}
+:is(.goal-row,.pace-tag,.pace-percent)[data-tone=ahead]{--pace-bg:#e0f5f3;--pace-ink:#116462;--pace-fill:#14857f}
+:is(.goal-row,.pace-tag,.pace-percent)[data-tone=achieved]{--pace-bg:#e5f6ee;--pace-ink:#006543;--pace-fill:#138054}
+:is(.goal-row,.pace-tag,.pace-percent)[data-tone=exceeded]{--pace-bg:#f0e7ff;--pace-ink:#6435a2;--pace-fill:#8350cd}
+.goal-row[data-tone] .track i{background:var(--pace-fill,#92a3b9)}
+.goal-pace>strong,.goal-row[data-tone]>strong,.pace-percent{color:var(--pace-ink,var(--sub))}
+.pace-detail{display:block;margin-top:3px;color:var(--sub);white-space:nowrap}
+.dashboard-owner-filter{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
+.dashboard-owner-filter select{max-width:180px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -133,7 +145,7 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <a href="#roles" data-organization-page="roles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.6 7.7 7 10 4.4-2.3 7-5.7 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>角色管理</a>
 <a href="#performance" data-organization-page="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m7 15 4-4 2 2 4-5m-4 0h4v4"/></svg>绩效计划</a>
 </nav></div></aside><main>
-<div class="page-head"><h1 id="title"></h1><div class="page-actions"><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><button id="quickAnalysis" type="button">AI 经营分析</button><button id="editLayout" type="button">自定义布局</button></div></div>
+<div class="page-head"><h1 id="title"></h1><div class="page-actions"><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><label id="dashboardOwnerFilter" class="dashboard-owner-filter" hidden>店铺负责人 <select id="dashboardOwner"></select></label><button id="quickAnalysis" type="button">AI 经营分析</button><button id="editLayout" type="button">自定义布局</button></div></div>
 <section id="work"><div class="layout-board" id="layoutBoard"><div class="wide" id="metrics"></div>
 <div class="wide digest-grid" id="dailyDigest">
   <section class="panel digest-card" id="alertDigest" aria-label="异常指标"></section>
@@ -277,14 +289,14 @@ const byId = id => document.getElementById(id);
 const profiles = {
   lead:{title:'团队经营工作台',intro:'跟进异常、协调处理人和下一步，优先解决跨渠道问题。',scope:['Amazon','Walmart','TikTok Shop'],user:'林晨',peer:'许明'},
   amazon:{title:'运营工作台',intro:'查看需要处理的 SKU、影响和待核实事项。',scope:['Amazon'],user:'运营A',peer:'运营B'},
-  multi:{title:'运营工作台',intro:'查看需要处理的 SKU、影响和待核实事项。',scope:['Walmart','TikTok Shop'],user:'运营D',peer:'运营E'},
+  multi:{title:'运营工作台',intro:'查看需要处理的 SKU、影响和待核实事项。',scope:['Walmart','TikTok Shop'],user:'运营1',peer:'运营2'},
   lead_amazon:{title:'团队经营工作台',intro:'跟进异常并协调处理人和下一步。',scope:['Amazon'],user:'陈晨',peer:'刘宁'},
   lead_multi:{title:'团队经营工作台',intro:'跟进异常并协调处理人和下一步。',scope:['Walmart','TikTok Shop'],user:'沈青',peer:'王凯'},
   owner:{title:'公司经营工作台',intro:'查看影响经营结果的重点事项和待协调决策。',scope:['Amazon','Walmart','TikTok Shop'],user:'胡总',peer:'李青'}
 };
 const cases = [
   {id:'stock-cup',type:'stock',sku:'CUP-001',name:'便携式咖啡杯',title:'补货前供货不足',owner:'林晨',due:'11-19 12:00',eta:5,stock:150,channels:[{name:'Amazon',rate:30,now:11900,before:11200},{name:'Walmart',rate:15,now:6900,before:6300}]},
-  {id:'sales-lamp',type:'sales',sku:'LGT-004',name:'无线阅读灯',title:'销售额下滑',owner:'运营D',due:'11-19 18:00',channels:[{name:'Amazon',now:8300,before:8500},{name:'Walmart',now:4300,before:6800},{name:'TikTok Shop',now:3900,before:3200}]}
+  {id:'sales-lamp',type:'sales',sku:'LGT-004',name:'无线阅读灯',title:'销售额下滑',owner:'运营1',due:'11-19 18:00',channels:[{name:'Amazon',now:8300,before:8500},{name:'Walmart',now:4300,before:6800},{name:'TikTok Shop',now:3900,before:3200}]}
 ];
 const catalog = [...cases,
   {sku:'BAG-007',name:'通勤收纳包',channels:[{name:'Amazon',now:6450,before:5400},{name:'Walmart',now:5100,before:4600}]},
@@ -309,8 +321,8 @@ const catalog = [...cases,
 ];
 const channelFacts = {
   Amazon:{orders:843,refund:680,fees:5320,fulfillment:3620,cost:14300,ads:3060,owner:'运营A'},
-  Walmart:{orders:529,refund:510,fees:2170,fulfillment:1850,cost:8610,ads:1350,owner:'运营D'},
-  'TikTok Shop':{orders:381,refund:720,fees:1580,fulfillment:1640,cost:6100,ads:2080,owner:'运营E'}
+  Walmart:{orders:529,refund:510,fees:2170,fulfillment:1850,cost:8610,ads:1350,owner:'运营1'},
+  'TikTok Shop':{orders:381,refund:720,fees:1580,fulfillment:1640,cost:6100,ads:2080,owner:'运营4'}
 };
 const money = value => '$'+Math.abs(value).toLocaleString('en-US');
 const signed = value => (value<0?'−':value>0?'+':'')+money(value);
@@ -367,17 +379,20 @@ function distribute(total,weights){
 }
 const storeDirectory={
   Amazon:[['Amazon 美国旗舰店','运营A',64,61],['Amazon 加拿大店','运营A',36,39]],
-  Walmart:[['Walmart 美国店','运营D',100,100]],
-  'TikTok Shop':[['TikTok Shop 美国店','运营E',63,60],['TikTok Shop 英国店','运营C',37,40]]
+  Walmart:[['Walmart 美国店','运营1',100,100]],
+  'TikTok Shop':[['TikTok Shop 美国店','运营4',63,60],['TikTok Shop 英国店','运营5',37,40]]
 };
 for(const [channel,names] of Object.entries({
   Amazon:['美国家居店','美国生活馆','美国户外店','加拿大生活馆','英国旗舰店','英国家居店','德国旗舰店','法国旗舰店','意大利店','西班牙店','日本旗舰店','澳洲旗舰店'],
   Walmart:['美国生活馆','美国家居店','美国户外店','美国收纳店','加拿大旗舰店','加拿大生活馆'],
   'TikTok Shop':['美国家居店','美国生活馆','美国户外店','英国生活馆','英国收纳店','英国户外店']
 })){
-  storeDirectory[channel].push(...names.map((name,index)=>[channel+' '+name,
-    channel==='Amazon'&&index<3?'运营A':channel==='Amazon'&&name==='德国旗舰店'?'运营B':
-      channel==='Walmart'&&index<4?'运营D':channel==='TikTok Shop'&&index<2?'运营E':'运营'+({Amazon:6,Walmart:30,'TikTok Shop':40}[channel]+index),4+index%4,4+(index+1)%4]));
+  const managers={
+    Amazon:['A','A','A','B','C','C','B','D','D','E','E','C'],
+    Walmart:['1','1','2','2','3','3'],
+    'TikTok Shop':['4','4','5','5','3','2']
+  }[channel];
+  storeDirectory[channel].push(...names.map((name,index)=>[channel+' '+name,'运营'+managers[index],4+index%4,4+(index+1)%4]));
 }
 function storeWeights(stores,column){
   const total=stores.reduce((acc,store)=>acc+store[column],0);
@@ -397,9 +412,30 @@ function storeRows(channels){
     });
   });
 }
-function canSeeStore(store){
+function canAccessStore(store){
   const account=activeManagedAccount();
   return Boolean(account&&profile().scope.includes(store.channel)&&accountCanSeeShop(account,store.store??store.name));
+}
+const dashboardStoreOwner=()=>state.page==='work'&&state.role.startsWith('lead')?state.dashboardOwner||'':'';
+function canSeeStore(store){
+  const owner=dashboardStoreOwner();
+  return canAccessStore(store)&&(!owner||storeDirectory[store.channel]?.some(([name,manager])=>
+    name===(store.store??store.name)&&manager===owner));
+}
+function dashboardOwnerChoices(){
+  const counts=new Map();
+  for(const shop of allShops.filter(canAccessStore))counts.set(shop.owner,(counts.get(shop.owner)??0)+1);
+  return [...counts].sort(([a],[b])=>a.localeCompare(b,'zh-CN',{numeric:true}));
+}
+function renderDashboardOwnerFilter(){
+  const visible=state.page==='work'&&state.role.startsWith('lead');
+  byId('dashboardOwnerFilter').hidden=!visible;
+  if(!visible)return;
+  const choices=dashboardOwnerChoices();
+  if(!choices.some(([owner])=>owner===state.dashboardOwner))state.dashboardOwner='';
+  const select=byId('dashboardOwner');
+  select.innerHTML=orgOptions([['','全团队店铺'],...choices.map(([name,count])=>[name,name+' · '+count+' 家店铺'])],state.dashboardOwner);
+  select.value=state.dashboardOwner;
 }
 function productStoreRows(){
   return catalog.flatMap(product=>product.channels.flatMap(channel=>{
@@ -452,6 +488,8 @@ const businessPeriods=[['0','11-11 至 11-17'],['1','11-04 至 11-10']];
 const businessMoney=amount=>'$'+amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const businessLink=(page,label,filters={})=>{
   if(!canOpenBusinessPage(page))return '<span class="muted">无明细访问权限</span>';
+  const owner=dashboardStoreOwner();
+  if(owner&&!filters.store&&['orders','ads','inventory'].includes(page))filters={...filters,owner};
   const query=new URLSearchParams(Object.entries(filters).filter(([,value])=>value!==undefined&&value!=='')).toString();
   return '<a class="drill-link" href="'+esc('#'+page+(query?'?'+query:''))+'">'+esc(label)+'</a>';
 };
@@ -774,9 +812,11 @@ function renderStoreComparison(channels,audience,stores){
   byId('channelChart').innerHTML=`<div class="section-head"><div><h2>${audience==='owner'?'渠道销售额占比':'店铺销售额对比'}</h2><p class="note">本期 · ${audience==='owner'?'占公司销售额':'USD'}</p></div></div><div class="chart-body">${audience==='owner'?'<div class="share-chart" aria-hidden="true" style="background:conic-gradient('+segments.join(',')+')"><b>'+money(total)+'</b></div>':''}${comparison.map((row,index)=>`<div class="channel-chart-row"><span>${row.name}</span><span class="track" aria-hidden="true"><i style="width:${row.now/maximum*100}%;background:${chartColors[index%chartColors.length]}"></i></span><b>${audience==='owner'?(row.now/total*100).toFixed(1)+'%':money(row.now)}</b></div>`).join('')}</div>`;
 }
 const teamSalesTargets={lead_amazon:40000,lead_multi:45000};
-function goalProgress(name,actual,target,format){
+function goalProgress(name,actual,target,format,pace){
   const percent=Math.round(actual/target*100);
-  return `<div class="goal-row"><div><strong>${esc(name)}</strong><small>${esc(format(actual))} / ${esc(format(target))}</small></div><div class="track" role="progressbar" aria-label="${esc(name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,percent)}" aria-valuetext="完成 ${percent}%"><i style="width:${Math.min(100,percent)}%"></i></div><strong>${percent}%</strong></div>`;
+  const width=Math.max(0,Math.min(100,percent));
+  const tone=pace?.tone??(actual>target?'exceeded':actual===target?'achieved':'on-track');
+  return `<div class="goal-row${pace?' performance-goal-row':''}" data-tone="${tone}"><div><strong>${esc(name)}</strong><small>${esc(format(actual))} / ${esc(format(target))}</small></div><div class="track" role="progressbar" aria-label="${esc(name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${width}" aria-valuetext="完成 ${percent}%"><i style="width:${width}%"></i></div>${pace?`<div class="goal-pace"><strong>${percent}%</strong>${paceBadge(pace)}</div>`:`<strong>${percent}%</strong>`}</div>`;
 }
 function renderGoals(audience,salesTotal,priorTotal,channels,stores){
   const panel=byId('goalPanel');
@@ -784,15 +824,16 @@ function renderGoals(audience,salesTotal,priorTotal,channels,stores){
   if(audience==='owner'){panel.innerHTML='';return}
   const personal=renderPersonalPerformance();
   if(audience!=='lead'){panel.innerHTML=personal;return}
-  const fullScope=stores.length===profile().scope.reduce((count,channel)=>count+storeDirectory[channel].length,0);
+  const owner=dashboardStoreOwner(),prefix=owner?'':'团队';
+  const fullScope=!owner&&stores.length===profile().scope.reduce((count,channel)=>count+storeDirectory[channel].length,0);
   const target=fullScope?teamSalesTargets[state.role]:null;
   const keyFigures=[['销售额较前 7 天',priorTotal?signedPercent(100*(salesTotal-priorTotal)/priorTotal):'—'],
-    ['团队订单量',sum(channels,'orders').toLocaleString('en-US')+' 笔'],['团队退款金额',money(sum(channels,'refund'))]];
-  const team=`<div class="section-head"><div><h2>团队业绩</h2><p class="note">近 7 天 · ${stores.length} 家店铺 · USD</p></div>
+    [prefix+'订单量',sum(channels,'orders').toLocaleString('en-US')+' 笔'],[prefix+'退款金额',money(sum(channels,'refund'))]];
+  const team=`<div class="section-head"><div><h2>${owner?esc(owner)+'负责店铺业绩':'团队业绩'}</h2><p class="note">近 7 天 · ${stores.length} 家店铺 · USD</p></div>
     <button type="button" data-data-panel="performanceData">业绩明细</button></div>
     <div class="team-goal-stats">${keyFigures.map(([label,value])=>`<div><small>${label}</small><strong>${value}</strong></div>`).join('')}</div>
     ${target?goalProgress('团队销售额',salesTotal,target,money):
-      `<div class="team-goal-no-target"><strong>团队销售额 ${money(salesTotal)}</strong><small class="note">当前店铺范围未设置单独目标</small></div>`}`;
+      `<div class="team-goal-no-target"><strong>${prefix}销售额 ${money(salesTotal)}</strong>${owner?'':'<small class="note">当前店铺范围未设置单独目标</small>'}</div>`}`;
   panel.innerHTML=`<div class="lead-goal-grid"><section>${personal}</section><section>${team}</section></div>`;
 }
 function tablePanel(title,sub,columns,rows){
@@ -975,7 +1016,7 @@ function renderComparisons(audience,stores,issues,costRows){
       const items=issues.filter(issue=>handlerOf(issue)===name),tracking=items.filter(issue=>state.tasks.has(issue.id)).length;
       return {name,open:items.filter(issue=>['待处理','待开始'].includes(issueStatus(issue))).length,tracking};
     }).sort((first,second)=>second.open-first.open||second.tracking-first.tracking);
-    comparisonPanel('operationsComparison','团队事项分布','按待处理数量排序 · 展示前 5 位负责人','actionPanel',
+    comparisonPanel('operationsComparison',dashboardStoreOwner()?'所选店铺事项分布':'团队事项分布','按待处理数量排序 · 展示前 5 位处理人','actionPanel',
       compareChart(byOwner.slice(0,5),[{key:'open',label:'未开始',color:orange},{key:'tracking',label:'处理中',color:blue}],value=>value+' 项'));
   }else{
     const ads=[...stores].sort((first,second)=>second.ads-first.ads).slice(0,5).map(store=>({name:store.name,ads:store.ads}));
@@ -987,7 +1028,7 @@ const digestLevels={high:'高优先级',watch:'需关注'};
 const signedPercent=value=>(value>0?'+':'')+value.toFixed(1)+'%';
 function buildDailyDigest(audience){
   const scope=storeProducts.filter(canSeeStore);
-  const isLead=audience==='lead';
+  const owner=dashboardStoreOwner(),isLead=audience==='lead'&&!owner;
   const today=transactionDates[0],yesterday=transactionDates[1];
   const daily=(rows,metric)=>[metricValue(rows,metric,0,6),metricValue(rows,metric,0,5)];
   const alerts=[],salesChanges=[];
@@ -1073,30 +1114,30 @@ function buildDailyDigest(audience){
   const roleAlerts=(isLead?leadAlerts:alerts).sort((a,b)=>Number(b.level==='high')-Number(a.level==='high'));
   const open=visibleIssues().filter(issue=>issueStatus(issue)!=='已完成').length;
   const takeaway=roleAlerts[0]?roleAlerts[0].name+' · '+roleAlerts[0].type+'。'+roleAlerts[0].action:'继续观察下一统计日的销售和退款变化。';
-  return {today,yesterday,alerts:roleAlerts,stats,finding,takeaway,audience,open};
+  return {today,yesterday,alerts:roleAlerts,stats,finding,takeaway,audience,open,owner};
 }
 let dailyDigest;
 function renderDailyDigest(audience){
   dailyDigest=buildDailyDigest(audience);
-  const {today,yesterday,alerts,stats,finding,takeaway,open}=dailyDigest;
+  const {today,yesterday,alerts,stats,finding,takeaway,open,owner}=dailyDigest;
   const isLead=audience==='lead';
   const high=alerts.filter(row=>row.level==='high').length;
   byId('digestDisclosureSummary').textContent=alerts.length?'高优先级 '+high+' 项 · 需关注 '+(alerts.length-high)+' 项':'当前无异常';
-  byId('alertDigest').innerHTML=`<div class="section-head"><div><h2>${isLead?'团队经营预警':'店铺异常指标'}</h2><p class="note">${today} · 高优先级 ${high} 项 / 需关注 ${alerts.length-high} 项</p></div>
+  byId('alertDigest').innerHTML=`<div class="section-head"><div><h2>${owner?'所选店铺异常指标':isLead?'团队经营预警':'店铺异常指标'}</h2><p class="note">${today} · 高优先级 ${high} 项 / 需关注 ${alerts.length-high} 项</p></div>
     <div class="digest-actions"><button type="button" data-digest="details">查看全部</button><button type="button" data-digest="alerts">钉钉预览</button></div></div>
     <div class="digest-body">${alerts.length?`<ul class="digest-alerts">${alerts.slice(0,3).map(row=>`<li><span class="alert-level" data-level="${row.level}">${digestLevels[row.level]}</span>
       <div><strong>${row.type} · ${esc(row.name)}</strong><small>${esc(row.text)}</small></div>${row.href}</li>`).join('')}</ul>`:'<p class="digest-summary">当前未发现达到预警阈值的指标。</p>'}</div>`;
-  byId('reportDigest').innerHTML=`<div class="section-head"><div><h2>${isLead?'团队经营日报':'店铺经营日报'}</h2><p class="note">${today} · 对比 ${yesterday} · USD</p></div>
+  byId('reportDigest').innerHTML=`<div class="section-head"><div><h2>${owner?'所选店铺经营日报':isLead?'团队经营日报':'店铺经营日报'}</h2><p class="note">${today} · 对比 ${yesterday} · USD</p></div>
     <div class="digest-actions"><button type="button" data-digest="report">钉钉预览</button></div></div>
     <div class="digest-body"><div class="digest-stats">${stats.map(stat=>`<div><small>${stat.label}</small><strong>${stat.value}</strong><small>${stat.diff}</small></div>`).join('')}</div>
     <p class="digest-summary"><strong>主要变化</strong> ${esc(finding)}</p>
     <p class="digest-summary digest-takeaway"><strong>${isLead?'协调重点':'今日处理重点'}</strong> ${esc(takeaway)}</p>
-    ${isLead?`<p class="digest-summary digest-takeaway"><strong>团队未完成事项</strong> ${open} 项 <button type="button" class="subtle" data-data-panel="actionPanel">查看跟进</button></p>`:''}</div>`;
+    ${isLead?`<p class="digest-summary digest-takeaway"><strong>${owner?'所选店铺未完成事项':'团队未完成事项'}</strong> ${open} 项 <button type="button" class="subtle" data-data-panel="actionPanel">查看跟进</button></p>`:''}</div>`;
 }
 byId('dailyDigest').onclick=event=>{
   const kind=event.target.closest('[data-digest]')?.dataset.digest;
   if(!kind||!dailyDigest||state.role==='owner')return;
-  const {today,yesterday,alerts,stats,finding,takeaway,audience,open}=dailyDigest;
+  const {today,yesterday,alerts,stats,finding,takeaway,audience,open,owner}=dailyDigest;
   const isLead=audience==='lead';
   if(kind==='details'){
     dashboardTable('alertsTable','指标预警',today+' · 日度指标与前日比较，库存按最新快照判断',
@@ -1109,7 +1150,8 @@ byId('dailyDigest').onclick=event=>{
   }
   const isReport=kind==='report';
   const receivers=isLead?viewer()+'（运营负责人）':viewer()+'（运营）';
-  const title=isReport?(isLead?'团队经营日报':'店铺经营日报'):(isLead?'团队经营预警':'店铺异常提醒');
+  const title=owner?owner+(isReport?'负责店铺经营日报':'负责店铺异常提醒'):
+    isReport?(isLead?'团队经营日报':'店铺经营日报'):(isLead?'团队经营预警':'店铺异常提醒');
   byId('dingPreviewTitle').textContent=title+' · 钉钉消息预览';
   byId('dingAudience').textContent='拟推送对象 · '+receivers;
   byId('dingTiming').textContent=isReport?'推送时机 · 按需发送，或在每日数据齐备后定时发送':
@@ -1117,7 +1159,7 @@ byId('dailyDigest').onclick=event=>{
   const list=isReport?
     [...stats.map(stat=>stat.label+' '+stat.value+(stat.diff?'（'+(stat.label==='销售下滑店铺'?'':'较前日 ')+stat.diff+'）':'')),'',
       '主要变化 '+finding,(isLead?'协调重点 ':'今日处理重点 ')+takeaway,
-      ...(isLead?['团队未完成事项 '+open+' 项']:[])]:
+      ...(isLead?[(owner?'所选店铺未完成事项 ':'团队未完成事项 ')+open+' 项']:[])]:
     [alerts.length?'共 '+alerts.length+' 项异常，以下为优先处理项。':'当前没有需要推送的异常。','',
       ...alerts.slice(0,3).map(row=>'['+digestLevels[row.level]+'] '+row.name+' · '+row.type+'\n'+row.text+'\n'+row.action),
       ...(alerts.length>3?['','其余 '+(alerts.length-3)+' 项可在学米看板查看。']:[])];
@@ -1174,14 +1216,15 @@ function render(){
   byId('layoutBoard').dataset.audience=audience;
   byId('analysisBoard').dataset.audience=audience;
   byId('roles').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.role===audience));
-  byId('platform').hidden=audience!=='lead';
+  byId('platform').hidden=audience==='owner';
   const operatorSelect=byId('operatorPreview');
   operatorSelect.hidden=audience!=='operator';
   if(audience==='operator'){
-    fillSelect(operatorSelect,operatorPreviewAccounts().map(account=>account.name));
+    fillSelect(operatorSelect,operatorPreviewAccounts(state.role).map(account=>account.name));
     operatorSelect.value=viewer();
   }
   if(audience!=='owner')byId('platform').value=state.role.endsWith('multi')?'multi':'amazon';
+  renderDashboardOwnerFilter();
   if(organizationPage){renderOrganization();return}
   const channels=channelRows(),stores=currentStores(), issues=visibleIssues(), tracking=issues.filter(issue=>state.tasks.has(issue.id)).length;
   if(dashboard&&audience==='owner'){
@@ -1207,7 +1250,7 @@ function render(){
   const storeNames=stores.map(row=>row.name),issueStores=[...new Set(issues.map(issue=>issue.store))];
   const skuRows=storeProducts.filter(canSeeStore).sort((a,b)=>b.now-a.now)
     .map(row=>({search:row.product.sku+' '+row.product.name,store:row.store,owner:row.owner,cells:[row.product.sku+' · '+row.product.name,row.store,money(row.now),signed(delta([row]))]}));
-  if(audience!=='owner')dashboardTable('actionPanel',audience==='lead'?'团队跟进事项':'我的跟进事项','按到期时间排序',['事项 / 公司 SKU','店铺','当前影响','负责人 / 期限','状态','操作'],
+  if(audience!=='owner')dashboardTable('actionPanel',dashboardStoreOwner()?'所选店铺跟进事项':audience==='lead'?'团队跟进事项':'我的跟进事项','按到期时间排序',['事项 / 公司 SKU','店铺','当前影响','负责人 / 期限','状态','操作'],
     [...issues].sort((a,b)=>a.due.localeCompare(b.due)).map(issue=>{
       const status=issueStatus(issue);
       return {search:[issue.title,issue.sku,issue.name].join(' '),store:issue.store,owner:handlerOf(issue),type:issue.type,status,cells:[issue.title+' · '+issue.sku,issue.store,issue.type==='stock'?'需核实供货':impact(issue),handlerOf(issue)+' · '+issue.due,status,'<button data-open="'+issue.id+'">查看详情</button>']};
@@ -1223,7 +1266,7 @@ function render(){
     dashboardTable('extraData','利润构成','贡献利润 = 销售额 − 下列扣减项',['扣减项','金额','占销售额'],
       costRows.map(([name,value])=>({search:name,cells:[businessLink('settlements',name,{type:name}),money(value),(value/salesTotal*100).toFixed(1)+'%']})));
   }else if(audience==='lead'){
-    dashboardTable('roleData','团队分工与店铺表现','按店铺列出负责人和经营变化',['店铺','负责人','销售额','较前 7 天','退款'],stores.map(row=>({search:row.name+' '+row.owner,store:row.name,owner:row.owner,cells:[row.name,row.owner,money(row.now),signed(delta([row])),money(row.refund)]})),storeFilters);
+    dashboardTable('roleData',dashboardStoreOwner()?'所选店铺表现':'团队分工与店铺表现','按店铺列出负责人和经营变化',['店铺','负责人','销售额','较前 7 天','退款'],stores.map(row=>({search:row.name+' '+row.owner,store:row.name,owner:row.owner,cells:[row.name,row.owner,money(row.now),signed(delta([row])),money(row.refund)]})),storeFilters);
     dashboardTable('extraData','重点商品贡献','按公司 SKU 和店铺统计',skuColumns,skuRows,storeFilters);
   }else{
     dashboardTable('roleData','我负责的 SKU','按公司 SKU 和店铺统计',skuColumns,skuRows,[storeFilters[0]]);
@@ -1722,6 +1765,7 @@ function selectProfile(audience,platform,operator=''){
   const selectedPlatform=selectedOperator?.branch??(platform==='multi'?'multi':'amazon');
   state.role=audience==='owner'?'owner':audience==='lead'?'lead_'+selectedPlatform:selectedPlatform;
   state.peer=false;
+  state.dashboardOwner='';
   byId('digestDisclosure').open=true;
   byId('analysisDisclosure').open=true;
   const candidates=(audience==='operator'?operatorPreviewAccounts():organization.users).filter(user=>user.status==='active'&&roleFor(user.role).audience===audience&&
@@ -1743,6 +1787,14 @@ byId('roles').onclick=event=>{
 };
 byId('platform').onchange=()=>selectProfile(state.role.startsWith('lead')?'lead':'operator',byId('platform').value);
 byId('operatorPreview').onchange=event=>selectProfile('operator',byId('platform').value,event.target.value);
+byId('dashboardOwner').onchange=event=>{
+  if(state.page!=='work'||!state.role.startsWith('lead'))return;
+  state.dashboardOwner=event.target.value;
+  byId('question').value='';
+  clearAttachmentDraft();
+  render();
+  renderConversation(true);
+};
 const moduleTitles={metrics:'核心指标',dailyDigest:'异常指标与经营日报',executiveDigest:'经营决策摘要',aiPanel:'AI 经营分析',chartDeck:'业绩变化拆解',goalPanel:'我的指标',inventoryComparison:'店铺库存结构',operationsComparison:'经营对比',costStructure:'经营成本构成'};
 const wideModules=new Set(['metrics','dailyDigest','executiveDigest','goalPanel']);
 const layouts=new Map();
@@ -1859,7 +1911,7 @@ const pairRecords=[
   {id:'amz-pack',channel:'Amazon',store:'Amazon 美国旗舰店',source:'AMZ-CUP-001-2PK-US'},
   {id:'wm-bag',channel:'Walmart',store:'Walmart 美国店',source:'BAG-007'},
   {id:'tt-box',channel:'TikTok Shop',store:'TikTok Shop 英国店',source:'TT-BOX-015-UK'},
-  {id:'wm-cup',channel:'Walmart',store:'Walmart 美国店',source:'WM-CUP-001',target:'CUP-001',actor:'运营D',time:'11-17 14:20'},
+  {id:'wm-cup',channel:'Walmart',store:'Walmart 美国店',source:'WM-CUP-001',target:'CUP-001',actor:'运营1',time:'11-17 14:20'},
   ...[
     ['Amazon',0,'AMZ-ORG-021-US'],['Amazon',0,'AMZ-LGT-023-US'],
     ['Amazon',1,'MAT-011'],['Amazon',1,'CA-BOX-032'],
@@ -1967,6 +2019,7 @@ function adEvidenceAnswer(followup=''){
 function renderBusinessDirectory(stores,channels){
   const scope=storeProducts.filter(canSeeStore);
   const storeFilters=[['channel','平台',profile().scope],['store','店铺',stores.map(row=>row.name)]];
+  if(state.role.startsWith('lead'))storeFilters.push(['owner','店铺负责人',[...new Set(stores.map(row=>row.owner))]]);
   const timeFilters=[['period','统计周期',businessPeriods],['date','业务日期',transactionDates]];
   if(state.page==='orders'){
     const refundsView=businessRoute.get('view')==='refunds';
@@ -2107,7 +2160,7 @@ function fillSelect(element,values,empty){
 const catalogPage={index:1,size:10},pairPage={index:1,size:10};
 const dashboardLists=new Map();
 function dashboardTable(id,title,subtitle,columns,rows,filters=[],summarize,initialFilters={}){
-  const panel=byId(id),key=state.role+':'+viewer()+':'+id;
+  const panel=byId(id),key=JSON.stringify([state.role,viewer(),dashboardStoreOwner(),id]);
   let list=dashboardLists.get(key);
   if(!list){list={page:{index:1,size:10},query:'',selected:{...initialFilters}};dashboardLists.set(key,list)}
   list.rows=rows;list.filters=filters;
@@ -2322,8 +2375,9 @@ function initialOrganization(){
     }
     user.shops.push(shop.name);
   }
-  return {departments,roles,users};
+  return {departments,roles,users,operatorRosterVersion:2};
 }
+const operatorExampleNames={amazon:['运营A','运营B','运营C','运营D','运营E'],multi:['运营1','运营2','运营3','运营4','运营5']};
 const organizationKey='xuemi.organization.v1';
 function loadOrganization(){
   try{
@@ -2341,10 +2395,33 @@ function loadOrganization(){
         owner.realName='胡总';
         for(const department of stored.departments)if(department.supervisor==='周宁')department.supervisor='胡总';
       }
-      for(const [name,department,branch] of [['运营B','amazon','amazon'],['运营C','tiktok','multi']]){
-        if(!stored.users.some(user=>user.name===name))stored.users.push({
-          name,department,branch,role:'operator',status:'active',shops:allShops.filter(shop=>shop.owner===name).map(shop=>shop.name)
-        });
+      if(stored.operatorRosterVersion!==2){
+        const seeded=initialOrganization().users.filter(user=>user.role==='operator');
+        const legacyShops=new Map();
+        for(const [channel,stores] of Object.entries(storeDirectory)){
+          stores.forEach(([name],index)=>{
+            const former=channel==='Amazon'?index<5?'A':name.endsWith('德国旗舰店')?'B':String(index+4):
+              channel==='Walmart'?index<5?'D':String(index+29):index===1?'C':index<4?'E':String(index+38);
+            const owner='运营'+former;
+            if(!legacyShops.has(owner))legacyShops.set(owner,[]);
+            legacyShops.get(owner).push(name);
+          });
+        }
+        const untouched=user=>{
+          const original=legacyShops.get(user.name);
+          return original&&user.role==='operator'&&user.status==='active'&&!user.realName&&!user.phone&&!user.email&&
+            user.shops.length===original.length&&original.every(shop=>user.shops.includes(shop))&&
+            !stored.departments.some(dept=>dept.supervisor===user.name);
+        };
+        stored.users=stored.users.filter(user=>seeded.some(account=>account.name===user.name)||!untouched(user));
+        for(const account of seeded){
+          const existing=stored.users.find(user=>user.name===account.name);
+          if(!existing)stored.users.push(account);
+          else if(untouched(existing)){
+            Object.assign(existing,{department:account.department,branch:account.branch,shops:account.shops});
+          }
+        }
+        stored.operatorRosterVersion=2;
       }
       return stored;
     }
@@ -2353,9 +2430,11 @@ function loadOrganization(){
 }
 const organization=loadOrganization();
 const roleFor=id=>organization.roles.find(row=>row.id===id);
-const operatorPreviewNames=['运营A','运营B','运营C','运营D'];
-const operatorPreviewAccounts=()=>operatorPreviewNames.map(name=>
-  organization.users.find(row=>row.name===name&&row.status==='active'&&roleFor(row.role).audience==='operator')).filter(Boolean);
+function operatorPreviewAccounts(branch){
+  const roster=branch?operatorExampleNames[branch]:Object.values(operatorExampleNames).flat();
+  return roster.map(name=>organization.users.find(row=>row.name===name&&row.status==='active'&&
+    roleFor(row.role).audience==='operator'&&(!branch||row.branch===branch))).filter(Boolean);
+}
 const activeManagedAccount=()=>organization.users.find(row=>row.name===viewer()&&row.status==='active');
 function currentAccessRole(){
   const account=organization.users.find(row=>row.name===viewer());
@@ -2710,45 +2789,61 @@ byId('organizationPage').onclick=event=>{
 };
 const performanceQuarter='2026Q4';
 const performanceYear=performanceQuarter.slice(0,4);
+const performanceAsOf='2026-12-02';
 const performanceKey='xuemi.performance.plans.v1';
 const performanceHeaders=['员工账号','周期','指标名称','目标值','单位','实际值','取数说明','关联年度指标','完成量','统计总量'];
 const planStates={pending:'待确认',published:'已发布',revision:'已发布 · 更新待确认'};
 const cycleLabel=cycle=>cycle.includes('Q')?cycle.slice(0,4)+' 年第 '+cycle.slice(-1)+' 季度':cycle+' 年度';
 const planKey=(account,cycle)=>JSON.stringify([account,cycle]);
 function initialPerformancePlans(){
-  const specs={
-    运营A:[
-      ['个人归属销售额','USD',590000,[[130000,126000],[145000,151000],[155000,149200],[160000,126400]],'按个人业绩归属汇总'],
-      ['重点商品推广计划落地','项',25,[[5,5],[6,6],[6,5],[8,5]],'已验收的推广方案'],
-      ['选品通过评审','款',41,[[8,7],[10,10],[11,10],[12,8]],'评审通过记录'],
-      ['商品链接维护','条',88,[[18,18],[22,20],[24,23],[24,15]],'已完成并复核']
-    ],
-    运营B:[
-      ['新品链接上线','条',32,[[6,6],[8,9],[8,7],[10,6]],'通过发布验收'],
-      ['选品通过评审','款',24,[[5,4],[6,6],[6,7],[7,4]],'评审通过记录'],
-      ['重点商品转化率','%',4.5,[[4,145,4000],[4.2,205,5000],[4.4,275,6000],[4.5,190,5000]],'指定商品成交订单 ÷ 访问量']
-    ],
-    运营C:[
-      ['短视频商品上架','款',28,[[5,4],[6,7],[8,7],[9,7]],'审核通过且已上线'],
-      ['内容素材交付','条',100,[[18,19],[24,20],[28,26],[30,19]],'已验收素材'],
-      ['联动推广活动完成','场',10,[[1,1],[2,2],[3,3],[4,2]],'已结束并提交复盘']
-    ],
-    运营D:[
-      ['个人归属订单量','笔',6150,[[1300,1245],[1450,1498],[1600,1590],[1800,1215]],'按个人业绩归属汇总'],
-      ['商品链接维护','条',98,[[20,21],[24,24],[26,25],[28,22]],'已完成并复核'],
-      ['售后工单按期处理率','%',96,[[94,90,100],[95,114,120],[95,115,120],[96,93,100]],'按本季度到期工单统计']
-    ],
-    陈晨:[
-      ['团队经营复盘完成数','次',48,[[12,11],[12,12],[12,12],[12,7]],'已提交并通过审核的复盘'],
-      ['重点事项按期闭环率','%',95,[[90,22,25],[92,47,50],[94,24,25],[95,23,25]],'按本季度到期事项统计'],
-      ['改进方案落地数','项',10,[[2,2],[2,3],[3,3],[3,2]],'已验收的改进方案']
-    ],
-    沈青:[
-      ['改进方案落地数','项',12,[[2,2],[3,4],[3,3],[4,2]],'已验收的改进方案'],
-      ['团队经营复盘完成数','次',48,[[11,10],[12,12],[13,12],[12,7]],'已提交并通过审核的复盘'],
-      ['重点事项按期闭环率','%',95,[[94,37,40],[94,49,50],[95,28,30],[95,87,100]],'按本季度到期事项统计']
-    ]
+  const figures={
+    运营A:{sales:[[130000,126000],[145000,151000],[155000,149200],[160000,126400]],
+      units:[[2600,2490],[2900,3010],[3100,2910],[3200,2160]],gross:[[31200,29400],[34800,37750],[37200,35210],[38400,19200]],
+      order:['sales','units','gross','margin']},
+    运营B:{sales:[[96000,92300],[105000,109500],[112000,104600],[120000,98700]],
+      units:[[1900,1845],[2150,2270],[2300,2160],[2500,2750]],gross:[[26880,25900],[29400,31750],[31360,19800],[33600,21840]],
+      order:['units','gross','margin']},
+    运营5:{sales:[[82000,76100],[92000,95700],[100000,95400],[115000,91300]],
+      units:[[2000,1920],[2300,2450],[2500,2360],[2800,1510]],gross:[[20500,18700],[23000,24600],[25000,22600],[28750,23800]],
+      order:['sales','units','margin']},
+    运营1:{sales:[[112000,109000],[124000,129400],[136000,134100],[152000,152000]],
+      units:[[2200,2080],[2500,2570],[2700,2640],[3100,2410]],gross:[[26880,26100],[29760,32200],[32640,31000],[36480,38000]],
+      order:['sales','gross','margin']},
+    陈晨:{sales:[[510000,496000],[545000,566000],[585000,568000],[620000,516000]],
+      units:[[10000,9660],[10800,11320],[11700,11300],[12400,10400]],gross:[[127500,121200],[136250,150900],[146250,134400],[155000,93000]],
+      order:['sales','gross','margin','units']},
+    沈青:{sales:[[465000,439000],[502000,516000],[553000,542000],[600000,469000]],
+      units:[[11000,10600],[12200,12700],[13200,12950],[14500,9600]],gross:[[111600,104900],[120480,128000],[132720,126400],[144000,108800]],
+      order:['sales','units','margin','gross']}
   };
+  for(const [name,template,factor,actualFactor,order] of [
+    ['运营C','运营B',.78,.93,['sales','units','margin']],
+    ['运营D','运营A',.85,1.03,['sales','gross','margin']],
+    ['运营E','运营B',.67,1.09,['sales','units','gross']],
+    ['运营2','运营1',.83,.9,['sales','units','margin']],
+    ['运营3','运营1',.71,1.04,['units','gross','margin']],
+    ['运营4','运营5',1.14,.98,['sales','gross','margin']]
+  ]){
+    const values=key=>figures[template][key].map(([target,actual])=>
+      [Math.round(target*factor),Math.round(actual*factor*actualFactor)]);
+    figures[name]={sales:values('sales'),units:values('units'),gross:values('gross'),order};
+  }
+  const specs=Object.fromEntries(Object.entries(figures).map(([account,figures])=>{
+    const prefix=['陈晨','沈青'].includes(account)?'负责业务':'个人归属';
+    const total=rows=>rows.reduce((result,[target])=>result+target,0);
+    const scope='按'+prefix+'口径汇总';
+    const metrics={
+      sales:[prefix+'销售额','USD',total(figures.sales),figures.sales,scope],
+      units:[prefix+'销量','件',total(figures.units),figures.units,scope],
+      gross:[prefix+'毛利额','USD',total(figures.gross),figures.gross,scope],
+      margin:[prefix+'毛利率','%',100*total(figures.gross)/total(figures.sales),
+        figures.sales.map(([salesTarget,salesActual],index)=>{
+          const [grossTarget,grossActual]=figures.gross[index];
+          return [100*grossTarget/salesTarget,grossActual,salesActual];
+        }),'同口径的毛利额 ÷ 销售额']
+    };
+    return [account,figures.order.map(key=>metrics[key])];
+  }));
   const plans={};
   const add=(account,cycle,status,metrics,importedAt)=>{
     plans[planKey(account,cycle)]={account,cycle,[status]:{metrics,version:1,importedAt,
@@ -2764,8 +2859,8 @@ function initialPerformancePlans(){
       }),date+' 15:00');
     });
   }
-  add('沈青','2027','published',[{name:'改进方案落地数',unit:'项',target:16,actual:null}], '2026/12/01 09:30');
-  add('沈青','2027Q1','draft',[{name:'改进方案落地数',unit:'项',target:5,actual:null,source:'按已验收记录统计',annual:'改进方案落地数'}], '2026/12/02 10:00');
+  add('沈青','2027','published',[{name:'负责业务销售额',unit:'USD',target:2450000,actual:null},{name:'负责业务毛利额',unit:'USD',target:612500,actual:null}], '2026/12/01 09:30');
+  add('沈青','2027Q1','draft',[{name:'负责业务销售额',unit:'USD',target:550000,actual:null,source:'按负责业务口径汇总',annual:'负责业务销售额'},{name:'负责业务毛利额',unit:'USD',target:137500,actual:null,source:'按负责业务口径汇总',annual:'负责业务毛利额'}], '2026/12/02 10:00');
   return plans;
 }
 let performancePlans;
@@ -2774,7 +2869,7 @@ const demoPerformancePlans=initialPerformancePlans();
 if(!performancePlans||Array.isArray(performancePlans)||typeof performancePlans!=='object'){
   performancePlans=demoPerformancePlans;
 }else{
-  for(const account of ['运营B','运营C','运营D']){
+  for(const account of Object.values(operatorExampleNames).flat()){
     if(!Object.values(performancePlans).some(plan=>plan.account===account)){
       for(const [key,plan] of Object.entries(demoPerformancePlans))if(plan.account===account)performancePlans[key]=plan;
     }
@@ -2790,9 +2885,15 @@ if(!performancePlans||Array.isArray(performancePlans)||typeof performancePlans!=
       performancePlans[key]=demoPerformancePlans[key];
     }
   }
+  const editedYears=new Set(Object.entries(performancePlans).filter(([key,plan])=>
+    plan.published?.publishedAt||(plan.draft&&(!demoPerformancePlans[key]?.draft||
+      plan.draft.importedAt!==demoPerformancePlans[key].draft.importedAt)))
+    .map(([,plan])=>planKey(plan.account,plan.cycle.slice(0,4))));
   for(const [key,plan] of Object.entries(demoPerformancePlans)){
     const existing=performancePlans[key];
-    if(existing?.published?.version===1&&!existing.published.publishedAt&&!existing.published.importedAt&&!existing.draft){
+    if(editedYears.has(planKey(plan.account,plan.cycle.slice(0,4))))continue;
+    if((existing?.published?.version===1&&(!existing.published.importedAt||existing.published.importedAt===plan.published?.importedAt)&&!existing.draft)||
+      (existing?.draft?.version===1&&existing.draft.importedAt===plan.draft?.importedAt&&!existing.published)){
       performancePlans[key]=plan;
       continue;
     }
@@ -2805,7 +2906,38 @@ const findPerformancePlan=(account,cycle)=>performancePlans[planKey(account,cycl
 const eligibleForPerformance=account=>organization.users.some(user=>user.name===account&&roleFor(user.role).audience!=='owner');
 const annualPlanFor=plan=>findPerformancePlan(plan.account,plan.cycle.slice(0,4));
 const performanceState=plan=>plan?.published?(plan.draft?'revision':'published'):plan?.draft?'pending':'unplanned';
-const goalValue=(value,unit)=>unit==='USD'?money(value):value.toLocaleString('zh-CN',{maximumFractionDigits:1})+(unit==='%'?'%':' '+unit);
+const goalValue=(value,unit)=>unit==='USD'?(value<0?signed(value):money(value)):value.toLocaleString('zh-CN',{maximumFractionDigits:1})+(unit==='%'?'%':' '+unit);
+function performanceTimeProgress(cycle){
+  const year=Number(cycle.slice(0,4)),quarter=Number(cycle.split('Q')[1]);
+  const start=Date.UTC(year,quarter?(quarter-1)*3:0,1),end=Date.UTC(year,quarter?quarter*3:12,1);
+  const cutoff=Date.parse(performanceAsOf+'T00:00:00Z')+86400000;
+  return Math.max(0,Math.min(1,(cutoff-start)/(end-start)));
+}
+const paceTolerance=5;
+function performancePace(row,actual,cycle,quarters=[]){
+  const elapsed=performanceTimeProgress(cycle);
+  if(!elapsed)return {label:'尚未开始',tone:'neutral',detail:'统计周期尚未开始'};
+  if(actual===null)return {label:'待更新',tone:'neutral',detail:'等待实际值'};
+  if(row.unit==='%'){
+    const gap=Math.round((actual-row.target)*10)/10;
+    return {label:gap>0?'高于目标':gap<0?'低于目标':'达到目标',tone:gap>0?'ahead':gap<0?'behind':'achieved',
+      detail:gap?'较目标 '+(gap>0?'+':'')+gap.toFixed(1)+' 个百分点':'与目标一致'};
+  }
+  const basisTargets=quarters.map(quarter=>sum(quarter.metrics,'target'));
+  const useSplit=quarters.length===4&&basisTargets.every(value=>value>0)&&
+    Math.abs(basisTargets.reduce((total,value)=>total+value,0)-row.target)<.01;
+  const reference=useSplit?quarters.reduce((total,quarter,index)=>total+basisTargets[index]*performanceTimeProgress(quarter.cycle),0)/row.target:elapsed;
+  const detail='同期应达 '+(reference*100).toFixed(1)+'%'+(useSplit?'（按季度目标拆解）':'');
+  if(actual>row.target)return {label:'超额完成',tone:'exceeded',detail};
+  if(actual===row.target)return {label:'已达标',tone:'achieved',detail};
+  if(elapsed===1)return {label:'未达标',tone:'behind',detail};
+  const gap=100*(actual/row.target-reference);
+  return gap<-paceTolerance?{label:'进度滞后',tone:'behind',detail}:
+    gap>paceTolerance?{label:'进度领先',tone:'ahead',detail}:{label:'按进度',tone:'on-track',detail};
+}
+function paceBadge(pace){
+  return '<span class="pace-tag" data-tone="'+pace.tone+'" title="'+esc(pace.detail)+'">'+pace.label+'</span>';
+}
 function annualMetricProgress(plan,row){
   const quarters=[1,2,3,4].map(quarter=>{
     const cycle=plan.cycle+'Q'+quarter;
@@ -2832,7 +2964,8 @@ function annualQuarterCell(quarter,unit){
 function renderPersonalPerformance(){
   const account=viewer(),plan=findPerformancePlan(account,performanceQuarter);
   const initialCycle=findPerformancePlan(account,performanceYear)?.published?performanceYear:performanceQuarter;
-  const header='<div class="section-head"><div><h2>我的指标</h2><p class="note">'+cycleLabel(performanceQuarter)+'</p></div>'+
+  const header='<div class="section-head"><div><h2>我的指标</h2><p class="note">'+cycleLabel(performanceQuarter)+
+    ' · 截至 '+performanceAsOf.slice(5)+' · 季度时间进度 '+(100*performanceTimeProgress(performanceQuarter)).toFixed(1)+'%</p></div>'+
     '<button type="button" data-personal-cycle="'+initialCycle+'">查看绩效记录</button></div>';
   const previous=Object.values(performancePlans).filter(item=>item.account===account&&item.cycle.includes('Q')&&
     item.cycle<performanceQuarter&&item.published).sort((a,b)=>b.cycle.localeCompare(a.cycle))[0];
@@ -2844,7 +2977,7 @@ function renderPersonalPerformance(){
   }
   const rows=plan.published.metrics.slice(0,3).map(row=>row.actual===null?
     '<div class="goal-row"><div><strong>'+esc(row.name)+'</strong><small>目标 '+esc(goalValue(row.target,row.unit))+'</small></div><small>待更新实际值</small></div>':
-    goalProgress(row.name,row.actual,row.target,value=>goalValue(value,row.unit))).join('');
+    goalProgress(row.name,row.actual,row.target,value=>goalValue(value,row.unit),performancePace(row,row.actual,performanceQuarter))).join('');
   return header+rows+(plan.draft?'<div class="performance-empty"><small class="note">有更新待确认，当前展示已发布版本</small></div>':'');
 }
 function renderPerformancePlans(){
@@ -2873,7 +3006,7 @@ function parsePerformanceDrafts(input){
     const columns=line.split('\t').map(value=>value.trim());
     const [account,rawCycle,name,target,unit,actual='',source='',annual='',completed='',total='']=columns;
     const cycle=rawCycle?.toUpperCase();
-    const number=value=>/^\d+(?:\.\d+)?$/.test(value??'')&&Number.isFinite(Number(value));
+    const number=value=>/^-?\d+(?:\.\d+)?$/.test(value??'')&&Number.isFinite(Number(value));
     const key=planKey(account,cycle);
     const metrics=grouped.get(key)?.metrics??[];
     const reason=columns.length>performanceHeaders.length?'列数超过模板':
@@ -2882,7 +3015,7 @@ function parsePerformanceDrafts(input){
       !/^20\d{2}(?:Q[1-4])?$/.test(cycle??'')?'周期格式无效':
       !name||!unit?'指标名称或单位为空':
       !number(target)||Number(target)<=0?'目标值须大于 0':
-      actual&&!number(actual)?'实际值须为非负数':
+      actual&&(!number(actual)||(Number(actual)<0&&unit!=='USD'&&unit!=='%'))?'请填写有效的实际值':
       (completed||total)&&(unit!=='%'||!number(completed)||!number(total)||Number(total)<=0||Number(completed)>Number(total))?'比例指标须填写有效的完成量和统计总量，完成量不能超过总量':
       annual&&cycle.length===4?'年度计划无需填写关联年度指标':
       metrics.some(row=>row.name===name)?'同一员工、同一周期的指标名称重复':'';
@@ -2910,8 +3043,8 @@ byId('openPerformanceImport').onclick=()=>{
 byId('performanceInput').oninput=resetPerformanceImport;
 byId('fillPerformanceTemplate').onclick=()=>{
   byId('performanceInput').value=[performanceHeaders,
-    ['沈青','2027Q1','改进方案落地数','5','项','','主管确认','改进方案落地数'],
-    ['沈青','2027Q1','月度团队复盘完成数','3','次','','以已提交复盘为准','']].map(row=>row.join('\t')).join('\n');
+    ['沈青','2027Q1','负责业务销售额','550000','USD','','按负责业务口径汇总','负责业务销售额'],
+    ['沈青','2027Q1','负责业务毛利额','137500','USD','','按负责业务口径汇总','负责业务毛利额']].map(row=>row.join('\t')).join('\n');
   resetPerformanceImport();
 };
 byId('performanceImportForm').onsubmit=event=>{
@@ -2970,14 +3103,20 @@ function showPerformancePlan(plan,admin=false,cycle=plan?.cycle){
     delete panel.dataset.listKey;
     panel.dataset.planShape=String(isQuarter);
   }
-  const columns=isQuarter?['指标','季度目标','实际','达成率','取数说明','关联年度指标']:
-    ['年度指标','年度目标','年度累计实际','年度达成率','Q1 实际 / 目标','Q2 实际 / 目标','Q3 实际 / 目标','Q4 实际 / 目标','汇总口径'];
-  dashboardTable('performancePlanMetrics','指标明细',isQuarter?'关联年度指标说明该季度目标归属。':'按已发布的季度结果汇总年度进度。',
+  const columns=isQuarter?['指标','季度目标','实际','达成率','进度判断','取数说明','关联年度指标']:
+    ['年度指标','年度目标','年度累计实际','年度达成率','进度判断','Q1 实际 / 目标','Q2 实际 / 目标','Q3 实际 / 目标','Q4 实际 / 目标','汇总口径'];
+  const timing=performanceTimeProgress(cycle);
+  const basis=(timing>0&&timing<1?'截至 '+performanceAsOf+' · ':'')+
+    '累计指标与同期应达进度相差不超过 '+paceTolerance+' 个百分点时视为按进度。比例指标直接对比目标。';
+  dashboardTable('performancePlanMetrics','指标明细',basis,
     columns,version.metrics.map(row=>{
       const progress=isQuarter?row:annualMetricProgress(plan,row);
       const actual=progress.actual;
+      const pace=performancePace(row,actual,cycle,progress.quarters);
       const headline=[esc(row.name),esc(goalValue(row.target,row.unit)),
-        actual===null?'待更新':esc(goalValue(actual,row.unit)),actual===null?'待计算':Math.round(actual/row.target*100)+'%'];
+        actual===null?'待更新':esc(goalValue(actual,row.unit)),
+        actual===null?'待计算':`<strong class="pace-percent" data-tone="${pace.tone}">${Math.round(actual/row.target*100)}%</strong>`,
+        paceBadge(pace)+'<small class="pace-detail">'+esc(pace.detail)+'</small>'];
       const details=isQuarter?[esc(row.source||'以季度确认值为准'),esc(row.annual||'未关联')]:
         [...progress.quarters.map(quarter=>esc(annualQuarterCell(quarter,row.unit))),esc(progress.source)];
       return {search:row.name,cells:[...headline,...details]};
