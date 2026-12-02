@@ -110,6 +110,10 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .work-disclosure>.layout-board{padding:10px}
 .work-disclosure>.layout-board>*{min-width:0}
 .layout-group-label{grid-column:1/-1;color:var(--sub);font-size:12px;margin:4px 0 0}
+.performance-empty{padding:1px 13px 13px}.performance-empty p{margin:4px 0 8px}
+.performance-import{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.performance-import textarea{width:100%;font:inherit;min-height:100px;border:1px solid var(--line);border-radius:6px;padding:8px}
+.performance-import pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.performance-status{margin:0}
 </style>
 </head>
 <body>
@@ -127,6 +131,7 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <a href="#departments" data-organization-page="departments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg>部门管理</a>
 <a href="#users" data-organization-page="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-3.9"/></svg>用户管理</a>
 <a href="#roles" data-organization-page="roles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.6 7.7 7 10 4.4-2.3 7-5.7 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>角色管理</a>
+<a href="#performance" data-organization-page="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m7 15 4-4 2 2 4-5m-4 0h4v4"/></svg>绩效计划</a>
 </nav></div></aside><main>
 <div class="page-head"><h1 id="title"></h1><div class="page-actions"><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><button id="quickAnalysis" type="button">AI 经营分析</button><button id="editLayout" type="button">自定义布局</button></div></div>
 <section id="work"><div class="layout-board" id="layoutBoard"><div class="wide" id="metrics"></div>
@@ -166,6 +171,10 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <section id="inventory" class="panel" hidden><div id="inventoryTable"></div></section>
 <section id="settlements" class="panel" hidden><div id="settlementTable"></div></section>
 <section id="organizationPage" hidden>
+  <section class="panel" id="performancePage" hidden>
+    <div class="section-head"><h2>年度与季度绩效计划</h2><button type="button" class="primary" id="openPerformanceImport">导入绩效表</button></div>
+    <div id="performancePlans"></div>
+  </section>
   <div class="org-split" id="departmentPage" hidden>
     <aside class="panel org-tree-panel"><div class="section-head"><h2>组织架构</h2><button type="button" data-org-action="add-dept">新增部门</button></div>
       <div class="org-tree" id="departmentTree"></div></aside>
@@ -187,6 +196,27 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
   </div>
 </section>
 </main></div>
+<dialog id="performanceImportDialog" aria-labelledby="performanceImportTitle">
+  <div class="dialog-head"><h2 id="performanceImportTitle">导入绩效表</h2><form method="dialog"><button>关闭</button></form></div>
+  <form class="performance-import" id="performanceImportForm">
+    <label for="performanceInput">从 Excel 复制含表头的区域，再粘贴到下方</label>
+    <small class="note">列顺序：员工账号 / 周期 / 指标名称 / 目标值 / 单位 / 实际值 / 取数说明 / 关联年度指标 / 完成量 / 统计总量。后五列可留空，比例指标可填末两列用于年度加权计算。</small>
+    <textarea id="performanceInput" required placeholder="员工账号　周期　指标名称　目标值　单位　实际值　取数说明　关联年度指标"></textarea>
+    <div class="digest-actions"><button type="button" id="fillPerformanceTemplate">填入示例</button><button type="submit">校验预览</button>
+      <button type="button" id="savePerformanceDrafts" class="primary" disabled>保存为待确认</button></div>
+    <pre id="performanceImportStatus" role="status"></pre><div id="performanceImportPreview" hidden></div>
+  </form>
+</dialog>
+<dialog id="performancePlanDialog" aria-labelledby="performancePlanTitle">
+  <div class="dialog-head"><h2 id="performancePlanTitle">季度指标</h2><form method="dialog"><button>关闭</button></form></div>
+  <nav id="personalQuarterTabs" class="sku-tabs" aria-label="查看绩效记录" hidden>
+    <button id="personalAnnualTab" type="button" data-performance-quarter="annual" hidden>年度目标</button>
+    <button type="button" data-performance-quarter="1">Q1</button><button type="button" data-performance-quarter="2">Q2</button>
+    <button type="button" data-performance-quarter="3">Q3</button><button type="button" data-performance-quarter="4">Q4</button>
+  </nav>
+  <div class="dialog-body"><p id="performancePlanStatus" class="note"></p><div id="performancePlanMetrics"></div>
+    <div class="digest-actions"><button type="button" id="publishPerformancePlan" class="primary" hidden>确认发布整份计划</button></div></div>
+</dialog>
 <dialog id="organizationDialog" aria-labelledby="organizationDialogTitle">
   <div class="dialog-head"><h2 id="organizationDialogTitle"></h2><form method="dialog"><button>关闭</button></form></div>
   <form id="organizationForm" class="dialog-body org-form"><div id="organizationFields"></div>
@@ -338,7 +368,7 @@ function distribute(total,weights){
 const storeDirectory={
   Amazon:[['Amazon 美国旗舰店','运营A',64,61],['Amazon 加拿大店','运营A',36,39]],
   Walmart:[['Walmart 美国店','运营D',100,100]],
-  'TikTok Shop':[['TikTok Shop 美国店','运营E',63,60],['TikTok Shop 英国店','运营E',37,40]]
+  'TikTok Shop':[['TikTok Shop 美国店','运营E',63,60],['TikTok Shop 英国店','运营C',37,40]]
 };
 for(const [channel,names] of Object.entries({
   Amazon:['美国家居店','美国生活馆','美国户外店','加拿大生活馆','英国旗舰店','英国家居店','德国旗舰店','法国旗舰店','意大利店','西班牙店','日本旗舰店','澳洲旗舰店'],
@@ -346,7 +376,8 @@ for(const [channel,names] of Object.entries({
   'TikTok Shop':['美国家居店','美国生活馆','美国户外店','英国生活馆','英国收纳店','英国户外店']
 })){
   storeDirectory[channel].push(...names.map((name,index)=>[channel+' '+name,
-    channel==='Amazon'&&index<3?'运营A':channel==='Walmart'&&index<4?'运营D':channel==='TikTok Shop'&&index<2?'运营E':'运营'+({Amazon:6,Walmart:30,'TikTok Shop':40}[channel]+index),4+index%4,4+(index+1)%4]));
+    channel==='Amazon'&&index<3?'运营A':channel==='Amazon'&&name==='德国旗舰店'?'运营B':
+      channel==='Walmart'&&index<4?'运营D':channel==='TikTok Shop'&&index<2?'运营E':'运营'+({Amazon:6,Walmart:30,'TikTok Shop':40}[channel]+index),4+index%4,4+(index+1)%4]));
 }
 function storeWeights(stores,column){
   const total=stores.reduce((acc,store)=>acc+store[column],0);
@@ -742,26 +773,16 @@ function renderStoreComparison(channels,audience,stores){
   delete byId('channelChart').dataset.listKey;
   byId('channelChart').innerHTML=`<div class="section-head"><div><h2>${audience==='owner'?'渠道销售额占比':'店铺销售额对比'}</h2><p class="note">本期 · ${audience==='owner'?'占公司销售额':'USD'}</p></div></div><div class="chart-body">${audience==='owner'?'<div class="share-chart" aria-hidden="true" style="background:conic-gradient('+segments.join(',')+')"><b>'+money(total)+'</b></div>':''}${comparison.map((row,index)=>`<div class="channel-chart-row"><span>${row.name}</span><span class="track" aria-hidden="true"><i style="width:${row.now/maximum*100}%;background:${chartColors[index%chartColors.length]}"></i></span><b>${audience==='owner'?(row.now/total*100).toFixed(1)+'%':money(row.now)}</b></div>`).join('')}</div>`;
 }
-const goals={
-  amazon:{sales:35000,selection:[3,5],listing:[8,10]},
-  multi:{sales:40000,selection:[4,6],listing:[6,9]},
-  lead:{reviews:[3,4],onTimeRate:[88,95],improvements:[2,3]},
-  lead_amazon:{reviews:[1,1],onTimeRate:[92,95],improvements:[2,3]},
-  lead_multi:{reviews:[1,1],onTimeRate:[87,95],improvements:[1,3]}
-};
 const teamSalesTargets={lead_amazon:40000,lead_multi:45000};
 function goalProgress(name,actual,target,format){
   const percent=Math.round(actual/target*100);
-  return `<div class="goal-row"><div><strong>${name}</strong><small>${format(actual)} / ${format(target)}</small></div><div class="track" role="progressbar" aria-label="${name}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,percent)}" aria-valuetext="完成 ${percent}%"><i style="width:${Math.min(100,percent)}%"></i></div><strong>${percent}%</strong></div>`;
+  return `<div class="goal-row"><div><strong>${esc(name)}</strong><small>${esc(format(actual))} / ${esc(format(target))}</small></div><div class="track" role="progressbar" aria-label="${esc(name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,percent)}" aria-valuetext="完成 ${percent}%"><i style="width:${Math.min(100,percent)}%"></i></div><strong>${percent}%</strong></div>`;
 }
 function renderGoals(audience,salesTotal,priorTotal,channels,stores){
-  const panel=byId('goalPanel'), goal=goals[state.role];
-  panel.hidden=!goal;
-  if(!goal){panel.innerHTML='';return}
-  const metrics=audience==='lead'?
-    [['团队经营复盘完成数',...goal.reviews,value=>value+' 次'],['重点事项按期闭环率',...goal.onTimeRate,value=>value+'%'],['改进方案落地数',...goal.improvements,value=>value+' 项']]:
-    [['个人归属销售额',salesTotal,goal.sales,money],['选品通过评审',...goal.selection,value=>value+' 款'],['完成商品链接维护',...goal.listing,value=>value+' 条']];
-  const personal=`<div class="section-head"><div><h2>我的指标</h2><p class="note">${audience==='lead'?'本期管理指标 · 实际 / 目标':'本期个人考核 · 已完成 / 目标'}</p></div></div>${metrics.map(items=>goalProgress(...items)).join('')}`;
+  const panel=byId('goalPanel');
+  panel.hidden=audience==='owner';
+  if(audience==='owner'){panel.innerHTML='';return}
+  const personal=renderPersonalPerformance();
   if(audience!=='lead'){panel.innerHTML=personal;return}
   const fullScope=stores.length===profile().scope.reduce((count,channel)=>count+storeDirectory[channel].length,0);
   const target=fullScope?teamSalesTargets[state.role]:null;
@@ -1153,11 +1174,11 @@ function render(){
   byId('layoutBoard').dataset.audience=audience;
   byId('analysisBoard').dataset.audience=audience;
   byId('roles').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.role===audience));
-  byId('platform').hidden=audience==='owner';
+  byId('platform').hidden=audience!=='lead';
   const operatorSelect=byId('operatorPreview');
   operatorSelect.hidden=audience!=='operator';
   if(audience==='operator'){
-    fillSelect(operatorSelect,teamMembers());
+    fillSelect(operatorSelect,operatorPreviewAccounts().map(account=>account.name));
     operatorSelect.value=viewer();
   }
   if(audience!=='owner')byId('platform').value=state.role.endsWith('multi')?'multi':'amazon';
@@ -1655,6 +1676,8 @@ function syncPage(){
   state.page=Object.hasOwn(organizationPages,path)?path:page;
   if(byId('organizationDialog').open)byId('organizationDialog').close();
   if(byId('organizationAccessDialog').open)byId('organizationAccessDialog').close();
+  if(byId('performanceImportDialog').open)byId('performanceImportDialog').close();
+  if(byId('performancePlanDialog').open)byId('performancePlanDialog').close();
   if(byId('dataDialog').open)byId('dataDialog').close();
   if(byId('analysisDrawer').open)byId('analysisDrawer').close();
   if(byId('alertsDialog').open)byId('alertsDialog').close();
@@ -1695,12 +1718,13 @@ byId('detailPanels').addEventListener('click',event=>{
 });
 window.addEventListener('hashchange',syncPage);
 function selectProfile(audience,platform,operator=''){
-  const selectedPlatform=platform==='multi'?'multi':'amazon';
+  const selectedOperator=audience==='operator'?operatorPreviewAccounts().find(account=>account.name===operator):null;
+  const selectedPlatform=selectedOperator?.branch??(platform==='multi'?'multi':'amazon');
   state.role=audience==='owner'?'owner':audience==='lead'?'lead_'+selectedPlatform:selectedPlatform;
   state.peer=false;
   byId('digestDisclosure').open=true;
   byId('analysisDisclosure').open=true;
-  const candidates=organization.users.filter(user=>user.status==='active'&&roleFor(user.role).audience===audience&&
+  const candidates=(audience==='operator'?operatorPreviewAccounts():organization.users).filter(user=>user.status==='active'&&roleFor(user.role).audience===audience&&
     (audience==='owner'||user.branch===selectedPlatform));
   state.accountPreview=candidates.find(user=>user.name===(operator||profile().user))?.name??candidates[0]?.name??'无可用账号';
   catalogPage.index=1;openCatalogSku='';pairPage.index=1;
@@ -1709,6 +1733,7 @@ function selectProfile(audience,platform,operator=''){
   if(byId('dataDialog').open)byId('dataDialog').close();
   if(byId('alertsDialog').open)byId('alertsDialog').close();
   if(byId('dingPreview').open)byId('dingPreview').close();
+  if(byId('performancePlanDialog').open)byId('performancePlanDialog').close();
   if(state.page==='settlements'&&state.role!=='owner'){location.hash='#workbench';syncPage()}
   else render();
 }
@@ -2260,7 +2285,7 @@ byId('batchForm').onsubmit=event=>{
   }
   byId('batchDialog').close();renderPairs();
 };
-const organizationPages={departments:'部门管理',users:'用户管理',roles:'角色管理'};
+const organizationPages={departments:'部门管理',users:'用户管理',roles:'角色管理',performance:'绩效计划'};
 const accessPages={work:'经营看板',sku:'产品列表',listings:'在售商品',shops:'店铺列表',orders:'订单列表',ads:'广告表现',inventory:'库存明细'};
 const accessScopes={assigned:'账号单独授权的店铺',department:'本部门及下级成员关联的店铺',company:'按角色名单（可跨平台）'};
 const scopeDescriptions={
@@ -2316,6 +2341,11 @@ function loadOrganization(){
         owner.realName='胡总';
         for(const department of stored.departments)if(department.supervisor==='周宁')department.supervisor='胡总';
       }
+      for(const [name,department,branch] of [['运营B','amazon','amazon'],['运营C','tiktok','multi']]){
+        if(!stored.users.some(user=>user.name===name))stored.users.push({
+          name,department,branch,role:'operator',status:'active',shops:allShops.filter(shop=>shop.owner===name).map(shop=>shop.name)
+        });
+      }
       return stored;
     }
   }catch(error){}
@@ -2323,6 +2353,9 @@ function loadOrganization(){
 }
 const organization=loadOrganization();
 const roleFor=id=>organization.roles.find(row=>row.id===id);
+const operatorPreviewNames=['运营A','运营B','运营C','运营D'];
+const operatorPreviewAccounts=()=>operatorPreviewNames.map(name=>
+  organization.users.find(row=>row.name===name&&row.status==='active'&&roleFor(row.role).audience==='operator')).filter(Boolean);
 const activeManagedAccount=()=>organization.users.find(row=>row.name===viewer()&&row.status==='active');
 function currentAccessRole(){
   const account=organization.users.find(row=>row.name===viewer());
@@ -2435,6 +2468,8 @@ function renderOrganization(){
   byId('departmentPage').hidden=page!=='departments';
   byId('userPage').hidden=page!=='users';
   byId('rolePage').hidden=page!=='roles';
+  byId('performancePage').hidden=page!=='performance';
+  if(page==='performance'){renderPerformancePlans();return}
   if(page==='departments'){
     const tree=parent=>{
       const children=organization.departments.filter(item=>item.parent===parent);
@@ -2672,6 +2707,320 @@ byId('organizationPage').onclick=event=>{
   }
   const [action,kind]=orgAction.split('-');
   openOrganizationEditor(kind,action==='add'?'':kind==='dept'?selectedDepartment:orgId);
+};
+const performanceQuarter='2026Q4';
+const performanceYear=performanceQuarter.slice(0,4);
+const performanceKey='xuemi.performance.plans.v1';
+const performanceHeaders=['员工账号','周期','指标名称','目标值','单位','实际值','取数说明','关联年度指标','完成量','统计总量'];
+const planStates={pending:'待确认',published:'已发布',revision:'已发布 · 更新待确认'};
+const cycleLabel=cycle=>cycle.includes('Q')?cycle.slice(0,4)+' 年第 '+cycle.slice(-1)+' 季度':cycle+' 年度';
+const planKey=(account,cycle)=>JSON.stringify([account,cycle]);
+function initialPerformancePlans(){
+  const specs={
+    运营A:[
+      ['个人归属销售额','USD',590000,[[130000,126000],[145000,151000],[155000,149200],[160000,126400]],'按个人业绩归属汇总'],
+      ['重点商品推广计划落地','项',25,[[5,5],[6,6],[6,5],[8,5]],'已验收的推广方案'],
+      ['选品通过评审','款',41,[[8,7],[10,10],[11,10],[12,8]],'评审通过记录'],
+      ['商品链接维护','条',88,[[18,18],[22,20],[24,23],[24,15]],'已完成并复核']
+    ],
+    运营B:[
+      ['新品链接上线','条',32,[[6,6],[8,9],[8,7],[10,6]],'通过发布验收'],
+      ['选品通过评审','款',24,[[5,4],[6,6],[6,7],[7,4]],'评审通过记录'],
+      ['重点商品转化率','%',4.5,[[4,145,4000],[4.2,205,5000],[4.4,275,6000],[4.5,190,5000]],'指定商品成交订单 ÷ 访问量']
+    ],
+    运营C:[
+      ['短视频商品上架','款',28,[[5,4],[6,7],[8,7],[9,7]],'审核通过且已上线'],
+      ['内容素材交付','条',100,[[18,19],[24,20],[28,26],[30,19]],'已验收素材'],
+      ['联动推广活动完成','场',10,[[1,1],[2,2],[3,3],[4,2]],'已结束并提交复盘']
+    ],
+    运营D:[
+      ['个人归属订单量','笔',6150,[[1300,1245],[1450,1498],[1600,1590],[1800,1215]],'按个人业绩归属汇总'],
+      ['商品链接维护','条',98,[[20,21],[24,24],[26,25],[28,22]],'已完成并复核'],
+      ['售后工单按期处理率','%',96,[[94,90,100],[95,114,120],[95,115,120],[96,93,100]],'按本季度到期工单统计']
+    ],
+    陈晨:[
+      ['团队经营复盘完成数','次',48,[[12,11],[12,12],[12,12],[12,7]],'已提交并通过审核的复盘'],
+      ['重点事项按期闭环率','%',95,[[90,22,25],[92,47,50],[94,24,25],[95,23,25]],'按本季度到期事项统计'],
+      ['改进方案落地数','项',10,[[2,2],[2,3],[3,3],[3,2]],'已验收的改进方案']
+    ],
+    沈青:[
+      ['改进方案落地数','项',12,[[2,2],[3,4],[3,3],[4,2]],'已验收的改进方案'],
+      ['团队经营复盘完成数','次',48,[[11,10],[12,12],[13,12],[12,7]],'已提交并通过审核的复盘'],
+      ['重点事项按期闭环率','%',95,[[94,37,40],[94,49,50],[95,28,30],[95,87,100]],'按本季度到期事项统计']
+    ]
+  };
+  const plans={};
+  const add=(account,cycle,status,metrics,importedAt)=>{
+    plans[planKey(account,cycle)]={account,cycle,[status]:{metrics,version:1,importedAt,
+      ...(cycle.includes('Q')&&status==='published'?{annualVersion:1}:{})},history:[]};
+  };
+  for(const [account,metrics] of Object.entries(specs)){
+    add(account,'2026','published',metrics.map(([name,unit,target])=>({name,unit,target,actual:null})),'2025/12/18 10:00');
+    ['2025/12/23','2026/03/24','2026/06/24','2026/09/23'].forEach((date,index)=>{
+      add(account,'2026Q'+(index+1),'published',metrics.map(([name,unit,,quarters,source])=>{
+        const [target,value,total]=quarters[index];
+        return {name,unit,target,actual:total===undefined?value:100*value/total,source,annual:name,
+          ...(total===undefined?{}:{basis:{completed:value,total}})};
+      }),date+' 15:00');
+    });
+  }
+  add('沈青','2027','published',[{name:'改进方案落地数',unit:'项',target:16,actual:null}], '2026/12/01 09:30');
+  add('沈青','2027Q1','draft',[{name:'改进方案落地数',unit:'项',target:5,actual:null,source:'按已验收记录统计',annual:'改进方案落地数'}], '2026/12/02 10:00');
+  return plans;
+}
+let performancePlans;
+try{performancePlans=JSON.parse(localStorage.getItem(performanceKey))}catch(error){}
+const demoPerformancePlans=initialPerformancePlans();
+if(!performancePlans||Array.isArray(performancePlans)||typeof performancePlans!=='object'){
+  performancePlans=demoPerformancePlans;
+}else{
+  for(const account of ['运营B','运营C','运营D']){
+    if(!Object.values(performancePlans).some(plan=>plan.account===account)){
+      for(const [key,plan] of Object.entries(demoPerformancePlans))if(plan.account===account)performancePlans[key]=plan;
+    }
+  }
+  const oldLead=performancePlans[planKey('沈青','2026Q4')];
+  if(!oldLead?.published&&oldLead?.draft?.metrics.length===1&&oldLead.draft.metrics[0].source==='由负责人记录'&&
+    oldLead.draft.metrics[0].name==='改进方案落地数'&&oldLead.draft.metrics[0].target===4){
+    performancePlans[planKey('沈青','2026Q4')]=demoPerformancePlans[planKey('沈青','2026Q4')];
+  }
+  if(!Object.values(performancePlans).some(plan=>plan.account==='沈青'&&plan.cycle.startsWith('2027'))){
+    for(const cycle of ['2027','2027Q1']){
+      const key=planKey('沈青',cycle);
+      performancePlans[key]=demoPerformancePlans[key];
+    }
+  }
+  for(const [key,plan] of Object.entries(demoPerformancePlans)){
+    const existing=performancePlans[key];
+    if(existing?.published?.version===1&&!existing.published.publishedAt&&!existing.published.importedAt&&!existing.draft){
+      performancePlans[key]=plan;
+      continue;
+    }
+    if(!/^2026Q[1-3]$/.test(plan.cycle)||performancePlans[key])continue;
+    const current=performancePlans[planKey(plan.account,performanceQuarter)];
+    if(current?.published&&!current.published.publishedAt)performancePlans[key]=plan;
+  }
+}
+const findPerformancePlan=(account,cycle)=>performancePlans[planKey(account,cycle)];
+const eligibleForPerformance=account=>organization.users.some(user=>user.name===account&&roleFor(user.role).audience!=='owner');
+const annualPlanFor=plan=>findPerformancePlan(plan.account,plan.cycle.slice(0,4));
+const performanceState=plan=>plan?.published?(plan.draft?'revision':'published'):plan?.draft?'pending':'unplanned';
+const goalValue=(value,unit)=>unit==='USD'?money(value):value.toLocaleString('zh-CN',{maximumFractionDigits:1})+(unit==='%'?'%':' '+unit);
+function annualMetricProgress(plan,row){
+  const quarters=[1,2,3,4].map(quarter=>{
+    const cycle=plan.cycle+'Q'+quarter;
+    const subplan=findPerformancePlan(plan.account,cycle);
+    const metrics=subplan?.published?.metrics.filter(metric=>metric.unit===row.unit&&
+      (metric.annual||metric.name)===row.name)??[];
+    return {cycle,metrics,pending:Boolean(subplan?.draft)};
+  });
+  const completed=quarters.flatMap(quarter=>quarter.metrics.filter(metric=>metric.actual!==null));
+  const weighted=row.unit==='%'&&completed.length>0&&completed.every(metric=>metric.basis);
+  const actual=weighted?100*sum(completed.map(metric=>metric.basis),'completed')/sum(completed.map(metric=>metric.basis),'total'):
+    row.unit!=='%'&&completed.length?sum(completed,'actual'):row.actual;
+  return {actual,quarters,source:weighted?'按季度统计总量加权':row.unit!=='%'&&completed.length?'按季度实际值累计':row.source||'以年度确认值为准'};
+}
+function annualQuarterCell(quarter,unit){
+  const {metrics}=quarter;
+  if(!metrics.length)return quarter.pending?'待确认':'暂无拆解';
+  if(unit==='%'){
+    return metrics.map(metric=>metric.actual===null?'待更新':goalValue(metric.actual,unit)+' / '+goalValue(metric.target,unit)).join('；');
+  }
+  const updated=metrics.filter(metric=>metric.actual!==null);
+  return (updated.length?goalValue(sum(updated,'actual'),unit):'待更新')+' / '+goalValue(sum(metrics,'target'),unit);
+}
+function renderPersonalPerformance(){
+  const account=viewer(),plan=findPerformancePlan(account,performanceQuarter);
+  const initialCycle=findPerformancePlan(account,performanceYear)?.published?performanceYear:performanceQuarter;
+  const header='<div class="section-head"><div><h2>我的指标</h2><p class="note">'+cycleLabel(performanceQuarter)+'</p></div>'+
+    '<button type="button" data-personal-cycle="'+initialCycle+'">查看绩效记录</button></div>';
+  const previous=Object.values(performancePlans).filter(item=>item.account===account&&item.cycle.includes('Q')&&
+    item.cycle<performanceQuarter&&item.published).sort((a,b)=>b.cycle.localeCompare(a.cycle))[0];
+  const previousLink=previous?'<button type="button" class="subtle" data-personal-cycle="'+previous.cycle+'">查看上期已发布指标</button>':'';
+  if(!plan?.published){
+    const title=plan?.draft?'本季度指标未按期确认':'本季度计划待补齐';
+    const note='当前季度已开始，请联系负责人核对绩效计划。已确认的目标和达成进度将在发布后展示。';
+    return header+'<div class="performance-empty"><strong>'+title+'</strong><p class="note">'+note+'</p><div class="digest-actions">'+previousLink+'</div></div>';
+  }
+  const rows=plan.published.metrics.slice(0,3).map(row=>row.actual===null?
+    '<div class="goal-row"><div><strong>'+esc(row.name)+'</strong><small>目标 '+esc(goalValue(row.target,row.unit))+'</small></div><small>待更新实际值</small></div>':
+    goalProgress(row.name,row.actual,row.target,value=>goalValue(value,row.unit))).join('');
+  return header+rows+(plan.draft?'<div class="performance-empty"><small class="note">有更新待确认，当前展示已发布版本</small></div>':'');
+}
+function renderPerformancePlans(){
+  const existing=Object.values(performancePlans).filter(plan=>eligibleForPerformance(plan.account));
+  const years=[...new Set([performanceYear,...existing.map(plan=>plan.cycle.slice(0,4))])].sort().reverse();
+  const cycles=years.flatMap(year=>[year,...[1,2,3,4].map(quarter=>year+'Q'+quarter)]);
+  const rows=existing.map(plan=>{
+    const {account,cycle}=plan,status=performanceState(plan),version=plan.draft??plan.published;
+    return {search:account,cycle,status,cells:[esc(account),cycleLabel(cycle),
+      planStates[status],esc(version.importedAt??'未留存'),version.metrics.length,
+      '<button type="button" data-review-plan="'+esc(planKey(account,cycle))+'">'+(plan.draft?'查看待确认版本':'查看已发布版本')+'</button>']};
+  });
+  dashboardTable('performancePlans','绩效计划列表','导入时间对应列表当前版本，使用北京时间。',['员工','周期','状态','导入时间','指标数','操作'],
+    rows,[['cycle','周期',cycles.map(cycle=>[cycle,cycleLabel(cycle)])],['status','状态',Object.entries(planStates)]],undefined,{cycle:performanceQuarter});
+}
+function parsePerformanceDrafts(input){
+  const [header,...lines]=input.replace(/^\uFEFF/,'').split(/\r?\n/).filter(line=>line.trim());
+  const labels=(header??'').split('\t').map(value=>value.trim());
+  if(labels.length<5||labels.length>performanceHeaders.length||labels.some((label,index)=>
+    label!==performanceHeaders[index]&&(index!==7||label!=='对应年度指标'))){
+    throw new Error('请按页面列顺序粘贴 Excel 表头及指标行。');
+  }
+  if(!lines.length)throw new Error('请至少粘贴一条指标。');
+  const grouped=new Map(),errors=[];
+  lines.forEach((line,index)=>{
+    const columns=line.split('\t').map(value=>value.trim());
+    const [account,rawCycle,name,target,unit,actual='',source='',annual='',completed='',total='']=columns;
+    const cycle=rawCycle?.toUpperCase();
+    const number=value=>/^\d+(?:\.\d+)?$/.test(value??'')&&Number.isFinite(Number(value));
+    const key=planKey(account,cycle);
+    const metrics=grouped.get(key)?.metrics??[];
+    const reason=columns.length>performanceHeaders.length?'列数超过模板':
+      !organization.users.some(row=>row.name===account)?'员工账号未匹配':
+      !eligibleForPerformance(account)?'该账号不纳入绩效考核':
+      !/^20\d{2}(?:Q[1-4])?$/.test(cycle??'')?'周期格式无效':
+      !name||!unit?'指标名称或单位为空':
+      !number(target)||Number(target)<=0?'目标值须大于 0':
+      actual&&!number(actual)?'实际值须为非负数':
+      (completed||total)&&(unit!=='%'||!number(completed)||!number(total)||Number(total)<=0||Number(completed)>Number(total))?'比例指标须填写有效的完成量和统计总量，完成量不能超过总量':
+      annual&&cycle.length===4?'年度计划无需填写关联年度指标':
+      metrics.some(row=>row.name===name)?'同一员工、同一周期的指标名称重复':'';
+    if(reason){errors.push('第 '+(index+2)+' 行：'+reason);return}
+    const basis=total?{completed:Number(completed),total:Number(total)}:null;
+    metrics.push({name,target:Number(target),unit,actual:basis?100*basis.completed/basis.total:actual===''?null:Number(actual),source,annual,...(basis?{basis}:{})});
+    grouped.set(key,{account,cycle,metrics});
+  });
+  if(errors.length)throw new Error(errors.join('\n'));
+  return [...grouped.values()];
+}
+function persistPerformancePlans(){
+  try{localStorage.setItem(performanceKey,JSON.stringify(performancePlans))}catch(error){}
+}
+let importedPerformanceDrafts=[];
+function resetPerformanceImport(){
+  importedPerformanceDrafts=[];
+  byId('savePerformanceDrafts').disabled=true;
+  byId('performanceImportPreview').hidden=true;
+  byId('performanceImportStatus').textContent='';
+}
+byId('openPerformanceImport').onclick=()=>{
+  byId('performanceInput').value='';resetPerformanceImport();byId('performanceImportDialog').showModal();
+};
+byId('performanceInput').oninput=resetPerformanceImport;
+byId('fillPerformanceTemplate').onclick=()=>{
+  byId('performanceInput').value=[performanceHeaders,
+    ['沈青','2027Q1','改进方案落地数','5','项','','主管确认','改进方案落地数'],
+    ['沈青','2027Q1','月度团队复盘完成数','3','次','','以已提交复盘为准','']].map(row=>row.join('\t')).join('\n');
+  resetPerformanceImport();
+};
+byId('performanceImportForm').onsubmit=event=>{
+  event.preventDefault();
+  resetPerformanceImport();
+  try{importedPerformanceDrafts=parsePerformanceDrafts(byId('performanceInput').value)}
+  catch(error){byId('performanceImportStatus').textContent=error.message;return}
+  byId('performanceImportStatus').textContent='校验通过 · '+importedPerformanceDrafts.length+' 份计划。保存将更新这些周期的待确认版本。';
+  const preview=byId('performanceImportPreview');
+  preview.hidden=false;
+  dashboardTable('performanceImportPreview','待确认版本预览','同一员工和周期按整份计划导入。',['员工','周期','指标','目标','实际值','待确认版本'],importedPerformanceDrafts.flatMap(plan=>
+    plan.metrics.map(row=>({search:plan.account+' '+row.name,cells:[esc(plan.account),cycleLabel(plan.cycle),esc(row.name),
+      esc(goalValue(row.target,row.unit)),row.actual===null?'待更新':esc(goalValue(row.actual,row.unit)),
+      findPerformancePlan(plan.account,plan.cycle)?.draft?'覆盖原待确认版本':'新增']}))));
+  byId('savePerformanceDrafts').disabled=false;
+};
+byId('savePerformanceDrafts').onclick=()=>{
+  if(state.page!=='performance'||!importedPerformanceDrafts.length)return;
+  const importedAt=recordTime();
+  for(const {account,cycle,metrics} of importedPerformanceDrafts){
+    const key=planKey(account,cycle),plan=performancePlans[key]??{account,cycle,history:[]};
+    plan.draft={metrics,version:(plan.published?.version??0)+1,importedAt};
+    performancePlans[key]=plan;
+  }
+  persistPerformancePlans();resetPerformanceImport();byId('performanceImportDialog').close();renderPerformancePlans();
+};
+let performanceReview;
+function showPerformancePlan(plan,admin=false,cycle=plan?.cycle){
+  const account=plan?.account??viewer();
+  if(!cycle||!eligibleForPerformance(account)||(admin&&!plan)||(!admin&&account!==viewer()))return;
+  const version=admin?(plan.draft??plan.published):plan?.published;
+  performanceReview=admin&&plan?.draft?plan:null;
+  const button=byId('publishPerformancePlan');
+  button.hidden=!performanceReview;
+  byId('performancePlanTitle').textContent=account+' · '+cycleLabel(cycle);
+  const isQuarter=cycle.includes('Q'),year=cycle.slice(0,4),tabs=byId('personalQuarterTabs'),dialog=byId('performancePlanDialog');
+  tabs.hidden=admin;
+  tabs.dataset.year=year;
+  byId('personalAnnualTab').hidden=!findPerformancePlan(account,year)?.published;
+  tabs.querySelectorAll('[data-performance-quarter]').forEach(tab=>
+    tab.setAttribute('aria-pressed',String(tab.dataset.performanceQuarter===(isQuarter?cycle.slice(-1):'annual'))));
+  byId('performancePlanMetrics').hidden=!version;
+  if(!version){
+    byId('performancePlanStatus').textContent='暂无已发布的绩效记录。';
+    if(!dialog.open)dialog.showModal();
+    return;
+  }
+  const annual=isQuarter?annualPlanFor(plan):null;
+  const stage=isQuarter&&!admin?(cycle<performanceQuarter?'已结束 · ':cycle===performanceQuarter?'进行中 · ':''):'';
+  byId('performancePlanStatus').textContent=stage+(performanceReview?'待确认':'已发布')+' · 第 '+version.version+' 版'+
+    (admin&&isQuarter?(version.annualVersion?' · 发布时参考年度计划第 '+version.annualVersion+' 版':
+      annual?.published?'':' · 需先发布年度计划'):'')+
+    (admin&&version.importedAt?' · 导入时间 '+version.importedAt:'');
+  const panel=byId('performancePlanMetrics');
+  if(panel.dataset.planShape!==String(isQuarter)){
+    delete panel.dataset.listKey;
+    panel.dataset.planShape=String(isQuarter);
+  }
+  const columns=isQuarter?['指标','季度目标','实际','达成率','取数说明','关联年度指标']:
+    ['年度指标','年度目标','年度累计实际','年度达成率','Q1 实际 / 目标','Q2 实际 / 目标','Q3 实际 / 目标','Q4 实际 / 目标','汇总口径'];
+  dashboardTable('performancePlanMetrics','指标明细',isQuarter?'关联年度指标说明该季度目标归属。':'按已发布的季度结果汇总年度进度。',
+    columns,version.metrics.map(row=>{
+      const progress=isQuarter?row:annualMetricProgress(plan,row);
+      const actual=progress.actual;
+      const headline=[esc(row.name),esc(goalValue(row.target,row.unit)),
+        actual===null?'待更新':esc(goalValue(actual,row.unit)),actual===null?'待计算':Math.round(actual/row.target*100)+'%'];
+      const details=isQuarter?[esc(row.source||'以季度确认值为准'),esc(row.annual||'未关联')]:
+        [...progress.quarters.map(quarter=>esc(annualQuarterCell(quarter,row.unit))),esc(progress.source)];
+      return {search:row.name,cells:[...headline,...details]};
+    }));
+  byId('performancePlanMetricsReset').click();
+  if(!dialog.open)dialog.showModal();
+}
+byId('performancePlans').onclick=event=>{
+  const key=event.target.closest('[data-review-plan]')?.dataset.reviewPlan;
+  if(state.page==='performance'&&key)showPerformancePlan(performancePlans[key],true);
+};
+byId('goalPanel').addEventListener('click',event=>{
+  const cycle=event.target.closest('[data-personal-cycle]')?.dataset.personalCycle;
+  if(cycle&&state.page==='work'&&state.role!=='owner')showPerformancePlan(findPerformancePlan(viewer(),cycle),false,cycle);
+});
+byId('personalQuarterTabs').onclick=event=>{
+  const quarter=event.target.closest('[data-performance-quarter]')?.dataset.performanceQuarter;
+  if(!quarter||state.page!=='work'||state.role==='owner')return;
+  const year=byId('personalQuarterTabs').dataset.year;
+  const cycle=quarter==='annual'?year:year+'Q'+quarter;
+  showPerformancePlan(findPerformancePlan(viewer(),cycle),false,cycle);
+};
+byId('publishPerformancePlan').onclick=()=>{
+  if(state.page!=='performance'||!performanceReview?.draft)return;
+  const plan=performanceReview;
+  let annualVersion;
+  if(plan.cycle.includes('Q')){
+    const annual=annualPlanFor(plan)?.published;
+    if(!annual){byId('performancePlanStatus').textContent='请先确认发布该员工的年度计划。';return}
+    const missing=plan.draft.metrics.find(row=>row.annual&&!annual.metrics.some(metric=>metric.name===row.annual));
+    if(missing){byId('performancePlanStatus').textContent='年度计划中找不到「'+missing.annual+'」，请修正后重新导入。';return}
+    const mismatch=plan.draft.metrics.find(row=>row.annual&&annual.metrics.some(metric=>metric.name===row.annual&&metric.unit!==row.unit));
+    if(mismatch){byId('performancePlanStatus').textContent='「'+mismatch.name+'」的单位与关联年度指标不同，请修正后重新导入。';return}
+    for(const row of plan.draft.metrics){
+      if(!row.annual&&annual.metrics.some(metric=>metric.name===row.name&&metric.unit===row.unit))row.annual=row.name;
+    }
+    annualVersion=annual.version;
+  }
+  if(plan.published)plan.history.push(plan.published);
+  plan.published={...plan.draft,annualVersion,publishedAt:recordTime()};
+  delete plan.draft;
+  performanceReview=null;persistPerformancePlans();
+  byId('performancePlanDialog').close();renderPerformancePlans();
 };
 seedAnalysis();syncPage();renderConversation(true);
 </script>
