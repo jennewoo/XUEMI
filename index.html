@@ -13,10 +13,15 @@
             color: #0f172a; 
             margin: 0;
         }
-        .container { max-width: 880px; margin: 0 auto; }ƒ
+        .container { max-width: 880px; margin: 0 auto; }
         .header { margin-bottom: 32px; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; }
         h1 { font-size: 22px; font-weight: 600; color: #1e293b; margin: 0 0 8px 0; }
         p.subtitle { margin: 0; color: #64748b; font-size: 14px; }
+        .tabs { display: flex; gap: 8px; margin: 0 0 24px; border-bottom: 1px solid #e2e8f0; }
+        .tab { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 10px 16px; color: #64748b; font: inherit; font-size: 14px; cursor: pointer; }
+        .tab[aria-selected="true"] { color: #1d4ed8; border-bottom-color: #2563eb; font-weight: 600; }
+        .tab:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+        [hidden] { display: none !important; }
         .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
         .card { 
             display: flex; 
@@ -55,7 +60,12 @@
             <p class="subtitle">包含waipay、学米oa等系统</p>
         </div>
 
-        <div class="grid">
+        <div class="tabs" role="tablist" aria-label="系统分类">
+            <button class="tab" id="tab-waipay" type="button" role="tab" aria-selected="true" aria-controls="panel-waipay" tabindex="0">WaiPay</button>
+            <button class="tab" id="tab-oa" type="button" role="tab" aria-selected="false" aria-controls="panel-oa" tabindex="-1">学米OA</button>
+        </div>
+
+        <div class="grid" id="panel-waipay" role="tabpanel" aria-labelledby="tab-waipay">
             <!-- 1. PayPal收单 - 运营端 -->
             <a href="./paypal_operations_wallet_statistics.html" class="card">
                 <div>
@@ -171,6 +181,8 @@
                 </div>
                 <span class="card-tag">PC 运营端</span>
             </a>
+        </div>
+        <div class="grid" id="panel-oa" role="tabpanel" aria-labelledby="tab-oa" hidden>
                <!-- 14. 个人看板 - 学米后台 -->
             <a href="./decision-workbench.html" class="card">
                 <div>
@@ -179,3 +191,32 @@
                 </div>
                 <span class="card-tag">PC 学米后台</span>
             </a>
+        </div>
+    </div>
+    <script>
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        function selectTab(tab) {
+            tabs.forEach(item => {
+                const selected = item === tab;
+                item.setAttribute('aria-selected', String(selected));
+                item.tabIndex = selected ? 0 : -1;
+                document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+            });
+        }
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectTab(tab));
+            tab.addEventListener('keydown', event => {
+                let next;
+                if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+                else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+                else if (event.key === 'Home') next = 0;
+                else if (event.key === 'End') next = tabs.length - 1;
+                else return;
+                event.preventDefault();
+                selectTab(tabs[next]);
+                tabs[next].focus();
+            });
+        });
+    </script>
+</body>
+</html>
