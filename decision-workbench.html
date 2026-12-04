@@ -109,7 +109,15 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .work-disclosure[open]>summary{border-bottom:1px solid var(--line)}
 .work-disclosure>.layout-board{padding:10px}
 .work-disclosure>.layout-board>*{min-width:0}
-.layout-group-label{grid-column:1/-1;color:var(--sub);font-size:12px;margin:4px 0 0}
+#layoutBoard{grid-template-columns:minmax(0,1fr)}
+#layoutBoard>.work-disclosure{margin-top:0}
+#layoutList{grid-template-columns:minmax(0,1fr) minmax(160px,32%);align-items:start;gap:12px}
+.layout-preview-column{min-width:0;display:grid;gap:8px;align-content:start}
+.layout-preview-heading{margin:0;color:var(--sub);font-size:12px}
+.layout-fixed{background:#f8faff}
+.layout-fixed .layout-thumb{height:100px}
+#layoutList .drop-before{box-shadow:0 -3px 0 var(--blue)}
+#layoutList .drop-after{box-shadow:0 3px 0 var(--blue)}
 .performance-empty{padding:1px 13px 13px}.performance-empty p{margin:4px 0 8px}
 .performance-import{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .performance-import textarea{width:100%;font:inherit;min-height:100px;border:1px solid var(--line);border-radius:6px;padding:8px}
@@ -135,8 +143,7 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 #memberDashboardDialog{width:min(460px,calc(100% - 24px))}
 #work[data-member-view=true] :is([data-digest="alerts"],[data-digest="report"]){display:none}
 #work{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,340px);gap:14px;align-items:start}
-@media(min-width:1200px){#work:not([data-advice-visible=false]):has(#todoQuickFilters:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(350px,32%,410px)}}
-#work[data-advice-visible=false]{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1200px){#work:has(#todoQuickFilters:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(350px,32%,410px)}}
 #workData,#assistantBoard{min-width:0}
 #assistantBoard{position:sticky;top:12px}
 .advice-list{display:grid;gap:8px;padding:0 12px 12px}.advice-card{padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#f9fbff}
@@ -153,12 +160,16 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .advice-actions button{font-size:12px;padding:4px 8px}.advice-actions a{font-size:12px}.advice-extra{border-top:1px solid var(--line);padding:8px 12px 10px}
 .advice-extra summary{cursor:pointer;font-size:12px;color:var(--sub)}.advice-extra .ai-prompts{margin-top:8px}
 @media(max-width:1050px){
-  #work{display:flex;flex-direction:column;gap:10px}#workData{display:contents}#work #layoutBoard{order:0;width:100%}
-  #assistantBoard{position:static;order:1;width:100%}#digestDisclosure,#analysisDisclosure{order:2;width:100%;margin-top:0}
+  #work{display:flex;flex-direction:column;gap:10px}
+  #workData,#work #layoutBoard{display:contents}
+  #work #layoutBoard>*{order:2;width:100%}
+  #work #layoutBoard>[data-layout-first]{order:0}
+  #assistantBoard{position:static;order:1;width:100%}
 }
 @media(max-width:650px){
   .admin-shell{grid-template-columns:minmax(0,1fr)}
   .admin-sidebar nav{flex-wrap:wrap}
+  #layoutList{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
@@ -181,10 +192,15 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 </nav></div></aside><main>
 <div class="page-head"><h1 id="title"></h1><div class="page-actions"><span class="badge" id="memberReadOnly" hidden>只读查看</span><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><label id="dashboardOwnerFilter" class="dashboard-owner-filter" hidden>店铺负责人 <select id="dashboardOwner"></select></label><button id="chooseMemberDashboard" type="button" hidden>查看成员看板</button><button id="exitMemberDashboard" type="button" hidden>返回我的看板</button><button id="quickAnalysis" type="button">AI 经营分析</button><button id="editLayout" type="button">自定义布局</button></div></div>
 <section id="work"><div id="workData"><div class="layout-board" id="layoutBoard"><div class="wide" id="metrics"></div>
+<details class="work-disclosure wide" id="digestDisclosure" open hidden>
+  <summary><strong>异常与日报</strong><small id="digestDisclosureSummary"></small></summary>
+  <div class="layout-board" id="digestBoard">
 <div class="wide digest-grid" id="dailyDigest">
   <section class="panel digest-card" id="alertDigest" aria-label="异常指标"></section>
   <section class="panel digest-card" id="reportDigest" aria-label="经营日报"></section>
 </div>
+  </div>
+</details>
 <div class="chart-deck" id="chartDeck"><section class="panel" id="trendPanel"></section></div>
 <section class="panel wide" id="goalPanel"></section>
 <section class="panel compare-panel" id="inventoryComparison"></section>
@@ -192,14 +208,6 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <section class="panel wide digest-card" id="executiveDigest"></section>
 <section class="panel compare-panel" id="costStructure"></section>
 </div>
-<details class="work-disclosure" id="digestDisclosure" open hidden>
-  <summary><strong>异常与日报</strong><small id="digestDisclosureSummary"></small></summary>
-  <div class="layout-board" id="digestBoard"></div>
-</details>
-<details class="work-disclosure" id="analysisDisclosure" open hidden>
-  <summary><strong>经营分析明细</strong><small id="analysisDisclosureSummary"></small></summary>
-  <div class="layout-board" id="analysisBoard"></div>
-</details>
 </div>
 <aside id="assistantBoard" aria-labelledby="advicePanelTitle">
   <section class="panel" id="aiPanel">
@@ -349,7 +357,7 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <dialog id="pairDialog" aria-labelledby="pairTitle"><div class="dialog-head"><h2 id="pairTitle">确认 SKU 配对</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><p id="pairSource"></p><form id="pairForm" class="sku-form"><label>公司 SKU<select id="pairTarget" required></select></label><div class="layout-footer"><button class="primary">确认配对</button></div></form></div></dialog>
 <dialog id="ruleDialog" aria-labelledby="ruleTitle"><div class="dialog-head"><h2 id="ruleTitle">配对规则</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><form id="ruleForm" class="sku-form"><p class="note">先检查原编码是否完全一致，再尝试按平台规则解析。解析结果仅用于推荐。</p><label>平台<select id="ruleChannel"></select></label><label>移除固定前缀<input id="rulePrefix" maxlength="24" placeholder="例如 AMZ-"></label><label>移除固定后缀<input id="ruleSuffix" maxlength="24" placeholder="例如 -US"></label><label>测试平台 SKU<input id="ruleInput" maxlength="100"></label><output id="ruleResult" hidden></output><div class="layout-footer"><button id="ruleTest" type="button">解析测试</button><button class="primary">保存规则</button></div></form></div></dialog>
 <dialog id="batchDialog" aria-labelledby="batchTitle"><div class="dialog-head"><h2 id="batchTitle">批量预匹配</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><p class="note">请核对规格与包装数量，勾选确认无误的候选项。</p><form id="batchForm"><div id="batchRows" class="table-wrap"></div><div class="layout-footer"><button id="batchSave" class="primary">确认勾选项</button></div></form></div></dialog>
-<dialog id="layoutDialog" aria-labelledby="layoutTitle"><div class="dialog-head"><h2 id="layoutTitle">自定义布局</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><p class="note">按看板排布预览。拖动卡片手柄，蓝色标记指示放置位置。</p><div class="layout-list" id="layoutList"></div><p class="note" id="layoutStatus" role="status"></p><div class="layout-footer"><button id="restoreLayout">恢复默认</button><button id="cancelLayout">取消</button><button id="saveLayout" class="primary">保存布局</button></div></div></dialog>
+<dialog id="layoutDialog" aria-labelledby="layoutTitle"><div class="dialog-head"><h2 id="layoutTitle">自定义布局</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><p class="note">拖动左侧板块的手柄调整顺序，或勾选要显示的板块。</p><div class="layout-list" id="layoutList"></div><p class="note" id="layoutStatus" role="status"></p><div class="layout-footer"><button id="restoreLayout">恢复默认</button><button id="cancelLayout">取消</button><button id="saveLayout" class="primary">保存布局</button></div></div></dialog>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
@@ -1496,7 +1504,6 @@ function render(){
   byId('recordDialog').close();
   const audience=state.role.startsWith('lead')?'lead':state.role==='owner'?'owner':'operator';
   byId('layoutBoard').dataset.audience=audience;
-  byId('analysisBoard').dataset.audience=audience;
   const actorRole=dashboardActorRole(),actorAudience=dashboardAudience(actorRole);
   byId('roles').querySelectorAll('button').forEach(button=>{
     button.setAttribute('aria-pressed',button.dataset.role===actorAudience);
@@ -2066,7 +2073,6 @@ function selectProfile(audience,platform,operator=''){
   state.peer=false;
   state.dashboardOwner='';
   byId('digestDisclosure').open=true;
-  byId('analysisDisclosure').open=true;
   const candidates=(audience==='operator'?operatorPreviewAccounts():organization.users).filter(user=>user.status==='active'&&roleFor(user.role).audience===audience&&
     (audience==='owner'||user.branch===selectedPlatform));
   state.accountPreview=candidates.find(user=>user.name===(operator||profile().user))?.name??candidates[0]?.name??'无可用账号';
@@ -2202,67 +2208,79 @@ byId('exitMemberDashboard').onclick=()=>{
     syncPage();
   }
 };
-const moduleTitles={metrics:'核心指标',dailyDigest:'异常指标与经营日报',executiveDigest:'经营决策摘要',aiPanel:'AI 经营分析',chartDeck:'业绩变化拆解',goalPanel:'我的指标',inventoryComparison:'店铺库存结构',operationsComparison:'经营对比',costStructure:'经营成本构成'};
-const wideModules=new Set(['metrics','dailyDigest','executiveDigest','goalPanel']);
+const moduleTitles={metrics:'核心指标',dailyDigest:'异常与日报',executiveDigest:'经营决策摘要',chartDeck:'业绩变化拆解',goalPanel:'我的指标',inventoryComparison:'店铺库存结构',operationsComparison:'经营对比',costStructure:'经营成本构成'};
 const layouts=new Map();
-const layoutKey=()=> 'xuemi.workbench.layout.v1.'+state.role;
+const legacyLayoutKey=()=> 'xuemi.workbench.layout.v1.'+state.role;
+const layoutKey=()=> legacyLayoutKey()+'.'+encodeURIComponent(viewer());
 function defaultModules(){
-  if(state.role==='owner')return ['metrics','executiveDigest','costStructure','aiPanel'];
-  return ['goalPanel','metrics','dailyDigest','chartDeck','aiPanel','inventoryComparison','operationsComparison'];
+  if(state.role==='owner')return ['metrics','executiveDigest','costStructure'];
+  const first=isOperator()?['goalPanel','metrics','dailyDigest']:['goalPanel','dailyDigest','metrics'];
+  return [...first,'chartDeck','inventoryComparison','operationsComparison'];
 }
 function getLayout(){
-  const key=layoutKey(), allowed=defaultModules();
+  const key=layoutKey(),allowed=defaultModules();
   let saved;
-  try{saved=layouts.get(key)??JSON.parse(localStorage.getItem(key))}catch(error){}
+  try{saved=layouts.get(key)??JSON.parse(localStorage.getItem(key)??localStorage.getItem(legacyLayoutKey()))}catch(error){}
   const legacy=id=>id==='trendPanel'||id==='channelChart'?'chartDeck':id;
-  let order=Array.isArray(saved?.order)?saved.order.map(legacy).filter(id=>allowed.includes(id)):[];
-  if(order.indexOf('aiPanel')!==-1&&order[order.indexOf('aiPanel')+1]==='chartDeck'&&saved.order.includes('trendPanel')){
-    const index=order.indexOf('aiPanel');[order[index],order[index+1]]=[order[index+1],order[index]];
+  const order=Array.isArray(saved?.order)?saved.order.map(legacy).filter(id=>allowed.includes(id)):[];
+  if(order.length&&!saved.leftOrderUpdated){
+    const digest=state.role==='owner'?'executiveDigest':'dailyDigest';
+    if(!order.includes(digest))order.splice(order.indexOf('metrics')+1,0,digest);
+    if(allowed.includes('goalPanel')&&!saved.goalOrderUpdated)order.unshift('goalPanel');
+    const section=id=>id==='goalPanel'||id==='executiveDigest'||(id==='metrics'&&!state.role.startsWith('lead'))?0:id==='dailyDigest'?1:2;
+    order.sort((a,b)=>section(a)-section(b));
   }
-  const digest=state.role==='owner'?'executiveDigest':'dailyDigest';
-  if(order.length&&!order.includes(digest))order.splice(order.indexOf('metrics')+1,0,digest);
-  if(order.length&&allowed.includes('goalPanel')&&!saved?.goalOrderUpdated)order=['goalPanel',...order.filter(id=>id!=='goalPanel')];
-  return {order:[...new Set([...order,...allowed])],hidden:Array.isArray(saved?.hidden)?saved.hidden.filter(id=>allowed.includes(id)):[]};
+  const fullOrder=[...new Set([...order,...allowed])];
+  const hidden=Array.isArray(saved?.hidden)?[...new Set(saved.hidden.filter(id=>allowed.includes(id)))]:[];
+  return {order:fullOrder,hidden:hidden.length===fullOrder.length?hidden.filter(id=>id!==fullOrder[0]):hidden};
 }
 function applyLayout(){
-  const layout=getLayout();
-  for(const id of Object.keys(moduleTitles))byId(id).hidden=!layout.order.includes(id)||layout.hidden.includes(id);
-  for(const [boardId,disclosure] of dashboardSections){
-    const board=byId(boardId),ids=layout.order.filter(id=>dashboardSection(id)===boardId);
-    ids.forEach((id,index)=>{
-      const node=byId(id);
-      if(board.children[index]!==node)board.insertBefore(node,board.children[index]??null);
-    });
-    if(disclosure)byId(disclosure).hidden=ids.every(id=>layout.hidden.includes(id));
+  const layout=getLayout(),board=byId('layoutBoard');
+  const first=layout.order.find(id=>!layout.hidden.includes(id));
+  for(const id of Object.keys(moduleTitles)){
+    const node=byId(id==='dailyDigest'?'digestDisclosure':id);
+    node.hidden=!layout.order.includes(id)||layout.hidden.includes(id);
+    if(first===id)node.dataset.layoutFirst='';
+    else delete node.dataset.layoutFirst;
   }
-  byId('assistantBoard').hidden=byId('aiPanel').hidden;
-  byId('work').dataset.adviceVisible=String(!byId('aiPanel').hidden);
-  byId('analysisDisclosureSummary').textContent=layout.order.filter(id=>dashboardSection(id)==='analysisBoard'&&!layout.hidden.includes(id))
-    .map(id=>moduleTitles[id]).join(' · ');
+  layout.order.forEach((id,index)=>{
+    const node=byId(id==='dailyDigest'?'digestDisclosure':id);
+    if(board.children[index]!==node)board.insertBefore(node,board.children[index]??null);
+  });
 }
-const dashboardSections=[['layoutBoard','','首屏概览'],['digestBoard','digestDisclosure','异常与日报'],
-  ['analysisBoard','analysisDisclosure','经营分析明细'],['assistantBoard','','右侧建议']];
-function dashboardSection(id){
-  if(id==='aiPanel')return 'assistantBoard';
-  if(id==='dailyDigest')return 'digestBoard';
-  if(id==='goalPanel'||id==='executiveDigest'||(id==='metrics'&&!state.role.startsWith('lead')))return 'layoutBoard';
-  return 'analysisBoard';
-}
-let layoutDraft, draggedId;
+let layoutDraft,draggedId;
+const visibleLayoutModules=()=>layoutDraft.order.filter(id=>!layoutDraft.hidden.includes(id));
 function renderLayoutList(){
-  const names=state.role.startsWith('lead')?{...moduleTitles,goalPanel:'我的指标与团队业绩'}:moduleTitles;
-  const visible=layoutDraft.order.filter(id=>!layoutDraft.hidden.includes(id));
-  const card=(id,off,group=[])=>`<div class="layout-item ${wideModules.has(id)||off?'wide':''} ${off?'is-off':''}" data-module="${id}"><div class="layout-item-top">${group.length<2?'':'<span class="layout-handle" draggable="true" aria-hidden="true">⠿</span>'}<label><input type="checkbox" data-visibility="${id}" ${off?'':'checked'}> ${names[id]}</label></div>${off?'':`<div class="layout-thumb ${id}" aria-hidden="true"></div>${group.length>1?`<div class="layout-item-tools"><button data-move="-1" aria-label="前移 ${names[id]}" ${group[0]===id?'disabled':''}>前移</button><button data-move="1" aria-label="后移 ${names[id]}" ${group.at(-1)===id?'disabled':''}>后移</button></div>`:''}`}</div>`;
-  byId('layoutList').innerHTML=dashboardSections.map(([board,,label])=>{
-    const group=visible.filter(id=>dashboardSection(id)===board);
-    return group.length?`<p class="layout-group-label">${label}</p>`+group.map(id=>card(id,false,group)).join(''):'';
-  }).join('')+
-    (layoutDraft.hidden.length?'<small class="wide">已隐藏模块</small>'+layoutDraft.order.filter(id=>layoutDraft.hidden.includes(id)).map(id=>card(id,true)).join(''):'');
+  const names={...moduleTitles};
+  if(state.role.startsWith('lead')){
+    names.goalPanel='我的指标与团队业绩';
+    names.operationsComparison='团队待办分布';
+  }else names.operationsComparison='店铺广告投入对比';
+  const visible=visibleLayoutModules();
+  const card=id=>{
+    const off=layoutDraft.hidden.includes(id),index=visible.indexOf(id);
+    return `<div class="layout-item ${off?'is-off':''}" data-module="${id}">
+      <div class="layout-item-top">${off||visible.length<2?'':'<span class="layout-handle" draggable="true" aria-hidden="true">⠿</span>'}
+      <label><input type="checkbox" data-visibility="${id}" ${off?'':'checked'}> ${names[id]}</label></div>
+      ${off?'':`<div class="layout-thumb ${id}" aria-hidden="true"></div>
+      <div class="layout-item-tools"><button data-move="-1" aria-label="上移 ${names[id]}" ${index===0?'disabled':''}>上移</button>
+      <button data-move="1" aria-label="下移 ${names[id]}" ${index===visible.length-1?'disabled':''}>下移</button></div>`}</div>`;
+  };
+  byId('layoutList').innerHTML=`<section class="layout-preview-column" aria-label="左侧板块">
+    <h3 class="layout-preview-heading">左侧板块</h3>
+    ${visible.length?visible.map(card).join(''):'<p class="note">请勾选至少一个左侧板块。</p>'}
+    ${layoutDraft.hidden.length?'<h3 class="layout-preview-heading">已隐藏</h3>'+layoutDraft.order.filter(id=>layoutDraft.hidden.includes(id)).map(card).join(''):''}</section>
+    <section class="layout-preview-column" aria-label="固定右栏">
+    <h3 class="layout-preview-heading">固定右栏</h3>
+    <div class="layout-item layout-fixed"><strong>${esc(byId('advicePanelTitle').textContent)}</strong><div class="layout-thumb" aria-hidden="true"></div></div></section>`;
 }
-function moveModule(id,position){
-  const from=layoutDraft.order.indexOf(id);
-  if(from<0||position<0||position>=layoutDraft.order.length||from===position)return;
-  layoutDraft.order.splice(from,1);layoutDraft.order.splice(position,0,id);renderLayoutList();
+function moveLayoutModule(id,anchor,after){
+  const rest=layoutDraft.order.filter(item=>item!==id);
+  const position=rest.indexOf(anchor);
+  if(position<0)return;
+  rest.splice(position+Number(after),0,id);
+  layoutDraft.order=rest;
+  renderLayoutList();
 }
 byId('editLayout').onclick=()=>{
   if(memberDashboard)return;
@@ -2278,12 +2296,12 @@ byId('layoutList').onchange=event=>{
   byId('layoutList').querySelector('[data-visibility="'+id+'"]').focus();
 };
 byId('layoutList').onclick=event=>{
-  const button=event.target.closest('[data-move]');if(!button)return;
+  const button=event.target.closest('[data-move]');if(!button||button.disabled)return;
   const id=button.closest('[data-module]').dataset.module;
-  const visible=layoutDraft.order.filter(item=>!layoutDraft.hidden.includes(item)&&dashboardSection(item)===dashboardSection(id));
-  moveModule(id,layoutDraft.order.indexOf(visible[visible.indexOf(id)+Number(button.dataset.move)]));
+  const direction=Number(button.dataset.move),visible=visibleLayoutModules();
+  moveLayoutModule(id,visible[visible.indexOf(id)+direction],direction>0);
   const row=byId('layoutList').querySelector('[data-module="'+id+'"]');
-  (row.querySelector('[data-move="'+button.dataset.move+'"]:not(:disabled)')??row.querySelector('input')).focus();
+  (row.querySelector('[data-move="'+direction+'"]:not(:disabled)')??row.querySelector('input')).focus();
 };
 byId('layoutList').ondragstart=event=>{
   const handle=event.target.closest('.layout-handle');if(!handle)return;
@@ -2291,31 +2309,31 @@ byId('layoutList').ondragstart=event=>{
   event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',draggedId);
 };
 function clearDropTargets(){byId('layoutList').querySelectorAll('.drop-target').forEach(row=>row.classList.remove('drop-target','drop-before','drop-after'))}
+function layoutDropTarget(event){
+  const row=event.target.closest('[data-module]:not(.is-off)');
+  return draggedId&&row&&row.dataset.module!==draggedId?row:null;
+}
 function dropsAfter(event,row){
   const bounds=row.getBoundingClientRect();
-  return wideModules.has(row.dataset.module)||matchMedia('(max-width:850px)').matches
-    ?event.clientY>bounds.top+bounds.height/2:event.clientX>bounds.left+bounds.width/2;
+  return event.clientY>bounds.top+bounds.height/2;
 }
 byId('layoutList').ondragover=event=>{
-  const row=event.target.closest('[data-module]');
   clearDropTargets();
-  if(!draggedId||!row||row.dataset.module===draggedId||layoutDraft.hidden.includes(row.dataset.module)||
-    dashboardSection(draggedId)!==dashboardSection(row.dataset.module))return;
+  const row=layoutDropTarget(event);if(!row)return;
   event.preventDefault();row.classList.add('drop-target',dropsAfter(event,row)?'drop-after':'drop-before');
 };
 byId('layoutList').ondrop=event=>{
-  const row=event.target.closest('[data-module]');if(!row||!draggedId||row.dataset.module===draggedId||layoutDraft.hidden.includes(row.dataset.module)||
-    dashboardSection(draggedId)!==dashboardSection(row.dataset.module))return;
-  event.preventDefault();const id=draggedId;draggedId=null;clearDropTargets();
-  const rest=layoutDraft.order.filter(item=>item!==id);
-  moveModule(id,rest.indexOf(row.dataset.module)+(dropsAfter(event,row)?1:0));
+  const row=layoutDropTarget(event);if(!row)return;
+  event.preventDefault();
+  moveLayoutModule(draggedId,row.dataset.module,dropsAfter(event,row));
+  draggedId=null;
 };
 byId('layoutList').ondragend=()=>{draggedId=null;clearDropTargets()};
 byId('saveLayout').onclick=()=>{
   if(memberDashboard)return;
-  if(layoutDraft.hidden.length===layoutDraft.order.length){byId('layoutStatus').textContent='请至少保留一个模块。';return}
+  if(!visibleLayoutModules().length){byId('layoutStatus').textContent='请至少保留一个左侧板块。';return}
   const key=layoutKey();
-  layoutDraft.goalOrderUpdated=true;
+  layoutDraft.leftOrderUpdated=true;
   layouts.set(key,layoutDraft);
   try{localStorage.setItem(key,JSON.stringify(layoutDraft))}catch(error){}
   applyLayout();byId('layoutDialog').close();
