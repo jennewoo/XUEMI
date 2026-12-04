@@ -114,11 +114,14 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .performance-import{padding:12px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .performance-import textarea{width:100%;font:inherit;min-height:100px;border:1px solid var(--line);border-radius:6px;padding:8px}
 .performance-import pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.performance-status{margin:0}
+.performance-metric-fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.performance-metric-fields label{display:grid;gap:4px;min-width:0}
+.performance-metric-fields :is(input,select){width:100%}
 .goal-row.performance-goal-row{grid-template-columns:minmax(100px,1fr) minmax(34px,.8fr) minmax(76px,auto)}
 .goal-pace{display:grid;justify-items:end;gap:1px}.pace-tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;line-height:1.5;white-space:nowrap;background:var(--pace-bg,#edf2f9);color:var(--pace-ink,var(--sub))}
 :is(.goal-row,.pace-tag,.pace-percent)[data-tone=behind]{--pace-bg:#fff0df;--pace-ink:#874900;--pace-fill:#cc6b1e}
 :is(.goal-row,.pace-tag,.pace-percent)[data-tone=on-track]{--pace-bg:#e9f1ff;--pace-ink:#234fb7;--pace-fill:#376bd7}
-:is(.goal-row,.pace-tag,.pace-percent)[data-tone=ahead]{--pace-bg:#e0f5f3;--pace-ink:#116462;--pace-fill:#14857f}
+:is(.goal-row,.pace-tag,.pace-percent)[data-tone=ahead]{--pace-bg:#fce8f4;--pace-ink:#8d235e;--pace-fill:#c03c86}
 :is(.goal-row,.pace-tag,.pace-percent)[data-tone=achieved]{--pace-bg:#e5f6ee;--pace-ink:#006543;--pace-fill:#138054}
 :is(.goal-row,.pace-tag,.pace-percent)[data-tone=exceeded]{--pace-bg:#f0e7ff;--pace-ink:#6435a2;--pace-fill:#8350cd}
 .goal-row[data-tone] .track i{background:var(--pace-fill,#92a3b9)}
@@ -126,6 +129,37 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .pace-detail{display:block;margin-top:3px;color:var(--sub);white-space:nowrap}
 .dashboard-owner-filter{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
 .dashboard-owner-filter select{max-width:180px;color:var(--ink)}
+.member-cascade{display:grid;gap:12px}
+.member-cascade label{display:grid;gap:4px;color:var(--sub)}
+.member-cascade select{width:100%;color:var(--ink)}
+#memberDashboardDialog{width:min(460px,calc(100% - 24px))}
+#work[data-member-view=true] :is([data-digest="alerts"],[data-digest="report"]){display:none}
+#work{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,340px);gap:14px;align-items:start}
+@media(min-width:1200px){#work:not([data-advice-visible=false]):has(#todoQuickFilters:not([hidden])){grid-template-columns:minmax(0,1fr) clamp(350px,32%,410px)}}
+#work[data-advice-visible=false]{grid-template-columns:minmax(0,1fr)}
+#workData,#assistantBoard{min-width:0}
+#assistantBoard{position:sticky;top:12px}
+.advice-list{display:grid;gap:8px;padding:0 12px 12px}.advice-card{padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#f9fbff}
+.advice-card h3{margin:3px 0 4px;font-size:14px;line-height:1.4}.advice-card p{margin:4px 0;font-size:12px;line-height:1.5}
+.advice-meta{display:flex;align-items:center;justify-content:space-between;gap:6px}.advice-kind{color:#194aab;font-size:11px;font-weight:600}
+.todo-quick-filters{padding:0 12px 10px;display:grid;gap:8px}
+.todo-status-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.todo-status-filters button{display:flex;justify-content:space-between;align-items:center;gap:3px;padding:5px 7px;white-space:nowrap;font-size:12px}
+.todo-status-filters button strong{font-variant-numeric:tabular-nums;font-size:11px;font-weight:600}
+.todo-source-filter{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:12px}
+.todo-source-filter select{min-height:30px;max-width:100%;font-size:12px;color:var(--ink)}
+.todo-quick-filters:not([hidden]) + .advice-list .advice-card{padding:10px 12px}
+.advice-evidence{color:var(--sub)}.advice-actions{margin-top:7px;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.advice-actions button{font-size:12px;padding:4px 8px}.advice-actions a{font-size:12px}.advice-extra{border-top:1px solid var(--line);padding:8px 12px 10px}
+.advice-extra summary{cursor:pointer;font-size:12px;color:var(--sub)}.advice-extra .ai-prompts{margin-top:8px}
+@media(max-width:1050px){
+  #work{display:flex;flex-direction:column;gap:10px}#workData{display:contents}#work #layoutBoard{order:0;width:100%}
+  #assistantBoard{position:static;order:1;width:100%}#digestDisclosure,#analysisDisclosure{order:2;width:100%;margin-top:0}
+}
+@media(max-width:650px){
+  .admin-shell{grid-template-columns:minmax(0,1fr)}
+  .admin-sidebar nav{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -145,8 +179,8 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <a href="#roles" data-organization-page="roles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.6 7.7 7 10 4.4-2.3 7-5.7 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>角色管理</a>
 <a href="#performance" data-organization-page="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m7 15 4-4 2 2 4-5m-4 0h4v4"/></svg>绩效计划</a>
 </nav></div></aside><main>
-<div class="page-head"><h1 id="title"></h1><div class="page-actions"><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><label id="dashboardOwnerFilter" class="dashboard-owner-filter" hidden>店铺负责人 <select id="dashboardOwner"></select></label><button id="quickAnalysis" type="button">AI 经营分析</button><button id="editLayout" type="button">自定义布局</button></div></div>
-<section id="work"><div class="layout-board" id="layoutBoard"><div class="wide" id="metrics"></div>
+<div class="page-head"><h1 id="title"></h1><div class="page-actions"><span class="badge" id="memberReadOnly" hidden>只读查看</span><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><label id="dashboardOwnerFilter" class="dashboard-owner-filter" hidden>店铺负责人 <select id="dashboardOwner"></select></label><button id="chooseMemberDashboard" type="button" hidden>查看成员看板</button><button id="exitMemberDashboard" type="button" hidden>返回我的看板</button><button id="quickAnalysis" type="button">AI 经营分析</button><button id="editLayout" type="button">自定义布局</button></div></div>
+<section id="work"><div id="workData"><div class="layout-board" id="layoutBoard"><div class="wide" id="metrics"></div>
 <div class="wide digest-grid" id="dailyDigest">
   <section class="panel digest-card" id="alertDigest" aria-label="异常指标"></section>
   <section class="panel digest-card" id="reportDigest" aria-label="经营日报"></section>
@@ -157,9 +191,7 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <section class="panel compare-panel" id="operationsComparison"></section>
 <section class="panel wide digest-card" id="executiveDigest"></section>
 <section class="panel compare-panel" id="costStructure"></section>
-<aside class="panel" id="aiPanel"><div class="section-head"><div><h2>AI 经营分析</h2><p class="note">结合当前看板的数据回答问题</p></div></div><div class="ai-body">
-<div><h3 class="system-title">系统发现</h3><div class="ai-insight" id="autoInsight"></div>
-<h3>推荐问题</h3><div class="ai-prompts" id="suggestions"></div><button class="primary chat-entry" id="openAnalysis">打开分析对话</button></div></div></aside></div>
+</div>
 <details class="work-disclosure" id="digestDisclosure" open hidden>
   <summary><strong>异常与日报</strong><small id="digestDisclosureSummary"></small></summary>
   <div class="layout-board" id="digestBoard"></div>
@@ -168,6 +200,20 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
   <summary><strong>经营分析明细</strong><small id="analysisDisclosureSummary"></small></summary>
   <div class="layout-board" id="analysisBoard"></div>
 </details>
+</div>
+<aside id="assistantBoard" aria-labelledby="advicePanelTitle">
+  <section class="panel" id="aiPanel">
+    <div class="section-head"><div><h2 id="advicePanelTitle">AI 经营建议</h2><p class="note" id="adviceScope"></p></div>
+      <button type="button" id="openDashboardTodos" hidden>查看更多</button></div>
+    <div class="todo-quick-filters" id="todoQuickFilters" hidden>
+      <div class="todo-status-filters" id="todoStatusFilters" role="group" aria-label="按状态筛选待办"></div>
+      <label class="todo-source-filter" for="todoSourceFilter">来源 <select id="todoSourceFilter"></select></label>
+    </div>
+    <div class="advice-list" id="dashboardAdvice"></div>
+    <div class="advice-extra" id="memberAiEntry"><button type="button" id="openAnalysis">打开 AI 对话</button></div>
+    <details class="advice-extra" id="memberAiPrompts"><summary>推荐问题</summary><div class="ai-prompts" id="suggestions"></div></details>
+  </section>
+</aside>
 </section>
 <section id="catalog" class="panel" hidden><nav class="sku-tabs" aria-label="产品管理"><button id="showProducts" aria-pressed="true">公司产品</button><button id="showPairs" aria-pressed="false">SKU 配对</button></nav><div id="productPane"><div class="section-head"><div><h2>公司商品</h2><p class="note">示例数据 · 按公司 SKU 分页，展开查看店铺 · 最近 7 天 · USD</p></div></div><div class="sku-toolbar"><select id="catalogChannel" aria-label="筛选渠道"></select><select id="catalogStore" aria-label="筛选店铺"></select><select id="catalogOwner" aria-label="筛选负责人"></select><input id="catalogSearch" type="search" placeholder="搜索公司 SKU 或商品名称" aria-label="搜索公司 SKU 或商品名称"><button id="catalogReset">重置</button></div><div class="table-wrap"><table><thead><tr><th>公司 SKU / 商品</th><th>型号 / 品类</th><th>采购成本 / 交期</th><th>关联店铺</th><th>销售额合计</th><th>较前 7 天</th></tr></thead><tbody id="products"></tbody></table></div><div id="catalogPager" class="list-pager" role="group" aria-label="公司 SKU 分页"></div></div><section id="pairPane" hidden>
 <div class="sku-tabs" aria-label="配对状态"><button data-pair-state="pending" aria-pressed="true">未配对</button><button data-pair-state="paired" aria-pressed="false">已配对</button></div>
@@ -208,15 +254,37 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
   </div>
 </section>
 </main></div>
+<dialog class="small-dialog" id="memberDashboardDialog" aria-labelledby="memberDashboardTitle">
+  <div class="dialog-head"><h2 id="memberDashboardTitle">查看成员看板</h2><form method="dialog"><button>关闭</button></form></div>
+  <div class="dialog-body"><div class="member-cascade">
+    <div id="memberDepartments" class="member-cascade"></div>
+    <label>成员 <select id="memberAccount"></select></label>
+    <p class="note" id="memberPickerNote" role="status"></p>
+    <div class="digest-actions"><button class="primary" id="viewMemberDashboard" type="button" disabled>查看看板</button></div>
+  </div></div>
+</dialog>
+<dialog id="dashboardTodoDialog" aria-labelledby="dashboardTodoTitle">
+  <div class="dialog-head"><h2 id="dashboardTodoTitle">我的待办</h2><form method="dialog"><button>关闭</button></form></div>
+  <div class="dialog-body"><div id="dashboardTodoTable"></div></div>
+</dialog>
 <dialog id="performanceImportDialog" aria-labelledby="performanceImportTitle">
   <div class="dialog-head"><h2 id="performanceImportTitle">导入绩效表</h2><form method="dialog"><button>关闭</button></form></div>
   <form class="performance-import" id="performanceImportForm">
-    <label for="performanceInput">从 Excel 复制含表头的区域，再粘贴到下方</label>
-    <small class="note">列顺序：员工账号 / 周期 / 指标名称 / 目标值 / 单位 / 实际值 / 取数说明 / 关联年度指标 / 完成量 / 统计总量。后五列可留空，比例指标可填末两列用于年度加权计算。</small>
-    <textarea id="performanceInput" required placeholder="员工账号　周期　指标名称　目标值　单位　实际值　取数说明　关联年度指标"></textarea>
-    <div class="digest-actions"><button type="button" id="fillPerformanceTemplate">填入示例</button><button type="submit">校验预览</button>
+    <div class="digest-actions"><a class="drill-link" href="绩效计划导入模板.xlsx" download>下载 Excel 模板</a></div>
+    <label for="performanceWorkbook">上传填写好的 Excel 文件</label>
+    <small class="note">每行填写一位员工的一个指标。同一员工、同一周期的指标按整份计划导入。已发布版本在新版本发布前继续生效。</small>
+    <input id="performanceWorkbook" type="file" accept=".xlsx" required>
+    <div class="digest-actions"><button type="submit">校验预览</button>
       <button type="button" id="savePerformanceDrafts" class="primary" disabled>保存为待确认</button></div>
     <pre id="performanceImportStatus" role="status"></pre><div id="performanceImportPreview" hidden></div>
+  </form>
+</dialog>
+<dialog id="performanceMetricDialog" aria-labelledby="performanceMetricTitle">
+  <div class="dialog-head"><h2 id="performanceMetricTitle">编辑绩效指标</h2><form method="dialog"><button>关闭</button></form></div>
+  <form class="performance-import" id="performanceMetricForm">
+    <div id="performanceMetricFields"></div>
+    <p class="note" id="performanceMetricStatus" role="status"></p>
+    <div class="digest-actions"><button class="primary" type="submit">保存修改</button></div>
   </form>
 </dialog>
 <dialog id="performancePlanDialog" aria-labelledby="performancePlanTitle">
@@ -227,7 +295,7 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
     <button type="button" data-performance-quarter="3">Q3</button><button type="button" data-performance-quarter="4">Q4</button>
   </nav>
   <div class="dialog-body"><p id="performancePlanStatus" class="note"></p><div id="performancePlanMetrics"></div>
-    <div class="digest-actions"><button type="button" id="publishPerformancePlan" class="primary" hidden>确认发布整份计划</button></div></div>
+    <div class="digest-actions"><button type="button" id="revisePerformancePlan" hidden>创建修订</button><button type="button" id="publishPerformancePlan" class="primary" hidden>确认发布整份计划</button></div></div>
 </dialog>
 <dialog id="organizationDialog" aria-labelledby="organizationDialogTitle">
   <div class="dialog-head"><h2 id="organizationDialogTitle"></h2><form method="dialog"><button>关闭</button></form></div>
@@ -272,7 +340,6 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <dialog id="dataDialog" aria-labelledby="dataTitle"><div class="dialog-head"><h2 id="dataTitle">经营明细</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><div id="dataTabs" class="detail-tabs" role="group" aria-label="明细分类"></div><div id="detailPanels">
 <section class="panel" id="channelChart" hidden></section>
 <div class="panel" id="roleData" hidden></div>
-<div class="panel" id="actionPanel" hidden></div>
 <div class="panel" id="extraData" hidden></div>
 <section class="panel" id="performanceData" hidden></section>
 <section class="panel" id="adsData" hidden></section>
@@ -329,8 +396,11 @@ const signed = value => (value<0?'−':value>0?'+':'')+money(value);
 const sum = (list,key) => list.reduce((total,row)=>total+row[key],0);
 const freshState = () => ({role:'lead_amazon',peer:false,version:1,forecastStock:150,filter:'all',page:'work',active:null,tasks:new Set(),cache:new Map(),pending:new Map(),calls:0,hits:0,joined:0,queries:0});
 let state=freshState();
+let memberDashboard=null;
 const profile = () => profiles[state.role];
 const viewer = () => state.accountPreview||(state.peer?profile().peer:profile().user);
+const dashboardActorRole=()=>memberDashboard?.role??state.role;
+const dashboardActor=()=>memberDashboard?.actor??activeManagedAccount();
 function visibleChannels(issue){
   if(issue.store)return issue.channels.filter(row=>canSeeStore({channel:row.name,store:issue.store}));
   return issue.channels.flatMap(row=>{
@@ -414,7 +484,9 @@ function storeRows(channels){
 }
 function canAccessStore(store){
   const account=activeManagedAccount();
-  return Boolean(account&&profile().scope.includes(store.channel)&&accountCanSeeShop(account,store.store??store.name));
+  const name=store.store??store.name;
+  return Boolean(account&&profile().scope.includes(store.channel)&&accountCanSeeShop(account,name)&&
+    (!memberDashboard||(profiles[memberDashboard.role].scope.includes(store.channel)&&accountCanSeeShop(memberDashboard.actor,name))));
 }
 const dashboardStoreOwner=()=>state.page==='work'&&state.role.startsWith('lead')?state.dashboardOwner||'':'';
 function canSeeStore(store){
@@ -490,6 +562,7 @@ const businessLink=(page,label,filters={})=>{
   if(!canOpenBusinessPage(page))return '<span class="muted">无明细访问权限</span>';
   const owner=dashboardStoreOwner();
   if(owner&&!filters.store&&['orders','ads','inventory'].includes(page))filters={...filters,owner};
+  if(memberDashboard&&Object.hasOwn(businessPages,page))filters={...filters,member:viewer()};
   const query=new URLSearchParams(Object.entries(filters).filter(([,value])=>value!==undefined&&value!=='')).toString();
   return '<a class="drill-link" href="'+esc('#'+page+(query?'?'+query:''))+'">'+esc(label)+'</a>';
 };
@@ -682,7 +755,7 @@ function renderBreakdown(metric,focus){
     const id=changeIssueId(selected,metric,view.day);
     const exists=storeIssues.find(issue=>issue.id===id);
     const evidenceLine=['cost','attributed','refund'].map(key=>metricSpecs[key][0]+' '+money(periodValue(original,key,1,view.day))+' → '+money(periodValue(original,key,0,view.day))).join('；');
-    evidence=`<div class="breakdown-evidence"><strong>${esc(selected.product.sku+' · '+selected.product.name)}：贡献 ${changeFormat(selected.change,metric)}</strong><p class="note">该 SKU：本期 ${formatMetric(selected.now,metric)}，前期 ${formatMetric(selected.before,metric)}。</p><p class="note">同周期 SKU 证据：${evidenceLine}。当前可售 ${fact.available} 件，预计覆盖 ${coverage}（当前快照）。这些变化是核查线索，不能单独证明原因。</p>${state.role.startsWith('lead')?`<p class="note">店铺负责人：${esc(selected.owner)}</p>`:''}<button data-create-followup>${exists?(exists.completion?'查看处理结果':issueStatus(exists)==='处理中'?'查看处理进度':'查看事项'):state.role.startsWith('lead')?'安排处理':'开始处理'}</button></div>`;
+    evidence=`<div class="breakdown-evidence"><strong>${esc(selected.product.sku+' · '+selected.product.name)}：贡献 ${changeFormat(selected.change,metric)}</strong><p class="note">该 SKU：本期 ${formatMetric(selected.now,metric)}，前期 ${formatMetric(selected.before,metric)}。</p><p class="note">同周期 SKU 证据：${evidenceLine}。当前可售 ${fact.available} 件，预计覆盖 ${coverage}（当前快照）。这些变化是核查线索，不能单独证明原因。</p>${state.role.startsWith('lead')?`<p class="note">店铺负责人：${esc(selected.owner)}</p>`:''}<button data-create-followup>${exists?.completion?'查看处理结果':exists&&issueStatus(exists)==='处理中'?'查看处理进度':exists||memberDashboard?'查看事项':state.role.startsWith('lead')?'安排处理':'开始处理'}</button></div>`;
   }
   target.innerHTML=`<h3>变化贡献 <span class="${sum(rows,'change')<0?'negative-text':'positive'}">${changeFormat(sum(rows,'change'),metric)}</span></h3><p class="note">${changePeriod(view.day)} · 净变化等于所有店铺贡献之和${metricSpecs[metric][3]?'。按前期整体比率衡量分母变化，再把各项广告费变化与分母影响折成百分点；不是 SKU 自身比率差。':''}</p><div class="breakdown-controls"><label>周期 <select data-change-period><option value="">整个 7 天</option>${Array.from({length:7},(_,day)=>`<option value="${day}" ${view.day===day?'selected':''}>11-${11+day}</option>`).join('')}</select></label><label>店铺 <select data-change-store>${optionsFor(stores,row=>row.name,row=>row.name,storeName)}</select></label><label>SKU <select data-change-sku>${optionsFor(products,row=>row.product.sku,row=>row.product.sku+' · '+row.product.name,selected?.product.sku)}</select></label></div><div class="breakdown-grid"><div class="breakdown-group"><h4>店铺 · 绝对变动前 3</h4>${bars(stores,'store')}</div><div class="breakdown-group"><h4>所选店铺 SKU · 绝对变动前 3</h4>${bars(products,'sku')}</div></div>${store?`<p class="note">所选店铺全部 SKU 合计 ${changeFormat(store.change,metric)}；下拉框可选全部记录；选中前三之外的项目，会在排行下方单独显示。</p>`:''}${evidence}`;
   if(focus)target.querySelector(focus)?.focus();
@@ -777,9 +850,11 @@ function operatingSummary(trend,ids,rows,company){
 }
 const storeIssues=storeProducts.filter(row=>row.now<row.before||row.product.id==='stock-cup').map((row,index)=>{
   const stock=row.product.id==='stock-cup';
+  const assignedBy=stock?{ 'Amazon 美国旗舰店':'陈晨','Walmart 美国店':'沈青' }[row.store]:'';
   return {id:'store-case-'+index,type:stock?'stock':'sales',sku:row.product.sku,name:row.product.name,store:row.store,owner:row.owner,
     due:'11-'+(19+index%3)+' '+(index%2?'18:00':'12:00'),title:stock?'核实到货前供货':'销售额下滑',eta:row.product.eta,
-    channels:[{name:row.channel,now:row.now,before:row.before,rate:0}]};
+    channels:[{name:row.channel,now:row.now,before:row.before,rate:0}],
+    ...(assignedBy?{assigned:true,assignee:row.owner,assignedBy}:{})};
 });
 const handlerOf=issue=>issue.assignee??issue.owner;
 const isOperator=()=>['amazon','multi'].includes(state.role);
@@ -812,8 +887,8 @@ function renderStoreComparison(channels,audience,stores){
   byId('channelChart').innerHTML=`<div class="section-head"><div><h2>${audience==='owner'?'渠道销售额占比':'店铺销售额对比'}</h2><p class="note">本期 · ${audience==='owner'?'占公司销售额':'USD'}</p></div></div><div class="chart-body">${audience==='owner'?'<div class="share-chart" aria-hidden="true" style="background:conic-gradient('+segments.join(',')+')"><b>'+money(total)+'</b></div>':''}${comparison.map((row,index)=>`<div class="channel-chart-row"><span>${row.name}</span><span class="track" aria-hidden="true"><i style="width:${row.now/maximum*100}%;background:${chartColors[index%chartColors.length]}"></i></span><b>${audience==='owner'?(row.now/total*100).toFixed(1)+'%':money(row.now)}</b></div>`).join('')}</div>`;
 }
 const teamSalesTargets={lead_amazon:40000,lead_multi:45000};
-function goalProgress(name,actual,target,format,pace){
-  const percent=Math.round(actual/target*100);
+function goalProgress(name,actual,target,format,pace,ratio=actual/target){
+  const percent=ratio===Infinity?100:Math.round(ratio*100);
   const width=Math.max(0,Math.min(100,percent));
   const tone=pace?.tone??(actual>target?'exceeded':actual===target?'achieved':'on-track');
   return `<div class="goal-row${pace?' performance-goal-row':''}" data-tone="${tone}"><div><strong>${esc(name)}</strong><small>${esc(format(actual))} / ${esc(format(target))}</small></div><div class="track" role="progressbar" aria-label="${esc(name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${width}" aria-valuetext="完成 ${percent}%"><i style="width:${width}%"></i></div>${pace?`<div class="goal-pace"><strong>${percent}%</strong>${paceBadge(pace)}</div>`:`<strong>${percent}%</strong>`}</div>`;
@@ -843,7 +918,6 @@ const scopeKey = () => ['sales','units',...currentStores().map(store=>store.name
   currentAccessRole().scope,...profile().scope].sort().join('|');
 const keyFor = (issue,intent) => [issue.id,intent,scopeKey(),'11-11/11-17',issue.type==='stock'?state.version:1].join('::');
 const baseKey = issue => keyFor(issue,'base');
-const impact = issue => issue.change?changeFormat(issue.change.contribution,issue.change.metric):issue.type==='sales'?'销售额 '+signed(delta(visibleChannels(issue))):canSeePool(issue)?'到货前预计缺口 '+gap(issue)+' 件':'到货前需核实供货数量';
 const recommended={
   operator:['CUP-001 的日均销量是多少？','LGT-004 销售额变化要优先核查什么？','当前范围近 7 天销售额是多少？'],
   lead:['哪个渠道拖累了销售额？','共享库存怎么分？','到货再晚两天怎么办？'],
@@ -980,7 +1054,7 @@ function answer(issue,intent){
   return summary+(intent==='drivers'?' 下一步按站点核对可售天数、广告点击与退款，并检查期间是否有活动或价格变更。':' 这是销售额变化的拆分；需要商品库存、广告和退款明细才能判断原因。');
 }
 function comparisonPanel(id,title,subtitle,target,body){
-  byId(id).innerHTML=`<div class="section-head"><div><h2>${title}</h2><p class="note">${subtitle}</p></div><button data-data-panel="${target}">查看明细</button></div><div class="compare-body">${body}</div>`;
+  byId(id).innerHTML=`<div class="section-head"><div><h2>${title}</h2><p class="note">${subtitle}</p></div><button data-data-panel="${target}">${target==='dashboardTodo'?'查看待办':'查看明细'}</button></div><div class="compare-body">${body}</div>`;
 }
 function compareChart(rows,series,format){
   const max=Math.max(1,...rows.map(row=>series.reduce((total,item)=>total+Math.max(0,row[item.key]),0)));
@@ -1012,11 +1086,12 @@ function renderComparisons(audience,stores,issues,costRows){
     compareChart(inventory.slice(0,5),[{key:'available',label:'可售',color:blue},{key:'reserved',label:'占用',color:orange},{key:'inbound',label:'在途',color:purple}],value=>value+' 件')+
     '<p class="note">可售和占用属于在库；在途另列，未计入可售。</p>');
   if(audience==='lead'){
-    const byOwner=[...new Set(issues.map(handlerOf))].map(name=>{
-      const items=issues.filter(issue=>handlerOf(issue)===name),tracking=items.filter(issue=>state.tasks.has(issue.id)).length;
-      return {name,open:items.filter(issue=>['待处理','待开始'].includes(issueStatus(issue))).length,tracking};
+    const todos=issues.filter(issue=>isDashboardTodo(issue)&&!issue.completion);
+    const byOwner=[...new Set(todos.map(handlerOf))].map(name=>{
+      const items=todos.filter(issue=>handlerOf(issue)===name),tracking=items.filter(issue=>state.tasks.has(issue.id)).length;
+      return {name,open:items.length-tracking,tracking};
     }).sort((first,second)=>second.open-first.open||second.tracking-first.tracking);
-    comparisonPanel('operationsComparison',dashboardStoreOwner()?'所选店铺事项分布':'团队事项分布','按待处理数量排序 · 展示前 5 位处理人','actionPanel',
+    comparisonPanel('operationsComparison',dashboardStoreOwner()?'所选店铺待办分布':'团队待办分布','按未开始数量排序 · 展示前 5 位处理人','dashboardTodo',
       compareChart(byOwner.slice(0,5),[{key:'open',label:'未开始',color:orange},{key:'tracking',label:'处理中',color:blue}],value=>value+' 项'));
   }else{
     const ads=[...stores].sort((first,second)=>second.ads-first.ads).slice(0,5).map(store=>({name:store.name,ads:store.ads}));
@@ -1112,7 +1187,7 @@ function buildDailyDigest(audience){
   const finding=lowest?lowest.name+(lowest.delta<0?'较前日销售额降幅最大':lowest.delta>0?'较前日销售额增幅最小':'较前日销售额持平')+'（'+signed(lowest.delta)+'）。':
     '当前没有可对比的经营数据。';
   const roleAlerts=(isLead?leadAlerts:alerts).sort((a,b)=>Number(b.level==='high')-Number(a.level==='high'));
-  const open=visibleIssues().filter(issue=>issueStatus(issue)!=='已完成').length;
+  const open=visibleIssues().filter(issue=>isDashboardTodo(issue)&&!issue.completion).length;
   const takeaway=roleAlerts[0]?roleAlerts[0].name+' · '+roleAlerts[0].type+'。'+roleAlerts[0].action:'继续观察下一统计日的销售和退款变化。';
   return {today,yesterday,alerts:roleAlerts,stats,finding,takeaway,audience,open,owner};
 }
@@ -1132,11 +1207,11 @@ function renderDailyDigest(audience){
     <div class="digest-body"><div class="digest-stats">${stats.map(stat=>`<div><small>${stat.label}</small><strong>${stat.value}</strong><small>${stat.diff}</small></div>`).join('')}</div>
     <p class="digest-summary"><strong>主要变化</strong> ${esc(finding)}</p>
     <p class="digest-summary digest-takeaway"><strong>${isLead?'协调重点':'今日处理重点'}</strong> ${esc(takeaway)}</p>
-    ${isLead?`<p class="digest-summary digest-takeaway"><strong>${owner?'所选店铺未完成事项':'团队未完成事项'}</strong> ${open} 项 <button type="button" class="subtle" data-data-panel="actionPanel">查看跟进</button></p>`:''}</div>`;
+    ${isLead?`<p class="digest-summary digest-takeaway"><strong>${owner?'所选店铺未完成事项':'团队未完成事项'}</strong> ${open} 项</p>`:''}</div>`;
 }
 byId('dailyDigest').onclick=event=>{
   const kind=event.target.closest('[data-digest]')?.dataset.digest;
-  if(!kind||!dailyDigest||state.role==='owner')return;
+  if(!kind||!dailyDigest||state.role==='owner'||(memberDashboard&&kind!=='details'))return;
   const {today,yesterday,alerts,stats,finding,takeaway,audience,open,owner}=dailyDigest;
   const isLead=audience==='lead';
   if(kind==='details'){
@@ -1166,6 +1241,205 @@ byId('dailyDigest').onclick=event=>{
   byId('dingMessage').textContent=[title,today+(isReport?' 对比 '+yesterday:''),'',...list].join('\n');
   byId('dingPreview').showModal();
 };
+const adviceStorageKey='xuemi.dashboard.advice.v1';
+let dashboardAdviceItems=[];
+function saveAdviceWorkflow(){
+  const issues=storeIssues.filter(isDashboardTodo);
+  try{localStorage.setItem(adviceStorageKey,JSON.stringify({
+    issues,started:issues.filter(issue=>state.tasks.has(issue.id)).map(issue=>issue.id)
+  }))}catch(error){}
+}
+function restoreAdviceWorkflow(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(adviceStorageKey));
+    for(const issue of saved?.issues??[]){
+      if(!issue?.store||!issue.id)continue;
+      const original=storeIssues.find(row=>row.id===issue.id);
+      if(original)Object.assign(original,issue);
+      else storeIssues.push(issue);
+    }
+    for(const id of saved?.started??[])if(storeIssues.some(issue=>issue.id===id&&!issue.completion))state.tasks.add(id);
+  }catch(error){}
+}
+const isDashboardTodo=issue=>Boolean(issue.store&&(issue.assigned||issue.completion||state.tasks.has(issue.id)));
+const dashboardTodoSource=issue=>issue.assignedBy?'负责人分派':issue.advice?'AI 建议':'店铺跟进';
+const dashboardTodoSourceLabel=issue=>issue.assignedBy&&dashboardAudience(dashboardActorRole())==='lead'&&issue.assignedBy===dashboardActor()?.name?'你分派的':dashboardTodoSource(issue);
+const dashboardTodoStatus=issue=>storeIssues.includes(issue)?issueStatus(issue):'待确认';
+const dashboardTodoStatuses=['待开始','处理中','待确认','待处理','已完成'];
+const dashboardTodoSources=['AI 建议','负责人分派','店铺跟进'];
+const todoQuickFilter={scope:'',status:'',source:''};
+function makeStoreAdvice(row,kind,title,evidence,next,page,filters,amount){
+  const sku=row.product.sku;
+  return {id:'ai-advice:'+kind+':'+row.store+':'+sku,type:kind==='sales'?'sales':'stock',
+    title,sku,name:row.product.name,store:row.store,owner:row.owner,due:'未设期限',
+    channels:[{name:row.channel,now:row.now,before:row.before,rate:0}],
+    advice:{kind,evidence,next,page,filters:{store:row.store,search:sku,...filters},amount}};
+}
+function storeAdviceRows(){
+  const rows=storeProducts.filter(canSeeStore);
+  const recorded=storeIssues.filter(isDashboardTodo);
+  const tracked=recorded.filter(issueInScope);
+  const candidates=[];
+  for(const row of rows){
+    const stock=inventoryRecord(row);
+    if(stock.days!==null&&stock.days>=30&&stock.available>=10){
+      candidates.push(makeStoreAdvice(row,'excess','库存积压风险',
+        '可售 '+stock.available+' 件，按近 7 天销量预计可售 '+Math.round(stock.days)+' 天。',
+        '先核对库龄和在途数量，再评估暂缓补货、跨店调拨或促销。','inventory',{},stock.days));
+    }else if(stock.days!==null&&stock.days<7){
+      candidates.push(makeStoreAdvice(row,'low','补货风险',
+        '可售 '+stock.available+' 件，预计覆盖 '+stock.days.toFixed(1)+' 天，在途 '+stock.inbound+' 件。',
+        '核对最近到货日期，确认能否在缺货前发货或调拨。','inventory',{},7-stock.days));
+    }
+    if(row.before>0&&row.now<row.before*.85){
+      candidates.push(makeStoreAdvice(row,'sales','销售额下滑',
+        '近 7 天销售额 '+money(row.now)+'，较前 7 天 '+rateText(row.now,row.before)+'。',
+        '对比前后期订单和退款，再核对库存与投放变化。','orders',{period:'0'},row.before-row.now));
+    }
+  }
+  const pending=candidates.filter(row=>issueInScope(row)&&!recorded.some(existing=>existing.id===row.id||
+    (!existing.advice&&existing.store===row.store&&existing.sku===row.sku&&
+      (existing.type==='sales'&&row.advice.kind==='sales'||existing.type==='stock'&&row.advice.kind==='low'))));
+  const queued=tracked.filter(row=>!row.completion).sort((a,b)=>(state.tasks.has(b.id)?1:0)-(state.tasks.has(a.id)?1:0));
+  const done=tracked.filter(row=>row.completion);
+  const main=pending.sort((a,b)=>b.advice.amount-a.advice.amount);
+  const highlighted=['excess','low','sales'].map(kind=>main.find(row=>row.advice.kind===kind)).filter(Boolean);
+  const legacy=visibleIssues().filter(row=>!isDashboardTodo(row)&&!row.advice&&!pending.some(suggestion=>
+    suggestion.store===row.store&&suggestion.sku===row.sku&&
+    (row.type==='sales'&&suggestion.advice.kind==='sales'||row.type==='stock'&&suggestion.advice.kind==='low')));
+  return {queued,pending:[...highlighted,...main.filter(row=>!highlighted.includes(row))],legacy,done};
+}
+function dashboardTodoAction(issue){
+  if(memberDashboard)return issue.completion?'查看结果':'查看事项';
+  const tracked=storeIssues.includes(issue),status=dashboardTodoStatus(issue);
+  return issue.completion?'查看结果':status==='处理中'?(isOperator()?'记录结果':'查看进度'):
+    isOperator()?(tracked?'开始处理':'接受并处理'):issue.assigned?'查看分派':
+      eligibleAssignees(issue).length?(tracked?'分派处理':'采纳并分派'):'查看建议';
+}
+function dashboardTodoButton(issue){
+  const primary=dashboardTodoStatus(issue)==='待确认'&&(isOperator()||eligibleAssignees(issue).length);
+  return `<button type="button"${primary?' class="primary"':''} data-advice-id="${esc(issue.id)}">${dashboardTodoAction(issue)}</button>`;
+}
+function renderAdviceCard(issue){
+  const advice=issue.advice,source=dashboardTodoSourceLabel(issue);
+  const actors=[issue.store];
+  if(isOperator()&&issue.assignedBy&&source!=='你分派的')actors.push('分派人 '+issue.assignedBy);
+  if((!isOperator()||memberDashboard)&&issue.assigned)actors.push('处理人 '+handlerOf(issue));
+  return `<article class="advice-card"><div class="advice-meta"><span class="advice-kind">${source}</span><span class="badge">${dashboardTodoStatus(issue)}</span></div>
+    <h3>${esc(issue.title+' · '+issue.sku)}</h3><p class="advice-evidence">${esc(actors.join(' · '))}</p>
+    ${advice?`<p class="advice-evidence">${esc(advice.evidence)}</p><p>${esc(advice.next)}</p>`:''}
+    <div class="advice-actions">${dashboardTodoButton(issue)}
+    ${advice?businessLink(advice.page,'查看数据',advice.filters):''}</div></article>`;
+}
+function renderTodoPreview(){
+  const {status,source}=todoQuickFilter;
+  const matchingSource=dashboardAdviceItems.filter(issue=>!source||dashboardTodoSource(issue)===source);
+  byId('todoStatusFilters').innerHTML=['',...dashboardTodoStatuses].map(value=>{
+    const count=value?matchingSource.filter(issue=>dashboardTodoStatus(issue)===value).length:matchingSource.length;
+    return `<button type="button" data-todo-status="${value}" aria-pressed="${status===value}">${value||'全部'} <strong>${count}</strong></button>`;
+  }).join('');
+  const rows=matchingSource.filter(issue=>!status||dashboardTodoStatus(issue)===status);
+  const visible=rows.slice(0,3);
+  if(!status&&!source&&visible.length===3&&visible.every(issue=>isDashboardTodo(issue)&&!issue.completion)){
+    const suggestion=rows.find(issue=>dashboardTodoStatus(issue)==='待确认');
+    if(suggestion)visible[2]=suggestion;
+  }
+  byId('dashboardAdvice').innerHTML=visible.length?visible.map(renderAdviceCard).join(''):'<p class="note" role="status">当前筛选条件下没有事项。</p>';
+}
+function renderDashboardAdvice(audience,channels){
+  const panel=byId('dashboardAdvice');
+  byId('todoQuickFilters').hidden=audience==='owner';
+  if(audience==='owner'){
+    dashboardAdviceItems=[];
+    byId('advicePanelTitle').textContent='AI 经营建议';
+    byId('openDashboardTodos').hidden=true;
+    byId('adviceScope').textContent='近 7 天 · 公司与渠道';
+    const qualified=channels.filter(row=>row.now>0);
+    const margin=[...qualified].sort((a,b)=>a.contribution/a.now-b.contribution/b.now)[0];
+    const concentration=[...qualified].sort((a,b)=>b.now-a.now)[0];
+    const total=sum(qualified,'now');
+    const card=(kind,title,evidence,next,action)=>`<article class="advice-card"><span class="advice-kind">${kind}</span><h3>${esc(title)}</h3>
+      <p class="advice-evidence">${esc(evidence)}</p><p>${next}</p><div class="advice-actions">${action}</div></article>`;
+    panel.innerHTML=margin?card('利润质量',margin.name+' 贡献利润率最低',
+      '贡献利润率 '+(100*margin.contribution/margin.now).toFixed(1)+'%，贡献利润 '+signed(margin.contribution)+'。',
+      '先看商品成本、履约费和广告费，再判断是否需要调整渠道投入。',
+      businessLink('settlements','查看该渠道费用',{channel:margin.name})):
+      '<p class="note">当前暂无可比较的渠道数据。</p>';
+    if(concentration&&qualified.length>1)panel.innerHTML+=card('收入集中度',concentration.name+' 销售占比最高',
+      '占可见渠道销售额的 '+(100*concentration.now/total).toFixed(1)+'%。',
+      '结合其他渠道的贡献利润率判断增长机会，再决定是否增加投入。',
+      '<button type="button" data-data-panel="roleData">查看渠道对比</button>');
+    return;
+  }
+  const {queued,pending,legacy,done}=storeAdviceRows();
+  const owner=dashboardStoreOwner();
+  const scope=JSON.stringify([state.role,viewer(),owner]);
+  if(todoQuickFilter.scope!==scope)Object.assign(todoQuickFilter,{scope,status:'',source:''});
+  byId('advicePanelTitle').textContent=audience==='lead'?'团队待办':'我的待办';
+  byId('openDashboardTodos').hidden=false;
+  byId('adviceScope').textContent=(owner?owner+'负责店铺':audience==='lead'?'团队店铺':'我的店铺')+
+    ' · '+queued.length+' 项待办 · '+pending.length+' 条建议待确认';
+  dashboardAdviceItems=[...queued,...pending,...legacy,...done];
+  const sourceFilter=byId('todoSourceFilter');
+  sourceFilter.innerHTML='<option value="">全部来源</option>'+dashboardTodoSources.map(source=>
+    `<option value="${source}">${source}</option>`).join('');
+  sourceFilter.value=todoQuickFilter.source;
+  renderTodoPreview();
+  if(byId('dashboardTodoDialog').open)renderDashboardTodoTable();
+}
+function renderDashboardTodoTable(){
+  const rows=dashboardAdviceItems.map(issue=>{
+    const status=dashboardTodoStatus(issue),source=dashboardTodoSource(issue);
+    return {status,source,store:issue.store,search:[issue.title,issue.store,issue.sku,issue.owner,issue.assignee,issue.assignedBy].join(' '),
+      cells:[esc(issue.title+' · '+issue.sku),esc(issue.store),dashboardTodoSourceLabel(issue),status,
+        esc(issue.assigned?handlerOf(issue):isOperator()?'待认领':'待分派'),
+        esc(issue.advice?.next??(issue.assignedBy&&isOperator()&&!memberDashboard?'由 '+issue.assignedBy+' 分派':'查看事项详情')),dashboardTodoButton(issue)]};
+  });
+  byId('dashboardTodoTitle').textContent=byId('advicePanelTitle').textContent;
+  dashboardTable('dashboardTodoTable','全部待办','',['事项','店铺','来源','状态','处理人','处理建议','操作'],rows,
+    [['source','来源',dashboardTodoSources],['status','状态',dashboardTodoStatuses],
+      ['store','店铺',[...new Set(rows.map(row=>row.store))]]]);
+}
+function openDashboardTodos(useQuickFilters=false){
+  if(state.page!=='work'||state.role==='owner')return;
+  renderDashboardTodoTable();
+  byId('dashboardTodoTableReset').click();
+  if(useQuickFilters)for(const field of ['source','status']){
+    const select=byId('dashboardTodoTable-'+field);
+    select.value=todoQuickFilter[field];select.onchange();
+  }
+  byId('dashboardTodoDialog').showModal();
+}
+byId('openDashboardTodos').onclick=()=>openDashboardTodos(true);
+byId('todoSourceFilter').onchange=event=>{
+  todoQuickFilter.source=event.target.value;
+  renderTodoPreview();
+};
+byId('todoStatusFilters').onclick=event=>{
+  const button=event.target.closest('[data-todo-status]');
+  if(!button)return;
+  todoQuickFilter.status=button.dataset.todoStatus;
+  renderTodoPreview();
+  byId('todoStatusFilters').querySelector('[aria-pressed="true"]')?.focus();
+};
+function handleDashboardTodo(event){
+  const button=event.target.closest('[data-advice-id]');
+  if(!button||state.page!=='work'||state.role==='owner')return;
+  const issue=dashboardAdviceItems.find(row=>row.id===button.dataset.adviceId);
+  if(!issue||!issueInScope(issue))return;
+  if(!memberDashboard&&isOperator()&&!storeIssues.includes(issue)){
+    if(storeIssues.some(row=>row.id===issue.id))return;
+    issue.assignee=viewer();issue.assigned=true;storeIssues.push(issue);
+    state.tasks.add(issue.id);
+    saveAdviceWorkflow();render();
+    showDetail(issue);
+    byId('completionResult')?.focus();
+    return;
+  }
+  showDetail(issue);
+}
+byId('dashboardAdvice').onclick=handleDashboardTodo;
+byId('dashboardTodoTable').onclick=handleDashboardTodo;
 function renderExecutiveDigest(channels){
   const total=sum(channels,'now'),prior=sum(channels,'before'),profit=sum(channels,'contribution');
   const ranked=[...channels].sort((a,b)=>b.now-a.now);
@@ -1191,21 +1465,29 @@ function renderExecutiveDigest(channels){
     </table></div><p class="note">贡献利润未扣除公司固定支出。</p></div>`;
 }
 function render(){
-  const current=profile(),stock=cases[0];
+  const current=profile();
   const organizationPage=Object.hasOwn(organizationPages,state.page);
   byId('organizationPage').hidden=!organizationPage;
+  byId('organizationNav').hidden=Boolean(memberDashboard);
   byId('organizationNav').querySelectorAll('[data-organization-page]').forEach(link=>
     link.setAttribute('aria-current',state.page===link.dataset.organizationPage?'page':'false'));
   if(state.page==='settlements'&&state.role!=='owner')state.page='work';
   if(!organizationPage&&!canOpenBusinessPage(state.page))state.page='work';
   const dashboard=state.page==='work';
-  byId('editLayout').hidden=!dashboard;
-  byId('quickAnalysis').hidden=!dashboard;
+  byId('editLayout').hidden=!dashboard||Boolean(memberDashboard);
+  byId('quickAnalysis').hidden=!dashboard||Boolean(memberDashboard);
+  byId('chooseMemberDashboard').hidden=!dashboard||!hasMemberDashboardAccess();
+  byId('exitMemberDashboard').hidden=!memberDashboard;
+  byId('memberReadOnly').hidden=!memberDashboard;
+  byId('memberAiEntry').hidden=Boolean(memberDashboard);
+  byId('memberAiPrompts').hidden=Boolean(memberDashboard);
+  byId('work').dataset.memberView=String(Boolean(memberDashboard));
   byId('pagePeriod').hidden=organizationPage||Object.hasOwn(businessPages,state.page);
-  byId('title').textContent=state.page==='work'?current.title:({sku:'产品列表',listings:'在售商品',shops:'店铺列表',...businessPages,...organizationPages})[state.page];
+  const pageTitle=dashboard?current.title:({sku:'产品列表',listings:'在售商品',shops:'店铺列表',...businessPages,...organizationPages})[state.page];
+  byId('title').textContent=(memberDashboard?viewer()+' · ':'')+pageTitle;
   byId('workNav').setAttribute('aria-current',dashboard?'page':'false');
   for(const [id,page] of [['productNav','sku'],['skuNav','listings'],['shopNav','shops'],['orderNav','orders'],['adNav','ads'],['inventoryNav','inventory']]){
-    byId(id).hidden=!canOpenBusinessPage(page);
+    byId(id).hidden=!canOpenBusinessPage(page)||(Boolean(memberDashboard)&&!Object.hasOwn(businessPages,page));
     byId(id).setAttribute('aria-current',state.page===page?'page':'false');
   }
   byId('work').hidden=state.page!=='work';byId('catalog').hidden=state.page!=='sku';
@@ -1215,46 +1497,44 @@ function render(){
   const audience=state.role.startsWith('lead')?'lead':state.role==='owner'?'owner':'operator';
   byId('layoutBoard').dataset.audience=audience;
   byId('analysisBoard').dataset.audience=audience;
-  byId('roles').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.role===audience));
-  byId('platform').hidden=audience==='owner';
+  const actorRole=dashboardActorRole(),actorAudience=dashboardAudience(actorRole);
+  byId('roles').querySelectorAll('button').forEach(button=>{
+    button.setAttribute('aria-pressed',button.dataset.role===actorAudience);
+    button.disabled=Boolean(memberDashboard);
+  });
+  byId('platform').hidden=actorAudience==='owner';
+  byId('platform').disabled=Boolean(memberDashboard);
   const operatorSelect=byId('operatorPreview');
-  operatorSelect.hidden=audience!=='operator';
-  if(audience==='operator'){
+  operatorSelect.hidden=actorAudience!=='operator';
+  if(actorAudience==='operator'){
     fillSelect(operatorSelect,operatorPreviewAccounts(state.role).map(account=>account.name));
     operatorSelect.value=viewer();
   }
-  if(audience!=='owner')byId('platform').value=state.role.endsWith('multi')?'multi':'amazon';
+  if(actorAudience!=='owner')byId('platform').value=actorRole.endsWith('multi')?'multi':'amazon';
   renderDashboardOwnerFilter();
   if(organizationPage){renderOrganization();return}
-  const channels=channelRows(),stores=currentStores(), issues=visibleIssues(), tracking=issues.filter(issue=>state.tasks.has(issue.id)).length;
+  const channels=channelRows(),stores=currentStores();
   if(dashboard&&audience==='owner'){
     dailyDigest=undefined;
     byId('alertDigest').innerHTML='';byId('reportDigest').innerHTML='';
     renderExecutiveDigest(channels);
   }else if(dashboard)renderDailyDigest(audience);
-  const salesTotal=sum(channels,'now'), priorTotal=sum(channels,'before'), profit=sum(channels,'contribution'), open=issues.filter(issue=>['待处理','待开始'].includes(issueStatus(issue))).length;
+  const salesTotal=sum(channels,'now'), priorTotal=sum(channels,'before'), profit=sum(channels,'contribution');
   renderStoreComparison(channels,audience,stores);
   renderGoals(audience,salesTotal,priorTotal,channels,stores);
-  const cards=audience==='owner'
-    ? [['销售额',money(salesTotal),'较前 7 天 '+rateText(salesTotal,priorTotal)],['贡献利润',signed(profit),'未扣公司固定支出'],['贡献利润率',salesTotal?(profit/salesTotal*100).toFixed(1)+'%':'—','贡献利润 ÷ 销售额'],['渠道数',channels.length,'本期有销售记录']]
-    : audience==='lead'
-    ? [['团队销售额',money(salesTotal),'较前 7 天 '+rateText(salesTotal,priorTotal)],['团队订单量',sum(channels,'orders').toLocaleString(),'最近 7 天'],['待跟进事项',open,'处理中 '+tracking+' 项'],['退款金额',money(sum(channels,'refund')),'最近 7 天']]
-    : [['销售额',money(salesTotal),'较前 7 天 '+rateText(salesTotal,priorTotal)],['订单量',sum(channels,'orders').toLocaleString(),'最近 7 天'],['待跟进事项',open,'处理中 '+tracking+' 项'],['关注商品',new Set(issues.map(issue=>issue.sku)).size+' 个','存在供货或销量异常']];
   const overview=renderOperatingData(audience,stores,channels);
-  const highlights=audience==='owner'?cards.filter(card=>card[0].startsWith('贡献利润')):cards.filter(card=>card[0]==='待跟进事项');
+  const highlights=audience==='owner'?[
+    ['贡献利润',signed(profit),'未扣公司固定支出'],
+    ['贡献利润率',salesTotal?(profit/salesTotal*100).toFixed(1)+'%':'—','贡献利润 ÷ 销售额']
+  ]:[];
   byId('metrics').innerHTML='<div class="overview-strip">'+[...overview,...highlights].map(([label,value,note])=>{
-    const target={'销售额':'performanceData','销量':'performanceData','广告花费':'adsData','库存覆盖不足 7 天':'inventoryData','待跟进事项':'actionPanel'}[label]??'roleData';
+    const target={'销售额':'performanceData','销量':'performanceData','广告花费':'adsData','库存覆盖不足 7 天':'inventoryData'}[label]??'roleData';
     return `<div class="metric"><span class="muted">${label}</span><b>${value}</b><small>${note}</small><br><button class="subtle" data-data-panel="${target}">查看明细</button></div>`;
   }).join('')+'</div>';
   const owners=[...new Set(stores.map(row=>row.owner))];
-  const storeNames=stores.map(row=>row.name),issueStores=[...new Set(issues.map(issue=>issue.store))];
+  const storeNames=stores.map(row=>row.name);
   const skuRows=storeProducts.filter(canSeeStore).sort((a,b)=>b.now-a.now)
     .map(row=>({search:row.product.sku+' '+row.product.name,store:row.store,owner:row.owner,cells:[row.product.sku+' · '+row.product.name,row.store,money(row.now),signed(delta([row]))]}));
-  if(audience!=='owner')dashboardTable('actionPanel',dashboardStoreOwner()?'所选店铺跟进事项':audience==='lead'?'团队跟进事项':'我的跟进事项','按到期时间排序',['事项 / 公司 SKU','店铺','当前影响','负责人 / 期限','状态','操作'],
-    [...issues].sort((a,b)=>a.due.localeCompare(b.due)).map(issue=>{
-      const status=issueStatus(issue);
-      return {search:[issue.title,issue.sku,issue.name].join(' '),store:issue.store,owner:handlerOf(issue),type:issue.type,status,cells:[issue.title+' · '+issue.sku,issue.store,issue.type==='stock'?'需核实供货':impact(issue),handlerOf(issue)+' · '+issue.due,status,'<button data-open="'+issue.id+'">查看详情</button>']};
-    }),[['store','店铺',issueStores],['owner','处理人',[...new Set(issues.map(handlerOf))]],['type','事项类型',[['stock','供货'],['sales','销量']]],['status','状态',['待处理','待开始','处理中','已完成']]]);
   const costRows=[['商品成本',sum(channels,'cost')],['平台费用',sum(channels,'fees')],['履约费用',sum(channels,'fulfillment')],['广告费用',sum(channels,'ads')],['退款',sum(channels,'refund')]];
   const storeFilters=[['store','店铺',storeNames],['owner','负责人',owners]];
   const skuColumns=['SKU / 商品','店铺','销售额','较前 7 天'];
@@ -1275,12 +1555,10 @@ function render(){
   if(state.page==='sku'){renderCatalog();renderPairs()}
   if(state.page==='listings'||state.page==='shops')renderSourceDirectory();
   if(Object.hasOwn(businessPages,state.page))renderBusinessDirectory(stores,channels);
-  renderComparisons(audience,stores,issues,costRows);
+  renderComparisons(audience,stores,visibleIssues(),costRows);
   renderDetailEntries();
   byId('suggestions').innerHTML=promptCards();
-  const insightIssue=audience==='operator'?stock:cases[1];
-  const insightIntent=audience==='owner'?'profit':audience==='lead'?'storeSales':'base';
-  byId('autoInsight').textContent=state.cache.get(keyFor(insightIssue,insightIntent))??answer(insightIssue,insightIntent);
+  if(dashboard)renderDashboardAdvice(audience,channels);
   byId('question').placeholder='例如：'+(audience==='owner'?recommended.owner[0]:storeQuestion);
   applyLayout();
 }
@@ -1297,41 +1575,59 @@ function followupControls(issue){
     const {result,by,at}=issue.completion;
     return `<h3>处理结果 <span class="badge ok">已完成</span></h3><p class="completion-record">${esc(result)}</p><p class="note">${esc(by)} · ${esc(at)}</p>`;
   }
+  if(memberDashboard)return `<h3>处理进度</h3><p>${status}${issue.assigned?' · 处理人 '+esc(handlerOf(issue)):''}</p>`;
   if(own&&status==='处理中')return `<h3>处理安排</h3><p>处理中 · ${esc(issue.due)}</p><form id="completionForm" class="completion-form"><label for="completionResult">处理结果</label><textarea id="completionResult" required maxlength="500" placeholder="记录核查结论或已采取的措施"></textarea><button class="primary" type="submit">标记完成</button></form>`;
   const assignees=issue.store&&lead?eligibleAssignees(issue):[];
   const canAssign=assignees.length&&issueInScope(issue)&&['待处理','待开始'].includes(status);
   const current=handlerOf(issue);
-  return `<h3>处理安排</h3><p>店铺负责人：${esc(issue.owner)} · ${issue.assigned?'处理人：'+esc(current)+' · ':''}${status} · ${esc(issue.due)}</p>${canAssign?`<div class="completion-form"><label for="assignee">选择处理人</label><select id="assignee">${assignees.map(name=>`<option value="${esc(name)}" ${name===current?'selected':''}>${esc(name)}${name===issue.owner?'（店铺负责人）':''}</option>`).join('')}</select><button class="primary" id="task">${issue.assigned?'确认改派':'确认分派'}</button></div>`:own?`<button class="primary" id="task">开始处理</button>`:''}`;
+  const people=issue.assigned&&current!==issue.owner
+    ?'店铺负责人：'+esc(issue.owner)+' · 处理人：'+esc(current)
+    :issue.assigned?'处理人：'+esc(current):'店铺负责人：'+esc(issue.owner);
+  return `<h3>处理安排</h3><p>${people} · ${status} · ${esc(issue.due)}</p>${canAssign?`<div class="completion-form"><label for="assignee">选择处理人</label><select id="assignee">${assignees.map(name=>`<option value="${esc(name)}" ${name===current?'selected':''}>${esc(name)}${name===issue.owner?'（店铺负责人）':''}</option>`).join('')}</select><button class="primary" id="task">${issue.assigned?'确认改派':issue.advice?'确认采纳并分派':'确认分派'}</button></div>`:own?`<button class="primary" id="task">开始处理</button>`:''}`;
 }
 function bindFollowup(issue){
+  if(memberDashboard)return;
   const completion=byId('completionForm');
   if(completion)completion.onsubmit=event=>{
     event.preventDefault();
     const field=byId('completionResult'),result=field.value.trim();
-    if(!isIssueOwner(issue)||issueStatus(issue)!=='处理中')return;
+    if(memberDashboard||!isIssueOwner(issue)||issueStatus(issue)!=='处理中')return;
     if(!result){field.setCustomValidity('请填写处理结果。');field.reportValidity();return}
     issue.completion={result,by:viewer(),at:recordTime()};
     state.tasks.delete(issue.id);
+    saveAdviceWorkflow();
     render();showDetail(issue);
   };
   if(completion)byId('completionResult').oninput=event=>event.target.setCustomValidity('');
   const button=byId('task');
   if(!button)return;
   button.onclick=()=>{
-    if(issue.completion||!issue.store||!issueInScope(issue))return;
+    if(memberDashboard||issue.completion||!issue.store||!issueInScope(issue))return;
     if(state.role.startsWith('lead')){
       const assignee=byId('assignee').value;
       if(!eligibleAssignees(issue).includes(assignee)||state.tasks.has(issue.id))return;
-      issue.assignee=assignee;issue.assigned=true;
+      issue.assignee=assignee;issue.assigned=true;issue.assignedBy=viewer();
     }else if(isIssueOwner(issue)){
       state.tasks.add(issue.id);
     }else return;
     if(!storeIssues.some(entry=>entry.id===issue.id))storeIssues.push(issue);
+    saveAdviceWorkflow();
     render();showDetail(issue);
   };
 }
 function showDetail(issue){
   state.active=issue.id;
+  if(issue.advice){
+    const {evidence,next,page,filters}=issue.advice;
+    const dataLink=page==='inventory'?'查看库存明细':page==='orders'?'查看订单明细':'查看业务数据';
+    byId('detailTitle').textContent=issue.title;
+    byId('detailMeta').textContent=[issue.sku,issue.name,issue.store].join(' · ');
+    byId('detailBody').innerHTML=`<h3>数据依据</h3><p>${esc(evidence)}</p><h3>建议处理</h3><p>${esc(next)}</p>
+      ${businessLink(page,dataLink,filters)}${followupControls(issue)}`;
+    bindFollowup(issue);
+    if(!byId('detail').open)byId('detail').showModal();
+    return;
+  }
   if(issue.change){
     byId('detailTitle').textContent=issue.title;
     byId('detailMeta').textContent=[issue.sku,issue.name,issue.store].join(' · ');
@@ -1346,7 +1642,7 @@ function showDetail(issue){
     ? `<div class="table-wrap"><table><thead><tr><th>渠道</th><th>近 7 天日均销量</th></tr></thead><tbody>${rows.map(row=>`<tr><td>${row.name}</td><td>${row.rate} 件</td></tr>`).join('')}</tbody></table></div><p class="note">${canSeePool(issue)?'共享可分配库存 '+state.forecastStock+' 件 · 预计 '+issue.eta+' 天后到货':'联系处理人核实可分配库存及预计到货时间。'}</p>`
     : `<div class="bars">${rows.map(row=>`<div class="bar-row"><span>${row.name}</span><div class="track ${delta([row])<0?'negative':''}" aria-hidden="true"><i style="width:${100*Math.abs(delta([row]))/max}%"></i></div><strong>${signed(delta([row]))}</strong></div>`).join('')}</div><p class="note">比较区间：11-11 至 11-17 / 11-04 至 11-10 · USD</p>`;
   byId('detailTitle').textContent=issue.title;byId('detailMeta').textContent=[issue.sku,issue.name,issue.store].filter(Boolean).join(' · ');
-  byId('detailBody').innerHTML=`<h3>经营依据</h3>${evidence}<h3>系统分析</h3><div class="box">${cached?`<span class="badge ok">分析已就绪</span><p>${cached}</p>`:'<span class="badge warn">数据已更新</span><p>最新分析尚未生成。上次结论不用于当前判断。</p>'}</div><h3>继续追问</h3><div class="pills"><button data-intent="facts">查当前数据</button>${issue.type==='stock'?'<button data-intent="allocation">共享库存怎么分？</button><button data-intent="delay">到货再晚两天怎么办？</button>':'<button data-intent="drivers">优先核查什么？</button>'}</div><div id="reply" class="result" aria-live="polite"></div>${followupControls(issue)}`;
+  byId('detailBody').innerHTML=`<h3>经营依据</h3>${evidence}<h3>系统分析</h3><div class="box">${cached?`<span class="badge ok">分析已就绪</span><p>${cached}</p>`:'<span class="badge warn">数据已更新</span><p>最新分析尚未生成。上次结论不用于当前判断。</p>'}</div>${memberDashboard?'':`<h3>继续追问</h3><div class="pills"><button data-intent="facts">查当前数据</button>${issue.type==='stock'?'<button data-intent="allocation">共享库存怎么分？</button><button data-intent="delay">到货再晚两天怎么办？</button>':'<button data-intent="drivers">优先核查什么？</button>'}</div><div id="reply" class="result" aria-live="polite"></div>`}${followupControls(issue)}`;
   if(!byId('detail').open)byId('detail').showModal();
   bindFollowup(issue);
 }
@@ -1574,6 +1870,7 @@ const knownQuestions=new Map([
   ['共享库存如何分配',[0,'allocation']],['哪个渠道的利润率最低',[1,'profit']]
 ].map(([question,target])=>[normalizeQuestion(question),target]));
 function openAnalysis(question=''){
+  if(memberDashboard)return;
   const drawer=byId('analysisDrawer');
   if(question)newThread();
   toggleThreadSidebar(false);
@@ -1671,6 +1968,7 @@ async function ask(question,previous,files=[],route=selectedAnalysis()){
 }
 byId('askForm').onsubmit=async event=>{
   event.preventDefault();
+  if(memberDashboard)return;
   const question=byId('question').value.trim();if(!question)return;
   const key=conversationKey();
   if(activeThread(key)==='legacy'&&!threadTurns(key).length)threadSelections.set(key,Date.now()+'-'+(++threadSerial));
@@ -1695,6 +1993,7 @@ byId('askForm').onsubmit=async event=>{
   },'',incoming.map(file=>file.name),about,thread,route);
 };
 byId('detailBody').onclick=async event=>{
+  if(memberDashboard)return;
   const button=event.target.closest('[data-intent]');if(!button)return;
   const issue=[...cases,...visibleIssues()].find(entry=>entry.id===state.active),sequence=++replySequence,version=state.version,effectiveScope=scopeKey(),reply=byId('reply');
   reply.textContent='正在查询或查找已有分析…';
@@ -1706,22 +2005,26 @@ byId('detailBody').onclick=async event=>{
   reply.replaceChildren();const badge=document.createElement('span');badge.className='badge';badge.textContent=result.source;
   const body=document.createElement('p');body.textContent=result.text;reply.append(badge,body);render();
 };
-document.querySelector('main').onclick=event=>{
-  const target=event.target.closest('[data-open]');if(!target)return;
-  const issue=[...visibleIssues(),...cases].find(entry=>entry.id===target.dataset.open&&visibleChannels(entry).length);
-  if(issue)showDetail(issue);
-};
 let businessRoute=new URLSearchParams();
 function syncPage(){
   const [path,query]=location.hash.slice(1).split('?');
   businessRoute=new URLSearchParams(query);
   const page=({products:'sku',listings:'listings',shops:'shops'})[path]??(Object.hasOwn(businessPages,path)?path:'work');
   state.page=Object.hasOwn(organizationPages,path)?path:page;
+  if(memberDashboard&&state.page!=='work'&&
+    (!Object.hasOwn(businessPages,state.page)||!canOpenBusinessPage(state.page))){
+    location.hash='#workbench';
+    state.page='work';
+  }
+  if(byId('memberDashboardDialog').open)byId('memberDashboardDialog').close();
   if(byId('organizationDialog').open)byId('organizationDialog').close();
   if(byId('organizationAccessDialog').open)byId('organizationAccessDialog').close();
   if(byId('performanceImportDialog').open)byId('performanceImportDialog').close();
+  if(byId('performanceMetricDialog').open)byId('performanceMetricDialog').close();
   if(byId('performancePlanDialog').open)byId('performancePlanDialog').close();
   if(byId('dataDialog').open)byId('dataDialog').close();
+  if(byId('detail').open)byId('detail').close();
+  if(byId('dashboardTodoDialog').open)byId('dashboardTodoDialog').close();
   if(byId('analysisDrawer').open)byId('analysisDrawer').close();
   if(byId('alertsDialog').open)byId('alertsDialog').close();
   if(byId('dingPreview').open)byId('dingPreview').close();
@@ -1729,10 +2032,10 @@ function syncPage(){
   if(Object.hasOwn(businessPages,state.page))applyBusinessRoute();
 }
 const detailNames={
-  performanceData:'销量与业绩',adsData:'广告投入与产出',inventoryData:'店铺库存',actionPanel:'跟进事项'
+  performanceData:'销量与业绩',adsData:'广告投入与产出',inventoryData:'店铺库存'
 };
 function visibleDetails(){
-  if(state.role==='owner')return {...detailNames,inventoryData:null,actionPanel:null,channelChart:'渠道占比',roleData:'渠道利润',extraData:'利润构成'};
+  if(state.role==='owner')return {...detailNames,inventoryData:null,channelChart:'渠道占比',roleData:'渠道利润',extraData:'利润构成'};
   const lead=state.role.startsWith('lead');
   return {...detailNames,channelChart:'店铺销售对比',roleData:lead?'团队分工':'我负责的 SKU',extraData:lead?'重点商品贡献':'店铺费用与订单'};
 }
@@ -1745,6 +2048,7 @@ function renderDetailEntries(){
 }
 function showDataPanel(event){
   const button=event.target.closest('[data-data-panel]'),id=button?.dataset.dataPanel;
+  if(id==='dashboardTodo'){openDashboardTodos();return}
   if(!id||!visibleDetails()[id])return;
   const dialog=byId('dataDialog'),wasOpen=dialog.open;
   activeDetail=id;renderDetailEntries();
@@ -1753,14 +2057,9 @@ function showDataPanel(event){
 }
 byId('work').addEventListener('click',showDataPanel);
 byId('dataTabs').addEventListener('click',showDataPanel);
-byId('detailPanels').addEventListener('click',event=>{
-  const button=event.target.closest('[data-open]');
-  if(!button)return;
-  const issue=visibleIssues().find(entry=>entry.id===button.dataset.open);
-  if(issue)showDetail(issue);
-});
 window.addEventListener('hashchange',syncPage);
 function selectProfile(audience,platform,operator=''){
+  if(memberDashboard)return;
   const selectedOperator=audience==='operator'?operatorPreviewAccounts().find(account=>account.name===operator):null;
   const selectedPlatform=selectedOperator?.branch??(platform==='multi'?'multi':'amazon');
   state.role=audience==='owner'?'owner':audience==='lead'?'lead_'+selectedPlatform:selectedPlatform;
@@ -1774,6 +2073,7 @@ function selectProfile(audience,platform,operator=''){
   catalogPage.index=1;openCatalogSku='';pairPage.index=1;
   byId('question').value='';clearAttachmentDraft();renderConversation(true);
   if(byId('detail').open)byId('detail').close();
+  if(byId('dashboardTodoDialog').open)byId('dashboardTodoDialog').close();
   if(byId('dataDialog').open)byId('dataDialog').close();
   if(byId('alertsDialog').open)byId('alertsDialog').close();
   if(byId('dingPreview').open)byId('dingPreview').close();
@@ -1785,7 +2085,7 @@ byId('roles').onclick=event=>{
   const role=event.target.closest('[data-role]')?.dataset.role;
   if(role)selectProfile(role,byId('platform').value);
 };
-byId('platform').onchange=()=>selectProfile(state.role.startsWith('lead')?'lead':'operator',byId('platform').value);
+byId('platform').onchange=()=>selectProfile(dashboardActorRole().startsWith('lead')?'lead':'operator',byId('platform').value);
 byId('operatorPreview').onchange=event=>selectProfile('operator',byId('platform').value,event.target.value);
 byId('dashboardOwner').onchange=event=>{
   if(state.page!=='work'||!state.role.startsWith('lead'))return;
@@ -1794,6 +2094,113 @@ byId('dashboardOwner').onchange=event=>{
   clearAttachmentDraft();
   render();
   renderConversation(true);
+};
+function dashboardAudience(role){
+  return role==='owner'?'owner':role.startsWith('lead')?'lead':'operator';
+}
+function hasMemberDashboardAccess(){
+  const actor=dashboardActor(), role=roleFor(actor?.role);
+  return Boolean(role?.menus.includes('work')&&['owner','lead'].includes(role.audience));
+}
+function memberDashboardAccounts(){
+  if(!hasMemberDashboardAccess())return [];
+  const actor=dashboardActor();
+  const isOwner=roleFor(actor.role).audience==='owner';
+  const departments=departmentBranch(actor.department);
+  return organization.users.filter(user=>{
+    const role=roleFor(user.role);
+    return user!==actor&&user.status==='active'&&role?.menus.includes('work')&&
+      (isOwner||(role.audience==='operator'&&user.branch===actor.branch&&departments.has(user.department)));
+  }).sort((a,b)=>a.name.localeCompare(b.name,'zh-CN',{numeric:true}));
+}
+let memberDepartmentPath=[];
+function renderMemberPicker(selected=''){
+  const accounts=memberDashboardAccounts(),actor=dashboardActor();
+  const branches=new Set(accounts.flatMap(account=>{
+    const ids=[];
+    for(let department=departmentFor(account.department);department;department=departmentFor(department.parent))ids.push(department.id);
+    return ids;
+  }));
+  const choices=[];
+  const lead=roleFor(actor?.role)?.audience==='lead';
+  if(lead)memberDepartmentPath[0]=actor.department;
+  let parent='';
+  for(let level=0;level<=memberDepartmentPath.length;level++){
+    const options=organization.departments.filter(department=>branches.has(department.id)&&
+      (level===0&&lead?department.id===actor.department:department.parent===parent));
+    if(!options.length)break;
+    const value=options.some(department=>department.id===memberDepartmentPath[level])?memberDepartmentPath[level]:'';
+    const label=level===0?'部门':'下级部门';
+    choices.push(`<label>${label}<select data-member-level="${level}"${lead&&level===0?' disabled':''}>${orgOptions([['',level===0?'选择部门':'选择下级部门'],...options.map(department=>[department.id,department.name])],value)}</select></label>`);
+    if(!value)break;
+    parent=value;
+  }
+  byId('memberDepartments').innerHTML=choices.join('');
+  const members=accounts.filter(user=>user.department===parent);
+  const memberSelect=byId('memberAccount');
+  memberSelect.disabled=!members.length;
+  memberSelect.innerHTML=orgOptions([['','选择成员'],...members.map(user=>[user.name,user.name+' · '+roleFor(user.role).name])],selected);
+  memberSelect.value=members.some(user=>user.name===selected)?selected:'';
+  byId('viewMemberDashboard').disabled=!memberSelect.value;
+  byId('memberPickerNote').textContent=!accounts.length?'暂无可查看的成员看板。':!members.length?'选择有成员的部门或下级部门。':'';
+}
+function restoreDashboardActor(){
+  if(!memberDashboard)return;
+  const {role,accountPreview,peer,dashboardOwner}=memberDashboard;
+  Object.assign(state,{role,accountPreview,peer,dashboardOwner,active:null});
+  memberDashboard=null;
+}
+function refreshMemberDashboard(){
+  for(const id of ['detail','dashboardTodoDialog','dataDialog','alertsDialog','dingPreview','performancePlanDialog','analysisDrawer','layoutDialog']){
+    if(byId(id).open)byId(id).close();
+  }
+  byId('question').value='';
+  clearAttachmentDraft();
+  render();
+}
+byId('chooseMemberDashboard').onclick=()=>{
+  if(state.page!=='work'||!hasMemberDashboardAccess())return;
+  const actor=dashboardActor(), selected=memberDashboard?activeManagedAccount():null;
+  memberDepartmentPath=[];
+  for(let department=departmentFor((selected??actor).department);department;department=departmentFor(department.parent)){
+    memberDepartmentPath.unshift(department.id);
+    if(roleFor(actor.role).audience==='lead'&&department.id===actor.department)break;
+  }
+  renderMemberPicker(selected?.name);
+  byId('memberDashboardDialog').showModal();
+};
+byId('memberDepartments').onchange=event=>{
+  const level=event.target.dataset.memberLevel;
+  if(level===undefined)return;
+  memberDepartmentPath=memberDepartmentPath.slice(0,Number(level));
+  if(event.target.value)memberDepartmentPath.push(event.target.value);
+  renderMemberPicker();
+  byId('memberDepartments').querySelector(`[data-member-level="${level}"]`)?.focus();
+};
+byId('memberAccount').onchange=event=>{byId('viewMemberDashboard').disabled=!event.target.value};
+byId('viewMemberDashboard').onclick=()=>{
+  const user=memberDashboardAccounts().find(account=>account.name===byId('memberAccount').value);
+  if(state.page!=='work'||!user)return;
+  if(!memberDashboard){
+    const {role,accountPreview,peer,dashboardOwner}=state;
+    memberDashboard={role,accountPreview,peer,dashboardOwner,actor:activeManagedAccount()};
+  }
+  const audience=roleFor(user.role).audience;
+  Object.assign(state,{role:audience==='owner'?'owner':audience==='lead'?'lead_'+user.branch:user.branch,
+    accountPreview:user.name,peer:false,dashboardOwner:'',active:null});
+  byId('memberDashboardDialog').close();
+  refreshMemberDashboard();
+  byId('exitMemberDashboard').focus();
+};
+byId('exitMemberDashboard').onclick=()=>{
+  restoreDashboardActor();
+  if(state.page==='work'){
+    refreshMemberDashboard();
+    byId('chooseMemberDashboard').focus();
+  }else{
+    location.hash='#workbench';
+    syncPage();
+  }
 };
 const moduleTitles={metrics:'核心指标',dailyDigest:'异常指标与经营日报',executiveDigest:'经营决策摘要',aiPanel:'AI 经营分析',chartDeck:'业绩变化拆解',goalPanel:'我的指标',inventoryComparison:'店铺库存结构',operationsComparison:'经营对比',costStructure:'经营成本构成'};
 const wideModules=new Set(['metrics','dailyDigest','executiveDigest','goalPanel']);
@@ -1828,11 +2235,15 @@ function applyLayout(){
     });
     if(disclosure)byId(disclosure).hidden=ids.every(id=>layout.hidden.includes(id));
   }
+  byId('assistantBoard').hidden=byId('aiPanel').hidden;
+  byId('work').dataset.adviceVisible=String(!byId('aiPanel').hidden);
   byId('analysisDisclosureSummary').textContent=layout.order.filter(id=>dashboardSection(id)==='analysisBoard'&&!layout.hidden.includes(id))
     .map(id=>moduleTitles[id]).join(' · ');
 }
-const dashboardSections=[['layoutBoard','','首屏概览'],['digestBoard','digestDisclosure','异常与日报'],['analysisBoard','analysisDisclosure','经营分析明细']];
+const dashboardSections=[['layoutBoard','','首屏概览'],['digestBoard','digestDisclosure','异常与日报'],
+  ['analysisBoard','analysisDisclosure','经营分析明细'],['assistantBoard','','右侧建议']];
 function dashboardSection(id){
+  if(id==='aiPanel')return 'assistantBoard';
   if(id==='dailyDigest')return 'digestBoard';
   if(id==='goalPanel'||id==='executiveDigest'||(id==='metrics'&&!state.role.startsWith('lead')))return 'layoutBoard';
   return 'analysisBoard';
@@ -1853,7 +2264,10 @@ function moveModule(id,position){
   if(from<0||position<0||position>=layoutDraft.order.length||from===position)return;
   layoutDraft.order.splice(from,1);layoutDraft.order.splice(position,0,id);renderLayoutList();
 }
-byId('editLayout').onclick=()=>{layoutDraft=getLayout();byId('layoutStatus').textContent='';renderLayoutList();byId('layoutDialog').showModal()};
+byId('editLayout').onclick=()=>{
+  if(memberDashboard)return;
+  layoutDraft=getLayout();byId('layoutStatus').textContent='';renderLayoutList();byId('layoutDialog').showModal();
+};
 byId('cancelLayout').onclick=()=>byId('layoutDialog').close();
 byId('restoreLayout').onclick=()=>{layoutDraft={order:defaultModules(),hidden:[]};byId('layoutStatus').textContent='已恢复默认预览，保存后应用。';renderLayoutList()};
 byId('layoutList').onchange=event=>{
@@ -1898,6 +2312,7 @@ byId('layoutList').ondrop=event=>{
 };
 byId('layoutList').ondragend=()=>{draggedId=null;clearDropTargets()};
 byId('saveLayout').onclick=()=>{
+  if(memberDashboard)return;
   if(layoutDraft.hidden.length===layoutDraft.order.length){byId('layoutStatus').textContent='请至少保留一个模块。';return}
   const key=layoutKey();
   layoutDraft.goalOrderUpdated=true;
@@ -2443,8 +2858,9 @@ function currentAccessRole(){
 }
 function canOpenBusinessPage(page){
   const role=currentAccessRole();
-  if(page==='settlements')return role.audience==='owner';
-  return role.menus.includes(page);
+  const actorRole=memberDashboard&&roleFor(memberDashboard.actor.role);
+  if(page==='settlements')return role.audience==='owner'&&(!actorRole||actorRole.audience==='owner');
+  return role.menus.includes(page)&&(!actorRole||actorRole.menus.includes(page));
 }
 function departmentBranch(root){
   const result=new Set(root?[root]:[]);
@@ -2791,7 +3207,36 @@ const performanceQuarter='2026Q4';
 const performanceYear=performanceQuarter.slice(0,4);
 const performanceAsOf='2026-12-02';
 const performanceKey='xuemi.performance.plans.v1';
-const performanceHeaders=['员工账号','周期','指标名称','目标值','单位','实际值','取数说明','关联年度指标','完成量','统计总量'];
+const performanceHeaders=['员工账号','周期','考核指标','目标值','实际值','计分方式','满分','最高得分','关联年度指标','取数说明','完成量','统计总量'];
+const performanceIndicators={
+  '个人归属销售额':'USD','个人归属销量':'件','个人归属毛利额':'USD','个人归属毛利率':'%',
+  '负责业务销售额':'USD','负责业务销量':'件','负责业务毛利额':'USD','负责业务毛利率':'%',
+  '订单量':'单','客单价':'USD','退款额':'USD','退款率':'%','订单转化率':'%',
+  '广告销售额':'USD','广告投入产出比':'倍','ACOS':'%','TACOS':'%',
+  '库存周转率':'次','缺货率':'%','滞销库存占比':'%'
+};
+const scoreRules=['正向比例','逆向比例','达标得分'];
+const lowerIsBetter=new Set(['退款额','退款率','ACOS','TACOS','缺货率','滞销库存占比']);
+const defaultScoreRule=name=>lowerIsBetter.has(name)?scoreRules[1]:scoreRules[0];
+const metricUsesUpperLimit=row=>row.scoring?.rule==='逆向比例'||(row.scoring?.rule==='达标得分'&&lowerIsBetter.has(row.name));
+const metricRatio=(row,actual)=>metricUsesUpperLimit(row)
+  ?actual===0?Infinity:row.target/actual
+  :actual/row.target;
+function metricScore(row,actual){
+  if(!row.scoring)return '未设置';
+  if(actual===null)return '待录入实际';
+  const {rule,full,cap}=row.scoring;
+  if(rule==='逆向比例'&&actual<0)return '实际值无效';
+  const meetsTarget=lowerIsBetter.has(row.name)?actual<=row.target:actual>=row.target;
+  const ratio=rule==='达标得分'?Number(meetsTarget):metricRatio(row,actual);
+  const score=Math.min(cap,Math.max(0,ratio*full));
+  return score.toLocaleString('zh-CN',{maximumFractionDigits:2})+' / '+full;
+}
+function metricRuleText(row){
+  if(!row.scoring)return '未设置';
+  const {rule,full,cap}=row.scoring;
+  return rule+' · 满分 '+full+' · 上限 '+cap;
+}
 const planStates={pending:'待确认',published:'已发布',revision:'已发布 · 更新待确认'};
 const cycleLabel=cycle=>cycle.includes('Q')?cycle.slice(0,4)+' 年第 '+cycle.slice(-1)+' 季度':cycle+' 年度';
 const planKey=(account,cycle)=>JSON.stringify([account,cycle]);
@@ -2904,6 +3349,15 @@ if(!performancePlans||Array.isArray(performancePlans)||typeof performancePlans!=
 }
 const findPerformancePlan=(account,cycle)=>performancePlans[planKey(account,cycle)];
 const eligibleForPerformance=account=>organization.users.some(user=>user.name===account&&roleFor(user.role).audience!=='owner');
+function canMaintainPerformance(account){
+  const supervisor=activeManagedAccount();
+  if(memberDashboard||roleFor(supervisor?.role)?.audience!=='lead')return false;
+  const departments=organization.departments.filter(department=>department.supervisor===supervisor.name);
+  if(!account)return departments.length>0;
+  const user=organization.users.find(row=>row.name===account);
+  return Boolean(user&&user.status==='active'&&user.name!==supervisor.name&&user.branch===supervisor.branch&&
+    roleFor(user.role)?.audience!=='owner'&&departments.some(department=>departmentBranch(department.id).has(user.department)));
+}
 const annualPlanFor=plan=>findPerformancePlan(plan.account,plan.cycle.slice(0,4));
 const performanceState=plan=>plan?.published?(plan.draft?'revision':'published'):plan?.draft?'pending':'unplanned';
 const goalValue=(value,unit)=>unit==='USD'?(value<0?signed(value):money(value)):value.toLocaleString('zh-CN',{maximumFractionDigits:1})+(unit==='%'?'%':' '+unit);
@@ -2918,6 +3372,10 @@ function performancePace(row,actual,cycle,quarters=[]){
   const elapsed=performanceTimeProgress(cycle);
   if(!elapsed)return {label:'尚未开始',tone:'neutral',detail:'统计周期尚未开始'};
   if(actual===null)return {label:'待更新',tone:'neutral',detail:'等待实际值'};
+  if(metricUsesUpperLimit(row)){
+    const meets=actual<=row.target;
+    return {label:meets?'达到上限要求':'超过目标上限',tone:meets?'achieved':'behind',detail:'目标上限 '+goalValue(row.target,row.unit)};
+  }
   if(row.unit==='%'){
     const gap=Math.round((actual-row.target)*10)/10;
     return {label:gap>0?'高于目标':gap<0?'低于目标':'达到目标',tone:gap>0?'ahead':gap<0?'behind':'achieved',
@@ -2977,106 +3435,224 @@ function renderPersonalPerformance(){
   }
   const rows=plan.published.metrics.slice(0,3).map(row=>row.actual===null?
     '<div class="goal-row"><div><strong>'+esc(row.name)+'</strong><small>目标 '+esc(goalValue(row.target,row.unit))+'</small></div><small>待更新实际值</small></div>':
-    goalProgress(row.name,row.actual,row.target,value=>goalValue(value,row.unit),performancePace(row,row.actual,performanceQuarter))).join('');
+    goalProgress(row.name,row.actual,row.target,value=>goalValue(value,row.unit),performancePace(row,row.actual,performanceQuarter),metricRatio(row,row.actual))).join('');
   return header+rows+(plan.draft?'<div class="performance-empty"><small class="note">有更新待确认，当前展示已发布版本</small></div>':'');
 }
 function renderPerformancePlans(){
-  const existing=Object.values(performancePlans).filter(plan=>eligibleForPerformance(plan.account));
+  const role=currentAccessRole().audience;
+  byId('openPerformanceImport').hidden=!canMaintainPerformance();
+  const existing=Object.values(performancePlans).filter(plan=>eligibleForPerformance(plan.account)&&
+    (role==='owner'||(plan.account===viewer()&&plan.published)||canMaintainPerformance(plan.account)));
   const years=[...new Set([performanceYear,...existing.map(plan=>plan.cycle.slice(0,4))])].sort().reverse();
   const cycles=years.flatMap(year=>[year,...[1,2,3,4].map(quarter=>year+'Q'+quarter)]);
   const rows=existing.map(plan=>{
-    const {account,cycle}=plan,status=performanceState(plan),version=plan.draft??plan.published;
+    const {account,cycle}=plan;
+    const pending=role==='owner'||canMaintainPerformance(account)?plan.draft:null;
+    const status=pending?performanceState(plan):'published',version=pending??plan.published;
     return {search:account,cycle,status,cells:[esc(account),cycleLabel(cycle),
       planStates[status],esc(version.importedAt??'未留存'),version.metrics.length,
-      '<button type="button" data-review-plan="'+esc(planKey(account,cycle))+'">'+(plan.draft?'查看待确认版本':'查看已发布版本')+'</button>']};
+      '<button type="button" data-review-plan="'+esc(planKey(account,cycle))+'">'+
+        (pending&&canMaintainPerformance(account)?'编辑待确认版本':pending?'查看待确认版本':'查看已发布版本')+'</button>']};
   });
   dashboardTable('performancePlans','绩效计划列表','导入时间对应列表当前版本，使用北京时间。',['员工','周期','状态','导入时间','指标数','操作'],
     rows,[['cycle','周期',cycles.map(cycle=>[cycle,cycleLabel(cycle)])],['status','状态',Object.entries(planStates)]],undefined,{cycle:performanceQuarter});
 }
-function parsePerformanceDrafts(input){
-  const [header,...lines]=input.replace(/^\uFEFF/,'').split(/\r?\n/).filter(line=>line.trim());
-  const labels=(header??'').split('\t').map(value=>value.trim());
-  if(labels.length<5||labels.length>performanceHeaders.length||labels.some((label,index)=>
-    label!==performanceHeaders[index]&&(index!==7||label!=='对应年度指标'))){
-    throw new Error('请按页面列顺序粘贴 Excel 表头及指标行。');
+function validatePerformanceMetric(values,cycle){
+  const {name,source,annual}=values;
+  const unit=Object.hasOwn(performanceIndicators,name)?performanceIndicators[name]:values.legacyUnit;
+  if(!unit)throw new Error('请选择模板中的考核指标');
+  const numeric=value=>value!==''&&/^-?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value)&&Number.isFinite(Number(value));
+  const metricNumber=value=>unit==='%'&&String(value).endsWith('%')?String(value).slice(0,-1).trim():value;
+  const target=metricNumber(values.target),actual=metricNumber(values.actual);
+  const rule=values.rule||defaultScoreRule(name),full=values.full||'100',cap=values.cap||full;
+  if(!scoreRules.includes(rule))throw new Error('请选择有效的计分方式');
+  const usesUpperLimit=metricUsesUpperLimit({name,scoring:{rule}});
+  if(!numeric(target)||(usesUpperLimit?Number(target)<0:Number(target)<=0))throw new Error(usesUpperLimit?'目标上限须大于等于 0':'目标值须大于 0');
+  if(actual!==''&&(!numeric(actual)||(Number(actual)<0&&!['USD','%'].includes(unit))))throw new Error('实际值无效');
+  const {completed,total}=values;
+  if((completed!==''||total!=='')&&(unit!=='%'||!numeric(completed)||!numeric(total)||Number(total)<=0||Number(completed)>Number(total)))throw new Error('比例指标的完成量与统计总量无效');
+  if(annual&&cycle.length===4)throw new Error('年度计划无需填写关联年度指标');
+  if(!numeric(full)||!numeric(cap)||Number(full)<=0||Number(cap)<Number(full))throw new Error('满分须大于 0，最高得分须大于等于满分');
+  const basis=total!==''?{completed:Number(completed),total:Number(total)}:null;
+  const actualValue=basis?100*basis.completed/basis.total:actual===''?null:Number(actual);
+  if(usesUpperLimit&&actualValue<0)throw new Error('上限类指标的实际值须大于等于 0');
+  return {name,unit,target:Number(target),actual:actualValue,source,annual,
+    ...(basis?{basis}:{}),scoring:{rule,full:Number(full),cap:Number(cap)}};
+}
+
+function performanceImportDrafts(rows){
+  const [header,...lines]=rows;
+  if(!header||performanceHeaders.some((label,index)=>header.cells[index]!==label)){
+    throw new Error('表头与绩效计划模板不一致，请下载当前模板。');
   }
-  if(!lines.length)throw new Error('请至少粘贴一条指标。');
+  if(!lines.length)throw new Error('请至少填写一条考核指标。');
   const grouped=new Map(),errors=[];
-  lines.forEach((line,index)=>{
-    const columns=line.split('\t').map(value=>value.trim());
-    const [account,rawCycle,name,target,unit,actual='',source='',annual='',completed='',total='']=columns;
-    const cycle=rawCycle?.toUpperCase();
-    const number=value=>/^-?\d+(?:\.\d+)?$/.test(value??'')&&Number.isFinite(Number(value));
-    const key=planKey(account,cycle);
-    const metrics=grouped.get(key)?.metrics??[];
-    const reason=columns.length>performanceHeaders.length?'列数超过模板':
-      !organization.users.some(row=>row.name===account)?'员工账号未匹配':
-      !eligibleForPerformance(account)?'该账号不纳入绩效考核':
-      !/^20\d{2}(?:Q[1-4])?$/.test(cycle??'')?'周期格式无效':
-      !name||!unit?'指标名称或单位为空':
-      !number(target)||Number(target)<=0?'目标值须大于 0':
-      actual&&(!number(actual)||(Number(actual)<0&&unit!=='USD'&&unit!=='%'))?'请填写有效的实际值':
-      (completed||total)&&(unit!=='%'||!number(completed)||!number(total)||Number(total)<=0||Number(completed)>Number(total))?'比例指标须填写有效的完成量和统计总量，完成量不能超过总量':
-      annual&&cycle.length===4?'年度计划无需填写关联年度指标':
-      metrics.some(row=>row.name===name)?'同一员工、同一周期的指标名称重复':'';
-    if(reason){errors.push('第 '+(index+2)+' 行：'+reason);return}
-    const basis=total?{completed:Number(completed),total:Number(total)}:null;
-    metrics.push({name,target:Number(target),unit,actual:basis?100*basis.completed/basis.total:actual===''?null:Number(actual),source,annual,...(basis?{basis}:{})});
-    grouped.set(key,{account,cycle,metrics});
-  });
-  if(errors.length)throw new Error(errors.join('\n'));
+  for(const {line,cells} of lines){
+    const [account='',rawCycle='',name='',target='',actual='',rule='',full='',cap='',annual='',source='',completed='',total='']=cells;
+    const cycle=rawCycle.toUpperCase();
+    const key=planKey(account,cycle),metrics=grouped.get(key)?.metrics??[];
+    try{
+      if(!canMaintainPerformance(account))throw new Error('员工账号不存在或不在你的维护范围内');
+      if(!/^20\d{2}(?:Q[1-4])?$/.test(cycle))throw new Error('周期请填写年度或季度，例如 2027 或 2027Q1');
+      if(metrics.some(row=>row.name===name))throw new Error('同一员工、同一周期的考核指标重复');
+      metrics.push(validatePerformanceMetric({name,target,actual,rule,full,cap,annual,source,completed,total},cycle));
+      grouped.set(key,{account,cycle,metrics});
+    }catch(error){errors.push('第 '+line+' 行｜'+error.message)}
+  }
+  if(errors.length)throw new Error(errors.slice(0,25).join('\n')+(errors.length>25?'\n其余 '+(errors.length-25)+' 行也有错误。':''));
   return [...grouped.values()];
 }
+
+async function readPerformanceWorkbook(file){
+  if(!file||!/\.xlsx$/i.test(file.name)||file.size>5*1024*1024)throw new Error('请选择不超过 5 MB 的 .xlsx 文件。');
+  const bytes=new Uint8Array(await file.arrayBuffer()), view=new DataView(bytes.buffer);
+  const decoder=new TextDecoder();
+  let end=bytes.length-22;
+  for(;end>=Math.max(0,bytes.length-65557);end--){
+    if(view.getUint32(end,true)===0x06054b50&&end+22+view.getUint16(end+20,true)===bytes.length)break;
+  }
+  if(end<Math.max(0,bytes.length-65557))throw new Error('文件不是有效的 Excel 工作簿。');
+  const entries=new Map();
+  let offset=view.getUint32(end+16,true);
+  for(let index=0;index<view.getUint16(end+10,true);index++){
+    if(offset+46>end||view.getUint32(offset,true)!==0x02014b50)throw new Error('Excel 文件结构无效。');
+    const length=view.getUint16(offset+28,true);
+    const name=decoder.decode(bytes.subarray(offset+46,offset+46+length));
+    entries.set(name,{method:view.getUint16(offset+10,true),size:view.getUint32(offset+20,true),
+      expanded:view.getUint32(offset+24,true),start:view.getUint32(offset+42,true)});
+    offset+=46+length+view.getUint16(offset+30,true)+view.getUint16(offset+32,true);
+  }
+  async function xml(name){
+    const entry=entries.get(name);
+    if(!entry)throw new Error('Excel 文件缺少必要的工作表。');
+    const {method,size,expanded,start}=entry;
+    if(expanded>8*1024*1024||start+30>bytes.length||view.getUint32(start,true)!==0x04034b50)throw new Error('工作表数据过大或文件结构无效。');
+    const begin=start+30+view.getUint16(start+26,true)+view.getUint16(start+28,true);
+    if(begin+size>bytes.length)throw new Error('工作表数据不完整。');
+    const data=bytes.subarray(begin,begin+size);
+    let content=data;
+    if(method===8){
+      const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      const output=new Uint8Array(expanded);
+      let position=0;
+      try{
+        for(let part=await reader.read();!part.done;part=await reader.read()){
+          if(position+part.value.length>output.length)throw new Error('工作表的解压大小无效。');
+          output.set(part.value,position);position+=part.value.length;
+        }
+      }finally{await reader.cancel()}
+      if(position!==expanded)throw new Error('工作表数据不完整。');
+      content=output;
+    }else if(method!==0)throw new Error('此工作簿的压缩格式不受支持。');
+    const doc=new DOMParser().parseFromString(decoder.decode(content),'application/xml');
+    if(doc.querySelector('parsererror'))throw new Error('Excel 工作表无法读取。');
+    return doc;
+  }
+  const workbook=await xml('xl/workbook.xml');
+  const sheet=[...workbook.getElementsByTagNameNS('*','sheet')].find(node=>node.getAttribute('name')==='绩效计划');
+  if(!sheet)throw new Error('找不到「绩效计划」工作表。');
+  const relationships=await xml('xl/_rels/workbook.xml.rels');
+  const id=sheet.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  const rel=[...relationships.getElementsByTagNameNS('*','Relationship')].find(node=>node.getAttribute('Id')===id);
+  const target=rel?.getAttribute('Target');
+  if(!target||!/^(?:\/xl\/)?worksheets\/[\w.-]+\.xml$/.test(target))throw new Error('无法定位绩效计划工作表。');
+  const worksheet=await xml(target.startsWith('/')?target.slice(1):'xl/'+target);
+  const cellText=node=>[...node.getElementsByTagNameNS('*','t')].map(item=>item.textContent).join('');
+  const strings=entries.has('xl/sharedStrings.xml')?
+    [...(await xml('xl/sharedStrings.xml')).getElementsByTagNameNS('*','si')].map(cellText):[];
+  const percentStyles=new Set();
+  if(entries.has('xl/styles.xml')){
+    const styles=await xml('xl/styles.xml');
+    const formats=new Set(['9','10',...[...styles.getElementsByTagNameNS('*','numFmt')]
+      .filter(item=>item.getAttribute('formatCode')?.includes('%')).map(item=>item.getAttribute('numFmtId'))]);
+    [...(styles.getElementsByTagNameNS('*','cellXfs')[0]?.children??[])].forEach((item,index)=>{
+      if(formats.has(item.getAttribute('numFmtId')))percentStyles.add(String(index));
+    });
+  }
+  const rows=[];
+  for(const row of worksheet.getElementsByTagNameNS('*','row')){
+    const cells=[];
+    for(const cell of row.getElementsByTagNameNS('*','c')){
+      const column=(cell.getAttribute('r')||'').replace(/\d/g,'');
+      const index=column.length===1?'ABCDEFGHIJKL'.indexOf(column):-1;
+      if(index<0)continue;
+      const value=cell.getElementsByTagNameNS('*','v')[0]?.textContent??'';
+      const type=cell.getAttribute('t');
+      const raw=type==='s'?strings[Number(value)]:type==='inlineStr'?cellText(cell):
+        value&&(!type||type==='n')&&percentStyles.has(cell.getAttribute('s'))?String(Number((Number(value)*100).toPrecision(13)))+'%':value;
+      if(cell.getElementsByTagNameNS('*','f').length)throw new Error('第 '+row.getAttribute('r')+' 行含公式，请粘贴为数值后重试。');
+      cells[index]=(raw??'').trim();
+    }
+    if(cells.some(Boolean))rows.push({line:Number(row.getAttribute('r')),cells});
+    if(rows.length>1001)throw new Error('每次最多导入 1000 条指标。');
+  }
+  return rows;
+}
+
 function persistPerformancePlans(){
   try{localStorage.setItem(performanceKey,JSON.stringify(performancePlans))}catch(error){}
 }
-let importedPerformanceDrafts=[];
+let importedPerformanceDrafts=[],performanceImportRun=0;
 function resetPerformanceImport(){
+  performanceImportRun++;
   importedPerformanceDrafts=[];
   byId('savePerformanceDrafts').disabled=true;
   byId('performanceImportPreview').hidden=true;
   byId('performanceImportStatus').textContent='';
 }
 byId('openPerformanceImport').onclick=()=>{
-  byId('performanceInput').value='';resetPerformanceImport();byId('performanceImportDialog').showModal();
+  if(!canMaintainPerformance())return;
+  byId('performanceWorkbook').value='';resetPerformanceImport();byId('performanceImportDialog').showModal();
 };
-byId('performanceInput').oninput=resetPerformanceImport;
-byId('fillPerformanceTemplate').onclick=()=>{
-  byId('performanceInput').value=[performanceHeaders,
-    ['沈青','2027Q1','负责业务销售额','550000','USD','','按负责业务口径汇总','负责业务销售额'],
-    ['沈青','2027Q1','负责业务毛利额','137500','USD','','按负责业务口径汇总','负责业务毛利额']].map(row=>row.join('\t')).join('\n');
-  resetPerformanceImport();
-};
-byId('performanceImportForm').onsubmit=event=>{
+byId('performanceWorkbook').onchange=resetPerformanceImport;
+byId('performanceImportForm').onsubmit=async event=>{
   event.preventDefault();
+  if(state.page!=='performance'||!canMaintainPerformance())return;
   resetPerformanceImport();
-  try{importedPerformanceDrafts=parsePerformanceDrafts(byId('performanceInput').value)}
-  catch(error){byId('performanceImportStatus').textContent=error.message;return}
-  byId('performanceImportStatus').textContent='校验通过 · '+importedPerformanceDrafts.length+' 份计划。保存将更新这些周期的待确认版本。';
-  const preview=byId('performanceImportPreview');
-  preview.hidden=false;
-  dashboardTable('performanceImportPreview','待确认版本预览','同一员工和周期按整份计划导入。',['员工','周期','指标','目标','实际值','待确认版本'],importedPerformanceDrafts.flatMap(plan=>
+  const run=performanceImportRun,account=viewer(),dialog=byId('performanceImportDialog');
+  const current=()=>run===performanceImportRun&&account===viewer()&&state.page==='performance'&&dialog.open;
+  byId('performanceImportStatus').textContent='正在读取并校验 Excel…';
+  try{
+    const rows=await readPerformanceWorkbook(byId('performanceWorkbook').files[0]);
+    if(!current())return;
+    importedPerformanceDrafts=performanceImportDrafts(rows);
+  }catch(error){
+    if(current())byId('performanceImportStatus').textContent=error instanceof RangeError?'Excel 文件结构无效。':error.message;
+    return;
+  }
+  byId('performanceImportStatus').textContent='校验通过 · '+importedPerformanceDrafts.length+' 份计划。';
+  byId('performanceImportPreview').hidden=false;
+  dashboardTable('performanceImportPreview','待确认版本预览','',['员工','周期','指标','目标','实际值','计分规则','当前得分','保存结果'],importedPerformanceDrafts.flatMap(plan=>
     plan.metrics.map(row=>({search:plan.account+' '+row.name,cells:[esc(plan.account),cycleLabel(plan.cycle),esc(row.name),
-      esc(goalValue(row.target,row.unit)),row.actual===null?'待更新':esc(goalValue(row.actual,row.unit)),
-      findPerformancePlan(plan.account,plan.cycle)?.draft?'覆盖原待确认版本':'新增']}))));
+      esc(goalValue(row.target,row.unit)),row.actual===null?'待录入':esc(goalValue(row.actual,row.unit)),
+      esc(metricRuleText(row)),esc(metricScore(row,row.actual)),findPerformancePlan(plan.account,plan.cycle)?.draft?'覆盖待确认版本':'新增待确认版本']}))));
   byId('savePerformanceDrafts').disabled=false;
 };
 byId('savePerformanceDrafts').onclick=()=>{
-  if(state.page!=='performance'||!importedPerformanceDrafts.length)return;
+  if(state.page!=='performance'||!importedPerformanceDrafts.length||!byId('performanceImportDialog').open||
+    importedPerformanceDrafts.some(plan=>!canMaintainPerformance(plan.account)))return;
   const importedAt=recordTime();
+  const cycles=new Set(importedPerformanceDrafts.map(plan=>plan.cycle));
   for(const {account,cycle,metrics} of importedPerformanceDrafts){
     const key=planKey(account,cycle),plan=performancePlans[key]??{account,cycle,history:[]};
     plan.draft={metrics,version:(plan.published?.version??0)+1,importedAt};
     performancePlans[key]=plan;
   }
   persistPerformancePlans();resetPerformanceImport();byId('performanceImportDialog').close();renderPerformancePlans();
+  byId('performancePlansReset').click();
+  const filter=byId('performancePlans-cycle');
+  filter.value=cycles.size===1?[...cycles][0]:'';
+  filter.onchange();
 };
-let performanceReview;
+let performanceReview,performanceRevision;
 function showPerformancePlan(plan,admin=false,cycle=plan?.cycle){
   const account=plan?.account??viewer();
   if(!cycle||!eligibleForPerformance(account)||(admin&&!plan)||(!admin&&account!==viewer()))return;
-  const version=admin?(plan.draft??plan.published):plan?.published;
-  performanceReview=admin&&plan?.draft?plan:null;
+  const canEdit=admin&&canMaintainPerformance(account);
+  const version=admin&&(canEdit||currentAccessRole().audience==='owner')?(plan.draft??plan.published):plan?.published;
+  performanceReview=canEdit&&plan?.draft?plan:null;
+  performanceRevision=canEdit&&plan?.published&&!plan.draft?plan:null;
+  byId('revisePerformancePlan').hidden=!performanceRevision;
   const button=byId('publishPerformancePlan');
   button.hidden=!performanceReview;
   byId('performancePlanTitle').textContent=account+' · '+cycleLabel(cycle);
@@ -3094,7 +3670,7 @@ function showPerformancePlan(plan,admin=false,cycle=plan?.cycle){
   }
   const annual=isQuarter?annualPlanFor(plan):null;
   const stage=isQuarter&&!admin?(cycle<performanceQuarter?'已结束 · ':cycle===performanceQuarter?'进行中 · ':''):'';
-  byId('performancePlanStatus').textContent=stage+(performanceReview?'待确认':'已发布')+' · 第 '+version.version+' 版'+
+  byId('performancePlanStatus').textContent=stage+(plan?.draft===version?'待确认':'已发布')+' · 第 '+version.version+' 版'+
     (admin&&isQuarter?(version.annualVersion?' · 发布时参考年度计划第 '+version.annualVersion+' 版':
       annual?.published?'':' · 需先发布年度计划'):'')+
     (admin&&version.importedAt?' · 导入时间 '+version.importedAt:'');
@@ -3105,28 +3681,92 @@ function showPerformancePlan(plan,admin=false,cycle=plan?.cycle){
   }
   const columns=isQuarter?['指标','季度目标','实际','达成率','进度判断','取数说明','关联年度指标']:
     ['年度指标','年度目标','年度累计实际','年度达成率','进度判断','Q1 实际 / 目标','Q2 实际 / 目标','Q3 实际 / 目标','Q4 实际 / 目标','汇总口径'];
+  columns.push('计分规则','当前得分');
+  if(performanceReview)columns.push('操作');
+  const schema=JSON.stringify(columns);
+  if(panel.dataset.planColumns!==schema){delete panel.dataset.listKey;panel.dataset.planColumns=schema}
   const timing=performanceTimeProgress(cycle);
   const basis=(timing>0&&timing<1?'截至 '+performanceAsOf+' · ':'')+
     '累计指标与同期应达进度相差不超过 '+paceTolerance+' 个百分点时视为按进度。比例指标直接对比目标。';
   dashboardTable('performancePlanMetrics','指标明细',basis,
-    columns,version.metrics.map(row=>{
+    columns,version.metrics.map((row,index)=>{
       const progress=isQuarter?row:annualMetricProgress(plan,row);
       const actual=progress.actual;
       const pace=performancePace(row,actual,cycle,progress.quarters);
       const headline=[esc(row.name),esc(goalValue(row.target,row.unit)),
         actual===null?'待更新':esc(goalValue(actual,row.unit)),
-        actual===null?'待计算':`<strong class="pace-percent" data-tone="${pace.tone}">${Math.round(actual/row.target*100)}%</strong>`,
+        actual===null?'待计算':`<strong class="pace-percent" data-tone="${pace.tone}">${metricRatio(row,actual)===Infinity?'已达标':Math.round(metricRatio(row,actual)*100)+'%'}</strong>`,
         paceBadge(pace)+'<small class="pace-detail">'+esc(pace.detail)+'</small>'];
       const details=isQuarter?[esc(row.source||'以季度确认值为准'),esc(row.annual||'未关联')]:
         [...progress.quarters.map(quarter=>esc(annualQuarterCell(quarter,row.unit))),esc(progress.source)];
-      return {search:row.name,cells:[...headline,...details]};
+      return {search:row.name,cells:[...headline,...details,esc(metricRuleText(row)),esc(metricScore(row,actual)),
+        ...(performanceReview?[`<button type="button" data-edit-performance-metric="${index}">编辑</button>`]:[])]};
     }));
   byId('performancePlanMetricsReset').click();
   if(!dialog.open)dialog.showModal();
 }
 byId('performancePlans').onclick=event=>{
   const key=event.target.closest('[data-review-plan]')?.dataset.reviewPlan;
-  if(state.page==='performance'&&key)showPerformancePlan(performancePlans[key],true);
+  const plan=key&&performancePlans[key];
+  if(state.page==='performance'&&plan&&(plan.account===viewer()||canMaintainPerformance(plan.account)||currentAccessRole().audience==='owner'))showPerformancePlan(plan,true);
+};
+byId('revisePerformancePlan').onclick=()=>{
+  const plan=performanceRevision;
+  if(state.page!=='performance'||!plan?.published||plan.draft||!canMaintainPerformance(plan.account))return;
+  plan.draft={metrics:structuredClone(plan.published.metrics),version:plan.published.version+1,importedAt:plan.published.importedAt,editedAt:recordTime()};
+  persistPerformancePlans();renderPerformancePlans();showPerformancePlan(plan,true);
+};
+let metricEdit;
+byId('performancePlanMetrics').onclick=event=>{
+  const index=event.target.closest('[data-edit-performance-metric]')?.dataset.editPerformanceMetric;
+  const plan=performanceReview,row=plan?.draft?.metrics[index];
+  if(state.page!=='performance'||!row||!canMaintainPerformance(plan.account))return;
+  metricEdit={plan,index:Number(index),draft:plan.draft};
+  const options=Object.keys(performanceIndicators);
+  if(!options.includes(row.name))options.unshift(row.name);
+  const input=(id,label,value='',type='text')=>`<label>${label}<input id="${id}" type="${type}" ${type==='number'?'step="any"':''} value="${esc(value??'')}"></label>`;
+  const select=(id,label,values,value)=>`<label>${label}<select id="${id}">${orgOptions(values.map(item=>[item,item]),value)}</select></label>`;
+  byId('performanceMetricFields').innerHTML=`<div class="performance-metric-fields">
+    ${select('metricName','考核指标',options,row.name)}
+    ${input('metricTarget','目标值',row.target,'number')}${input('metricActual','实际值',row.basis?null:row.actual,'number')}
+    ${select('metricRule','计分方式',scoreRules,row.scoring?.rule??defaultScoreRule(row.name))}
+    ${input('metricFull','满分',row.scoring?.full??100,'number')}${input('metricCap','最高得分',row.scoring?.cap??100,'number')}
+    ${plan.cycle.includes('Q')?input('metricAnnual','关联年度指标',row.annual):''}
+    ${input('metricSource','取数说明',row.source)}
+    ${input('metricCompleted','完成量（用于比例加权）',row.basis?.completed,'number')}
+    ${input('metricTotal','统计总量（用于比例加权）',row.basis?.total,'number')}
+    </div><small class="note" id="metricUnit"></small>`;
+  const updateUnit=()=>{
+    const name=byId('metricName').value,unit=performanceIndicators[name]??row.unit;
+    byId('metricUnit').textContent='单位 '+unit+(unit==='%'?' · 例如 25% 填 25。':'');
+    for(const id of ['metricCompleted','metricTotal']){
+      const field=byId(id);
+      field.disabled=unit!=='%';
+      if(field.disabled)field.value='';
+    }
+  };
+  byId('metricName').onchange=()=>{byId('metricRule').value=defaultScoreRule(byId('metricName').value);updateUnit()};
+  updateUnit();
+  byId('performanceMetricStatus').textContent='';
+  byId('performanceMetricDialog').showModal();
+};
+byId('performanceMetricForm').onsubmit=event=>{
+  event.preventDefault();
+  const {plan,index,draft}=metricEdit??{};
+  if(state.page!=='performance'||!plan||plan.draft!==draft||!canMaintainPerformance(plan.account))return;
+  const value=id=>byId(id)?.value.trim()??'';
+  const name=value('metricName'),previous=draft.metrics[index];
+  try{
+    if(draft.metrics.some((row,position)=>position!==index&&row.name===name))throw new Error('同一计划内的指标名称不能重复。');
+    draft.metrics[index]=validatePerformanceMetric({name,target:value('metricTarget'),actual:value('metricActual'),
+      rule:value('metricRule'),full:value('metricFull'),cap:value('metricCap'),
+      annual:plan.cycle.includes('Q')?value('metricAnnual'):'',source:value('metricSource'),completed:value('metricCompleted'),total:value('metricTotal'),
+      legacyUnit:name===previous.name?previous.unit:undefined},plan.cycle);
+  }catch(error){byId('performanceMetricStatus').textContent=error.message;return}
+  draft.editedAt=recordTime();
+  persistPerformancePlans();
+  byId('performanceMetricDialog').close();
+  showPerformancePlan(plan,true);
 };
 byId('goalPanel').addEventListener('click',event=>{
   const cycle=event.target.closest('[data-personal-cycle]')?.dataset.personalCycle;
@@ -3140,7 +3780,7 @@ byId('personalQuarterTabs').onclick=event=>{
   showPerformancePlan(findPerformancePlan(viewer(),cycle),false,cycle);
 };
 byId('publishPerformancePlan').onclick=()=>{
-  if(state.page!=='performance'||!performanceReview?.draft)return;
+  if(state.page!=='performance'||!performanceReview?.draft||!canMaintainPerformance(performanceReview.account))return;
   const plan=performanceReview;
   let annualVersion;
   if(plan.cycle.includes('Q')){
@@ -3161,7 +3801,7 @@ byId('publishPerformancePlan').onclick=()=>{
   performanceReview=null;persistPerformancePlans();
   byId('performancePlanDialog').close();renderPerformancePlans();
 };
-seedAnalysis();syncPage();renderConversation(true);
+restoreAdviceWorkflow();seedAnalysis();syncPage();renderConversation(true);
 </script>
 </body>
 </html>
