@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>学米 · 经营决策台</title>
+<link rel="stylesheet" href="data-collection.css">
 <style>
 :root{color-scheme:light;--ink:#16263c;--sub:#66768a;--line:#e2e9f1;--blue:#2858cb;--bg:#f4f7fb;--green:#117453;--amber:#945105}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #3969e4;outline-offset:3px}[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1310px;margin:auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{display:grid;place-items:center;width:34px;height:34px;background:#1d3b72;color:white;border-radius:10px}.preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.muted,small{color:var(--sub)}button,select{border:1px solid #d7e1ee;background:white;color:var(--ink);border-radius:7px;padding:7px 11px}button:hover{border-color:#6f90d0}button[aria-pressed=true]{background:#eaf0ff;color:#244eb9;border-color:#c7d6f7}.primary{background:#2858cb;color:white;border-color:#2858cb}.subtle{background:transparent}.preview button,.preview select{font-size:12px}.preview label{font-size:12px;color:var(--sub)}main{max-width:1310px;margin:auto;padding:24px 26px 48px}nav{display:flex;gap:8px;margin-bottom:18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;background:#142c51;color:white;border-radius:14px;padding:23px 25px}.hero p,.hero small{color:#c0d2f4;margin:4px 0 0}.hero h1{margin:3px 0;font-size:28px}.eyebrow{color:#b0c8fa;font-size:12px;letter-spacing:.08em}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.panel,.metric{background:white;border:1px solid var(--line);border-radius:11px}.metric{padding:15px 17px}.metric b{display:block;font-size:25px;margin:4px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 17px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:4px 0 0}.filters{display:flex;gap:6px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#53647a;font-size:12px;white-space:nowrap}td strong{display:block}.nowrap{white-space:nowrap}.badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:5px;background:#eaf0ff;color:#244eb9;white-space:nowrap}.badge.warn{background:#fff0dc;color:var(--amber)}.badge.ok{background:#e7f5ee;color:var(--green)}.foot{padding:11px 16px;color:var(--sub);font-size:12px}.empty{padding:28px;text-align:center;color:var(--sub)}dialog{border:0;border-radius:13px;padding:0;color:var(--ink);box-shadow:0 14px 48px #142c5155;max-width:calc(100% - 24px);width:780px;max-height:90dvh}dialog::backdrop{background:#14243d73}.dialog-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:start;position:sticky;top:0;background:white}.dialog-head h2{margin:3px 0}.dialog-body{padding:17px 20px 22px}.dialog-body h3{margin:18px 0 8px}.box{background:#f5f8fe;border:1px solid var(--line);padding:13px;border-radius:8px;margin:10px 0}.box p{margin:6px 0}.pills{display:flex;gap:7px;flex-wrap:wrap}.pills button{font-size:12px}.result{border-left:3px solid #4e71cd;padding-left:12px;margin-top:13px}.bars{display:grid;gap:6px}.bar-row{display:grid;grid-template-columns:105px 1fr 75px;align-items:center;gap:8px;font-size:12px}.track{height:8px;background:#e4ecf7;border-radius:6px;overflow:hidden}.track i{display:block;height:100%;background:#597ed8}.track.negative i{background:#cd795a}.controls{display:flex;flex-wrap:wrap;gap:8px}.note{font-size:12px;color:var(--sub)}@media(max-width:650px){.top,main{padding-left:12px;padding-right:12px}.hero{padding:16px}.cards{gap:6px}.metric{padding:9px}.metric b{font-size:19px}th,td{padding:9px}.table-wrap table{min-width:530px}.dialogs{padding:12px}}
-.admin-shell{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:calc(100dvh - 65px)}.admin-shell main{width:100%}.admin-sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 14px}.admin-nav-label{margin:0 10px 12px;font-size:12px;color:var(--sub)}.admin-sidebar nav{display:grid;gap:6px}.admin-sidebar a{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:7px;color:var(--ink);text-decoration:none}.admin-sidebar a:hover{background:#f4f7fb}.admin-sidebar a[aria-current=page]{background:#eaf0ff;color:#244eb9;font-weight:650}.admin-sidebar svg{width:17px;height:17px;flex:none}.admin-sidebar a:focus-visible{outline:2px solid #3969e4;outline-offset:2px}@media(max-width:650px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.admin-nav-label{display:none}.admin-sidebar nav{display:flex;margin:0}.admin-sidebar a{padding:7px 10px}}
+.admin-shell{display:grid;grid-template-columns:208px minmax(0,1fr);min-height:calc(100dvh - 65px)}.admin-shell main{width:100%}.admin-sidebar{background:#fff;border-right:1px solid var(--line);padding:24px 14px}.admin-sidebar nav{display:grid;gap:6px}.admin-sidebar a{display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:7px;color:var(--ink);text-decoration:none}.admin-sidebar a:hover{background:#f4f7fb}.admin-sidebar a[aria-current=page]{background:#eaf0ff;color:#244eb9;font-weight:650}.admin-sidebar svg{width:17px;height:17px;flex:none}.admin-sidebar a:focus-visible{outline:2px solid #3969e4;outline-offset:2px}@media(max-width:650px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{border-right:0;border-bottom:1px solid var(--line);padding:8px 12px}.admin-nav-label{display:none}.admin-sidebar nav{display:flex;margin:0}.admin-sidebar a{padding:7px 10px}}
 :root{--bg:#f5f7fa;--ink:#1c2739;--line:#e5eaf1;--blue:#2356cd}
 .top{max-width:none;min-height:54px;padding:8px 20px}.logo{width:28px;height:28px;border-radius:6px}.admin-shell{grid-template-columns:188px minmax(0,1fr);min-height:calc(100dvh - 54px)}.admin-sidebar{padding:18px 12px}.admin-sidebar a{padding:9px 10px}.admin-shell main{max-width:1560px;margin:0 auto;padding:18px 22px 30px}.page-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.page-head h1{font-size:21px;margin:0;font-weight:650}.page-head time{font-size:12px;color:var(--sub)}.cards{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 12px;gap:10px}.metric,.panel{border-radius:7px}.metric{padding:11px 13px}.metric b{font-size:23px;margin:2px 0}.dashboard-cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:12px;align-items:start}.dashboard-stack{display:grid;gap:12px;min-width:0}.section-head{padding:11px 13px}.section-head h2{font-size:15px}th,td{padding:8px 10px}td{font-size:13px}td button,.filters button{font-size:12px;padding:4px 8px}.ai-body{padding:0 13px 13px}.ai-body h3{font-size:13px;margin:12px 0 6px}.ai-insight{background:#f0f5ff;padding:9px 10px;border-radius:6px;font-size:13px}.ai-insight p{margin:4px 0}.ai-form{display:grid;gap:7px}.ai-form textarea{min-height:66px;resize:vertical;font:inherit;border:1px solid #ccd7e6;border-radius:6px;padding:8px;width:100%;color:var(--ink)}.ai-form button{justify-self:end}.ai-prompts{display:grid;gap:6px}.ai-prompts button{text-align:left;font-size:12px;color:#345480;background:#f8fafc;padding:6px 8px}.ai-reply:empty{display:none}.ai-reply{margin-top:8px;font-size:13px}.ai-reply p{margin:5px 0;overflow-wrap:anywhere}.positive{color:#117453}.negative-text{color:#aa412e}.dialog-head{z-index:1}
 @media(max-width:1100px){.dashboard-cols{grid-template-columns:1fr}}@media(max-width:650px){.admin-shell{grid-template-columns:1fr}.admin-shell main{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.metric b{font-size:19px}}
@@ -83,7 +84,7 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .org-form label{display:grid;gap:4px;margin:0 0 11px}.org-form input[type=text]{padding:7px;border:1px solid var(--line);border-radius:6px;font:inherit}
 .org-form fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;padding:9px}.org-form legend{font-weight:600}
 .org-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:5px;max-height:210px;overflow:auto}
-.org-checks label{display:flex;align-items:center;gap:6px;margin:0}.org-actions{display:flex;justify-content:flex-end}#organizationError{color:#b32638}#organizationNav{margin-top:18px}
+.org-checks label{display:flex;align-items:center;gap:6px;margin:0}.org-actions{display:flex;justify-content:flex-end}#organizationError{color:#b32638}
 @media(max-width:850px){.org-split{grid-template-columns:1fr}}
 .org-tree-line{display:flex;align-items:center;gap:2px}.org-tree-line .tree-toggle{width:27px;flex:0 0 27px;text-align:center;padding:4px}.org-tree-line .tree-choice{padding:6px;min-width:0}
 .org-tree-line small,.org-role-choice small{margin-left:6px;color:var(--sub)}.org-role-picker{padding:0 10px 12px}
@@ -171,25 +172,59 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
   .admin-sidebar nav{flex-wrap:wrap}
   #layoutList{grid-template-columns:minmax(0,1fr)}
 }
+/* 一级菜单栏与右侧子菜单 */
+.admin-shell{--rail-width:76px;grid-template-columns:var(--rail-width) minmax(0,1fr)}
+.admin-sidebar{padding:0;background:#fff;border-right:1px solid var(--line)}
+.admin-sidebar .admin-menu{position:sticky;top:0;z-index:4;display:grid;align-content:start;gap:5px;min-height:calc(100dvh - 54px);margin:0;padding:9px 6px}
+.admin-nav-group>summary{display:grid;justify-items:center;align-content:center;gap:4px;min-height:62px;padding:6px 2px;border-radius:8px;color:var(--ink);font-size:11px;line-height:1.3;text-align:center;list-style:none;cursor:pointer}
+.admin-nav-group>summary svg{width:20px;height:20px}
+.admin-nav-group>summary::-webkit-details-marker{display:none}
+.admin-nav-group>summary:focus-visible{outline:2px solid #3969e4;outline-offset:1px}
+.admin-nav-group>summary:hover{background:#f4f7fb}
+.admin-nav-group[data-active]>summary,.admin-nav-group[open]>summary{background:#e4eeff;color:#064aca}
+.admin-subnav{position:absolute;inset-block:0;left:calc(100% + 1px);width:min(205px,calc(100vw - var(--rail-width)));padding:14px 10px;background:#fff;border-right:1px solid var(--line);box-shadow:6px 0 16px #18243a1c;overflow:auto}
+.admin-subnav-heading{margin:4px 10px 10px;color:var(--sub);font-size:12px;font-weight:650}
+.admin-sidebar .admin-subnav a{gap:8px;padding:8px 10px;margin-bottom:3px}
+.admin-sidebar .admin-subnav a svg{width:15px;height:15px}
+@media(max-width:650px){
+  .admin-shell{--rail-width:62px}
+  .admin-sidebar .admin-menu{padding-inline:4px}
+  .admin-nav-group>summary{min-height:57px;font-size:10px}
+}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><span class="logo">学</span>学米后台</div><div class="preview"><small>角色预览</small><div id="roles" class="controls" role="group" aria-label="角色预览"><button data-role="operator">运营</button><button data-role="lead" aria-pressed="true">运营负责人</button><button data-role="owner">老板</button></div><select id="platform" aria-label="预览业务线"><option value="amazon">亚马逊</option><option value="multi">多平台</option></select><select id="operatorPreview" aria-label="预览运营账号" hidden></select></div></div></header>
-<div class="admin-shell"><aside class="admin-sidebar"><div class="admin-nav-label">经营管理</div><nav id="businessNav" aria-label="后台菜单">
-<a id="workNav" href="#workbench" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-4m4 4V8m4 8v-6"/></svg>经营看板</a>
-<a id="productNav" href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg>产品列表</a>
-<a id="skuNav" href="#listings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v14H4zM8 10h8m-8 4h6"/></svg>在售商品</a>
-<a id="shopNav" href="#shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10h16l-2-5H6zM5 10v9h14v-9m-9 9v-5h4v5"/></svg>店铺列表</a>
-<a id="orderNav" href="#orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8m-8 4h8m-8 4h5"/></svg>订单列表</a>
-<a id="adNav" href="#ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 10 15-5v14L4 14zm3 5 2 5h3l-2-4m11-5h2"/></svg>广告表现</a>
-<a id="inventoryNav" href="#inventory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9l9-5 9 5v11H3zm4 11v-8h10v8m-10-4h10"/></svg>库存明细</a>
-</nav>
-<div id="organizationNav"><div class="admin-nav-label">组织与权限</div><nav aria-label="组织与权限">
-<a href="#departments" data-organization-page="departments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg>部门管理</a>
-<a href="#users" data-organization-page="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-3.9"/></svg>用户管理</a>
-<a href="#roles" data-organization-page="roles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.6 7.7 7 10 4.4-2.3 7-5.7 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>角色管理</a>
-<a href="#performance" data-organization-page="performance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m7 15 4-4 2 2 4-5m-4 0h4v4"/></svg>绩效计划</a>
-</nav></div></aside><main>
+<div class="admin-shell"><aside class="admin-sidebar"><nav id="adminMenu" class="admin-menu" aria-label="后台菜单">
+<details id="businessNav" class="admin-nav-group" name="admin-section">
+<summary title="经营管理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 7v-3m4 3v-4m4 4v-2"/></svg><span class="admin-menu-label">经营管理</span></summary>
+<div class="admin-subnav">
+<div class="admin-subnav-heading">经营管理</div>
+<a id="workNav" href="#workbench" aria-current="page" title="经营看板"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-4m4 4V8m4 8v-6"/></svg><span class="admin-menu-label">经营看板</span></a>
+<a id="productNav" href="#products" title="产品列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7m-9 4v10"/></svg><span class="admin-menu-label">产品列表</span></a>
+<a id="skuNav" href="#listings" title="在售商品"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8m-8 4h6"/></svg><span class="admin-menu-label">在售商品</span></a>
+<a id="shopNav" href="#shops" title="店铺列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10h16l-2-5H6l-2 5Zm1 0v9h14v-9m-9 9v-5h4v5"/></svg><span class="admin-menu-label">店铺列表</span></a>
+<a id="orderNav" href="#orders" title="订单列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8m-8 4h5"/></svg><span class="admin-menu-label">订单列表</span></a>
+<a id="adNav" href="#ads" title="广告表现"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 10 15-5v14L4 14v-4Zm3 5 2 5h3l-2-4"/></svg><span class="admin-menu-label">广告表现</span></a>
+<a id="inventoryNav" href="#inventory" title="库存明细"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9l9-5 9 5v11H3V9Zm4 11v-8h10v8m-10-4h10"/></svg><span class="admin-menu-label">库存明细</span></a>
+</div></details>
+<details id="collectionNav" class="admin-nav-group" name="admin-section">
+<summary title="数据采集"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v12c0 1.7 3.6 3 8 3s8-1.3 8-3v-12M4 11.5c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="admin-menu-label">数据采集</span></summary>
+<div class="admin-subnav">
+<div class="admin-subnav-heading">数据采集</div>
+<a href="#collection-tasks" title="采集任务"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 3h6v4H9zm0 8 1 1 2-2m-3 6 1 1 2-2m2-4h2m-2 5h2"/></svg><span class="admin-menu-label">采集任务</span></a>
+<a href="#collection-data" title="数据列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9m6-9v9"/></svg><span class="admin-menu-label">数据列表</span></a>
+</div></details>
+<details id="organizationNav" class="admin-nav-group" name="admin-section">
+<summary title="组织与权限"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.6 7.5 7 10 4.4-2.5 7-5.7 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span class="admin-menu-label">组织与权限</span></summary>
+<div class="admin-subnav">
+<div class="admin-subnav-heading">组织与权限</div>
+<a href="#departments" data-organization-page="departments" title="部门管理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg><span class="admin-menu-label">部门管理</span></a>
+<a href="#users" data-organization-page="users" title="用户管理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-3.9"/></svg><span class="admin-menu-label">用户管理</span></a>
+<a href="#roles" data-organization-page="roles" title="角色管理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4 2.6 7.5 7 10 4.4-2.5 7-6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span class="admin-menu-label">角色管理</span></a>
+<a href="#performance" data-organization-page="performance" title="绩效计划"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m7 15 4-4 2 2 4-5m-4 0h4v4"/></svg><span class="admin-menu-label">绩效计划</span></a>
+</div></details>
+</nav></aside><main>
 <div class="page-head"><h1 id="title"></h1><div class="page-actions"><span class="badge" id="memberReadOnly" hidden>只读查看</span><time id="pagePeriod">统计周期：11-11 至 11-17（对比前 7 天） · USD</time><label id="dashboardOwnerFilter" class="dashboard-owner-filter" hidden>店铺负责人 <select id="dashboardOwner"></select></label><button id="chooseMemberDashboard" type="button" hidden>查看成员看板</button><button id="exitMemberDashboard" type="button" hidden>返回我的看板</button><button id="quickAnalysis" type="button">AI 经营分析</button><button id="editLayout" type="button">自定义布局</button></div></div>
 <section id="work"><div id="workData"><div class="layout-board" id="layoutBoard"><div class="wide" id="metrics"></div>
 <details class="work-disclosure wide" id="digestDisclosure" open hidden>
@@ -358,6 +393,8 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <dialog id="ruleDialog" aria-labelledby="ruleTitle"><div class="dialog-head"><h2 id="ruleTitle">配对规则</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><form id="ruleForm" class="sku-form"><p class="note">先检查原编码是否完全一致，再尝试按平台规则解析。解析结果仅用于推荐。</p><label>平台<select id="ruleChannel"></select></label><label>移除固定前缀<input id="rulePrefix" maxlength="24" placeholder="例如 AMZ-"></label><label>移除固定后缀<input id="ruleSuffix" maxlength="24" placeholder="例如 -US"></label><label>测试平台 SKU<input id="ruleInput" maxlength="100"></label><output id="ruleResult" hidden></output><div class="layout-footer"><button id="ruleTest" type="button">解析测试</button><button class="primary">保存规则</button></div></form></div></dialog>
 <dialog id="batchDialog" aria-labelledby="batchTitle"><div class="dialog-head"><h2 id="batchTitle">批量预匹配</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><p class="note">请核对规格与包装数量，勾选确认无误的候选项。</p><form id="batchForm"><div id="batchRows" class="table-wrap"></div><div class="layout-footer"><button id="batchSave" class="primary">确认勾选项</button></div></form></div></dialog>
 <dialog id="layoutDialog" aria-labelledby="layoutTitle"><div class="dialog-head"><h2 id="layoutTitle">自定义布局</h2><form method="dialog"><button>关闭</button></form></div><div class="dialog-body"><p class="note">拖动左侧板块的手柄调整顺序，或勾选要显示的板块。</p><div class="layout-list" id="layoutList"></div><p class="note" id="layoutStatus" role="status"></p><div class="layout-footer"><button id="restoreLayout">恢复默认</button><button id="cancelLayout">取消</button><button id="saveLayout" class="primary">保存布局</button></div></div></dialog>
+<script src="vendor/pptxgen.bundle.js"></script>
+<script src="data-collection.js"></script>
 <script>
 'use strict';
 const byId = id => document.getElementById(id);
@@ -1472,7 +1509,37 @@ function renderExecutiveDigest(channels){
       ${ranked.length?`<tfoot><tr><th scope="row">公司合计</th>${rowCells(total,prior,profit,false)}</tr></tfoot>`:''}
     </table></div><p class="note">贡献利润未扣除公司固定支出。</p></div>`;
 }
+const adminMenu=byId('adminMenu');
+function dismissAdminSubnav(restoreFocus=false){
+  const open=adminMenu?.querySelector('details[open]');
+  if(!open)return;
+  open.open=false;
+  if(restoreFocus)open.querySelector('summary').focus();
+}
+if(adminMenu){
+  adminMenu.addEventListener('click',event=>{
+    if(event.target.closest('a[href]'))dismissAdminSubnav(event.detail===0);
+  });
+  document.addEventListener('pointerdown',event=>{
+    if(!adminMenu.contains(event.target))dismissAdminSubnav();
+  });
+  adminMenu.addEventListener('keydown',event=>{
+    if(event.key==='Escape')dismissAdminSubnav(true);
+  });
+}
+function syncAdminNavigation(){
+  const active=adminMenu?.querySelector('a[aria-current="page"]');
+  const group=active?.closest('.admin-nav-group');
+  adminMenu?.querySelectorAll('.admin-nav-group').forEach(item=>{
+    item.toggleAttribute('data-active',item===group);
+    if(item.hidden)item.open=false;
+  });
+}
 function render(){
+  if(window.dataCollection?.renderRoute(state.page, Boolean(memberDashboard), activeManagedAccount()?.name)){
+    syncAdminNavigation();
+    return;
+  }
   const current=profile();
   const organizationPage=Object.hasOwn(organizationPages,state.page);
   byId('organizationPage').hidden=!organizationPage;
@@ -1498,6 +1565,7 @@ function render(){
     byId(id).hidden=!canOpenBusinessPage(page)||(Boolean(memberDashboard)&&!Object.hasOwn(businessPages,page));
     byId(id).setAttribute('aria-current',state.page===page?'page':'false');
   }
+  syncAdminNavigation();
   byId('work').hidden=state.page!=='work';byId('catalog').hidden=state.page!=='sku';
   byId('listings').hidden=state.page!=='listings';byId('shops').hidden=state.page!=='shops';
   for(const page of Object.keys(businessPages))byId(page).hidden=state.page!==page;
@@ -2017,7 +2085,7 @@ function syncPage(){
   const [path,query]=location.hash.slice(1).split('?');
   businessRoute=new URLSearchParams(query);
   const page=({products:'sku',listings:'listings',shops:'shops'})[path]??(Object.hasOwn(businessPages,path)?path:'work');
-  state.page=Object.hasOwn(organizationPages,path)?path:page;
+  state.page=Object.hasOwn(organizationPages,path)||window.dataCollection?.hasPage(path)?path:page;
   if(memberDashboard&&state.page!=='work'&&
     (!Object.hasOwn(businessPages,state.page)||!canOpenBusinessPage(state.page))){
     location.hash='#workbench';
@@ -2401,7 +2469,7 @@ function renderSourceDirectory(){
       }),[['channel','平台',platforms],['store','店铺',storeNames],['status','刊登状态',['在售','未发布']],['paired','配对状态',['已配对','未配对']]]);
   }else{
     dashboardTable('shopTable','店铺档案','示例数据 · 从授权记录与刊登归集；授权状态不代表同步成功',
-      ['店铺','平台','运营负责人','授权状态','最近同步（北京时间）','已同步刊登'],
+      ['店铺','平台','运营负责人','授权状态','最近同步','已同步刊登'],
       stores.map((store,index)=>{
         const authorized=index%9===8?'需重新授权':'已授权',count=listings.filter(row=>row.store===store.name).length;
         return {search:store.name+' '+store.channel,channel:store.channel,owner:store.owner,authorized,
@@ -3472,7 +3540,7 @@ function renderPerformancePlans(){
       '<button type="button" data-review-plan="'+esc(planKey(account,cycle))+'">'+
         (pending&&canMaintainPerformance(account)?'编辑待确认版本':pending?'查看待确认版本':'查看已发布版本')+'</button>']};
   });
-  dashboardTable('performancePlans','绩效计划列表','导入时间对应列表当前版本，使用北京时间。',['员工','周期','状态','导入时间','指标数','操作'],
+  dashboardTable('performancePlans','绩效计划列表','导入时间对应列表当前版本。',['员工','周期','状态','导入时间','指标数','操作'],
     rows,[['cycle','周期',cycles.map(cycle=>[cycle,cycleLabel(cycle)])],['status','状态',Object.entries(planStates)]],undefined,{cycle:performanceQuarter});
 }
 function validatePerformanceMetric(values,cycle){
