@@ -242,7 +242,27 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 .org-permissions{padding:12px 14px}.org-permissions li{margin:5px 0}.org-status{white-space:nowrap}
 .menu-assignment{display:grid;gap:12px}.menu-assignment fieldset{margin:0;padding:12px;border:1px solid var(--line);border-radius:7px}.menu-assignment legend{font-weight:600}
 .menu-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.menu-actions output{margin-left:auto;color:var(--sub)}
-.role-shop-actions{margin:0 0 10px}.role-shop-actions strong{margin-right:auto}.role-shop-cell{display:inline-flex;align-items:center;gap:7px}.role-shop-cell input{margin:0}
+#userDataDialog{width:min(960px,calc(100vw - 32px));max-width:none}#userDataDialog[open]{display:flex;flex-direction:column;overflow:hidden}#userDataDialog .dialog-body{overflow:auto;min-height:0}#userDataDialog .dialog-head{flex:none}#userDataDialog .user-data-footer{flex:none;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--line);background:white}#userDataShops{margin:12px 0}.role-shop-actions{margin:0 0 10px}.role-shop-actions strong{margin-right:auto}
+.role-shop-layout{display:grid;grid-template-columns:168px minmax(0,1fr);border:1px solid var(--line);border-radius:7px;overflow:hidden;min-height:370px}
+.role-shop-platforms{border-right:1px solid var(--line);background:#fafbfc;padding:8px 0}
+.role-shop-platforms h3{font-size:13px;margin:5px 12px 10px}
+.role-shop-platforms button{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;width:100%;padding:10px 12px;border:0;border-radius:0;background:transparent}
+.role-shop-platforms button[aria-current=true]{background:#e4eeff;color:#064aca;font-weight:600}
+.role-shop-platforms button small{color:var(--sub);font-weight:400}
+.role-shop-content{min-width:0;padding:12px 16px}
+.role-shop-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.role-shop-filters input,.role-shop-filters select{min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.role-shop-filters input{flex:1;min-width:130px}
+.role-shop-overview{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.role-shop-overview small{color:var(--sub)}
+.role-shop-group{padding:14px 0;border-bottom:1px solid var(--line)}
+.role-shop-group:last-child{border-bottom:0}
+.role-shop-group h4{font-size:13px;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.role-shop-group h4 small{color:var(--sub);font-weight:400}
+.role-shop-group h4 button{border:0;background:none;color:#2356cd;padding:0;font-size:12px}
+.role-shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:10px 14px}
+.role-shop-cell{display:flex;align-items:flex-start;gap:7px;overflow-wrap:anywhere}.role-shop-cell input{margin:2px 0 0;flex:none}
+@media(max-width:520px){.role-shop-layout{grid-template-columns:1fr}.role-shop-platforms{border-right:0;border-bottom:1px solid var(--line)}}
 .lead-goal-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .lead-goal-grid>section+section{border-left:1px solid var(--line)}
 .team-goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 13px 12px}
@@ -446,7 +466,6 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
     <section class="panel"><div class="section-head"><h2 id="organizationRoleTitle"></h2><button type="button" data-org-action="edit-current-role">编辑角色</button></div>
       <nav id="organizationRoleTabs" class="sku-tabs" aria-label="角色详情">
         <button type="button" data-role-tab="users">角色用户</button><button type="button" data-role-tab="features">功能权限</button>
-        <button type="button" data-role-tab="data">数据权限</button>
       </nav>
       <div id="organizationRoleUsers"><div class="sku-toolbar"><button type="button" data-org-action="assign-role">分配用户</button></div><div id="organizationRoleMembers"></div></div>
       <div class="org-permissions" id="organizationRolePermissions" hidden></div>
@@ -502,6 +521,16 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
   <form id="organizationForm" class="dialog-body org-form"><div id="organizationFields"></div>
     <p id="organizationError" role="alert"></p><div class="org-actions"><button class="primary" type="submit">保存</button></div>
   </form>
+</dialog>
+<dialog id="userDataDialog" aria-labelledby="userDataTitle">
+  <div class="dialog-head"><h2 id="userDataTitle"></h2><form method="dialog"><button>关闭</button></form></div>
+  <div class="dialog-body">
+    <div class="role-shop-filters"><label>数据权限范围 <select id="userDataScope"></select></label></div>
+    <p class="note" id="userDataDescription"></p>
+    <div id="userDataLimitRow" hidden><label><input type="checkbox" id="userDataLimit"> 限制继承的店铺范围</label></div>
+    <div id="userDataShops"></div>
+  </div>
+  <div class="menu-actions user-data-footer"><button type="button" class="primary" id="saveUserData">保存数据权限</button></div>
 </dialog>
 <dialog id="organizationAccessDialog" aria-labelledby="organizationAccessTitle">
   <div class="dialog-head"><h2 id="organizationAccessTitle"></h2><form method="dialog"><button>关闭</button></form></div>
@@ -3106,7 +3135,12 @@ const sum = (list,key) => list.reduce((total,row)=>total+row[key],0);
 const freshState = () => ({role:'lead_amazon',peer:false,version:1,forecastStock:150,filter:'all',page:'work',active:null,tasks:new Set(),cache:new Map(),pending:new Map(),calls:0,hits:0,joined:0,queries:0});
 let state=freshState();
 let memberDashboard=null;
-const profile = () => profiles[state.role];
+const profile = () => {
+  const base=profiles[state.role];
+  const name=state.accountPreview||(state.peer?base.peer:base.user);
+  const account=organization.users.find(user=>user.name===name);
+  return account?.dataScope==='company'?{...base,scope:Object.keys(storeDirectory)}:base;
+};
 const viewer = () => state.accountPreview||(state.peer?profile().peer:profile().user);
 const dashboardActorRole=()=>memberDashboard?.role??state.role;
 const dashboardActor=()=>memberDashboard?.actor??activeManagedAccount();
@@ -3118,7 +3152,7 @@ function visibleChannels(issue){
       rate:Math.round(sum(items.map(item=>operatingFacts.get(item)),'units')/7)}]:[];
   });
 }
-const canSeePool = issue => currentAccessRole().scope==='company'&&
+const canSeePool = issue => activeManagedAccount()?.dataScope==='company'&&
   issue.channels.every(row=>storeDirectory[row.name].every(([store])=>canSeeStore({channel:row.name,store})));
 const delta = rows => sum(rows,'now')-sum(rows,'before');
 const gap = (issue,days=issue.eta) => Math.max(0,sum(issue.channels,'rate')*days-state.forecastStock);
@@ -3195,7 +3229,7 @@ function canAccessStore(store){
   const account=activeManagedAccount();
   const name=store.store??store.name;
   return Boolean(account&&profile().scope.includes(store.channel)&&accountCanSeeShop(account,name)&&
-    (!memberDashboard||(profiles[memberDashboard.role].scope.includes(store.channel)&&accountCanSeeShop(memberDashboard.actor,name))));
+    (!memberDashboard||accountCanSeeShop(memberDashboard.actor,name)));
 }
 const dashboardStoreOwner=()=>state.page==='work'&&state.role.startsWith('lead')?state.dashboardOwner||'':'';
 function canSeeStore(store){
@@ -3624,7 +3658,7 @@ function tablePanel(title,sub,columns,rows){
   return `<div class="section-head"><div><h2>${title}</h2><p class="note">${sub}</p></div></div><div class="table-wrap"><table><thead><tr>${columns.map(col=>'<th>'+col+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
 }
 const scopeKey = () => ['sales','units',...currentStores().map(store=>store.name),...(state.role==='owner'?['profit']:[]),
-  currentAccessRole().scope,...profile().scope].sort().join('|');
+  activeManagedAccount()?.dataScope??'assigned',...profile().scope].sort().join('|');
 const keyFor = (issue,intent) => [issue.id,intent,scopeKey(),'11-11/11-17',issue.type==='stock'?state.version:1].join('::');
 const baseKey = issue => keyFor(issue,'base');
 const recommended={
@@ -4757,6 +4791,7 @@ function syncPage(){
   }
   if(byId('memberDashboardDialog').open)byId('memberDashboardDialog').close();
   if(byId('organizationDialog').open)byId('organizationDialog').close();
+  if(byId('userDataDialog').open)byId('userDataDialog').close();
   if(byId('organizationAccessDialog').open)byId('organizationAccessDialog').close();
   if(byId('performanceImportDialog').open)byId('performanceImportDialog').close();
   if(byId('performanceMetricDialog').open)byId('performanceMetricDialog').close();
@@ -5505,11 +5540,12 @@ byId('batchForm').onsubmit=event=>{
 };
 const organizationPages={departments:'部门管理',users:'用户管理',roles:'角色管理',performance:'绩效计划'};
 const accessPages={work:'经营看板',sku:'产品列表',listings:'在售商品',shops:'店铺列表',orders:'订单列表',ads:'广告表现',inventory:'库存明细'};
-const accessScopes={assigned:'账号单独授权的店铺',department:'本部门及下级成员关联的店铺',company:'按角色名单（可跨平台）'};
+const accessScopes={assigned:'指定店铺',department:'本部门及下级部门',company:'全部店铺'};
+const defaultDataScope=audience=>({owner:'company',lead:'department',operator:'assigned'}[audience]??'assigned');
 const scopeDescriptions={
-  assigned:'需同时在角色和账号的授权名单内，并属于该账号的业务线。',
-  department:'需同时在角色授权名单和本部门及下级启用成员的关联店铺中，并属于该账号的业务线。',
-  company:'可访问角色获准的店铺，支持跨平台。'
+  assigned:'可访问该账号单独授权的店铺。运营业务线限制仍适用。',
+  department:'自动继承本部门及下级部门启用成员的指定店铺授权，随成员和授权变化实时更新。',
+  company:'可访问全公司所有平台的店铺。'
 };
 const branchFor=channel=>channel==='Amazon'?'amazon':'multi';
 const allShops=Object.entries(storeDirectory).flatMap(([channel,rows])=>rows.map(([name,owner])=>({name,channel,owner})));
@@ -5523,19 +5559,18 @@ function initialOrganization(){
     {id:'tiktok',name:'TikTok Shop 运营组',parent:'multi',supervisor:''}
   ];
   const roles=[
-    {id:'operator',name:'运营',audience:'operator',scope:'assigned',menus:Object.keys(accessPages)},
-    {id:'lead',name:'运营负责人',audience:'lead',scope:'department',menus:Object.keys(accessPages)},
-    {id:'owner',name:'老板',audience:'owner',scope:'company',menus:Object.keys(accessPages)}
+    {id:'operator',name:'运营',audience:'operator',menus:Object.keys(accessPages)},
+    {id:'lead',name:'运营负责人',audience:'lead',menus:Object.keys(accessPages)},
+    {id:'owner',name:'老板',audience:'owner',menus:Object.keys(accessPages)}
   ];
-  for(const role of roles)role.stores=allShops.map(shop=>shop.name);
   const users=[['胡总','company','owner','amazon'],['陈晨','amazon','lead','amazon'],
     ['沈青','multi','lead','multi']]
-    .map(([name,department,role,branch])=>({name,department,role,branch,status:'active',shops:[]}));
+    .map(([name,department,role,branch])=>({name,department,role,branch,status:'active',dataScope:defaultDataScope(roles.find(item=>item.id===role).audience),shops:[]}));
   for(const shop of allShops){
     let user=users.find(row=>row.name===shop.owner);
     if(!user){
       const department=shop.channel==='Amazon'?'amazon':shop.channel==='Walmart'?'walmart':'tiktok';
-      user={name:shop.owner,department,role:'operator',branch:branchFor(shop.channel),status:'active',shops:[]};
+      user={name:shop.owner,department,role:'operator',branch:branchFor(shop.channel),status:'active',dataScope:'assigned',shops:[]};
       users.push(user);
     }
     user.shops.push(shop.name);
@@ -5550,10 +5585,6 @@ function loadOrganization(){
     if(['departments','users','roles'].every(key=>Array.isArray(stored?.[key]))){
       stored.users=stored.users.filter(user=>user.role!=='admin');
       stored.roles=stored.roles.filter(role=>role.id!=='admin');
-      for(const role of stored.roles){
-        delete role.fields;
-        if(!Array.isArray(role.stores))role.stores=allShops.map(shop=>shop.name);
-      }
       const owner=stored.users.find(user=>user.name==='周宁'&&user.role==='owner');
       if(owner&&!stored.users.some(user=>user.name==='胡总')){
         owner.name='胡总';
@@ -5588,6 +5619,26 @@ function loadOrganization(){
         }
         stored.operatorRosterVersion=2;
       }
+      for(const user of stored.users){
+        const role=stored.roles.find(item=>item.id===user.role);
+        if(!user.dataScope||role?.scope){
+          const scope=role?.scope??defaultDataScope(role?.audience);
+          const allowed=new Set(role?.stores??allShops.map(shop=>shop.name));
+          const restricted=allShops.some(shop=>!allowed.has(shop.name));
+          user.dataScope=scope;
+          user.shops=(user.shops??[]).filter(name=>allowed.has(name));
+          if(scope==='department'&&restricted)user.shopLimit=[...allowed];
+          if(scope==='company'&&restricted){
+            user.dataScope='assigned';
+            user.shops=allShops.filter(shop=>allowed.has(shop.name)).map(shop=>shop.name);
+          }
+        }
+      }
+      for(const role of stored.roles){
+        delete role.fields;
+        delete role.scope;
+        delete role.stores;
+      }
       return stored;
     }
   }catch(error){}
@@ -5620,13 +5671,16 @@ function departmentBranch(root){
   return result;
 }
 function accountCanSeeShop(account,name){
-  const role=roleFor(account.role);
-  if(!role.stores.includes(name))return false;
-  const {scope}=role;
-  if(scope==='company')return true;
-  if(scope==='assigned')return account.shops.includes(name);
+  if(!account||account.status!=='active')return false;
+  const shop=allShops.find(item=>item.name===name);
+  if(!shop)return false;
+  if(account.dataScope==='company')return true;
+  if(roleFor(account.role)?.audience!=='owner'&&branchFor(shop.channel)!==account.branch)return false;
+  if(account.dataScope==='assigned')return account.shops.includes(name);
+  if(account.shopLimit&&!account.shopLimit.includes(name))return false;
   const departments=departmentBranch(account.department);
-  return organization.users.some(user=>user.status==='active'&&departments.has(user.department)&&user.shops.includes(name));
+  return organization.users.some(user=>user.status==='active'&&user.dataScope==='assigned'&&
+    user.name!==account.name&&departments.has(user.department)&&accountCanSeeShop(user,name));
 }
 const departmentFor=id=>organization.departments.find(row=>row.id===id);
 function departmentPath(id){
@@ -5634,14 +5688,13 @@ function departmentPath(id){
   for(let item=departmentFor(id);item;item=departmentFor(item.parent))names.unshift(item.name);
   return names.join(' / ');
 }
-let selectedDepartment='company',selectedOrganizationRole='operator',selectedRoleTab='users',organizationDraft,roleShopDraft;
+let selectedDepartment='company',selectedOrganizationRole='operator',selectedRoleTab='users',organizationDraft,userDataDraft;
 const collapsedDepartments=new Set();
 const organizationButton=(action,label,id='')=>`<button type="button" data-org-action="${action}" data-org-id="${esc(id)}">${label}</button>`;
 const accountStatus={active:'启用',disabled:'停用'};
 const statusBadge=row=>`<span class="org-status badge ${row.status==='active'?'ok':''}">${accountStatus[row.status]}</span>`;
 function userShops(row){
-  return row.status==='disabled'?[]:allShops.filter(shop=>
-    (roleFor(row.role).audience==='owner'||branchFor(shop.channel)===row.branch)&&accountCanSeeShop(row,shop.name));
+  return allShops.filter(shop=>accountCanSeeShop(row,shop.name));
 }
 const userSearch=row=>[row.name,row.realName,row.phone,row.email,departmentPath(row.department),roleFor(row.role).name].join(' ');
 function renderOrganizationRole(){
@@ -5681,32 +5734,147 @@ function renderOrganizationRole(){
       render();
       byId('roleMenuStatus').textContent='已保存 · '+role.menus.length+' 个菜单';
     };
-  }else renderRoleShops(role,permission);
+  }
 }
-function renderRoleShops(role,permission){
-  if(roleShopDraft?.id!==role.id)roleShopDraft={id:role.id,selected:new Set(role.stores)};
-  const {selected}=roleShopDraft;
+function renderUserShopPicker(permission,available,selected,editable){
+  const platforms=[...new Set(available.map(shop=>shop.channel))];
+  const draft={platform:platforms[0],site:'',query:''};
+  // The existing shop directory identifies the site by the country in the shop name.
+  const sites=['美国','加拿大','英国','德国','法国','意大利','西班牙','日本','澳洲'];
+  const siteFor=shop=>sites.find(site=>shop.name.slice(shop.channel.length).trim().startsWith(site))??'其他';
+  const platformShops=()=>available.filter(shop=>shop.channel===draft.platform);
+  const matchingShops=()=>platformShops().filter(shop=>
+    (!draft.site||siteFor(shop)===draft.site)&&shop.name.toLowerCase().includes(draft.query.trim().toLowerCase()));
   permission.innerHTML=`<div class="menu-actions role-shop-actions">
     <strong id="roleShopCount">已选 ${selected.size} 家店铺</strong>
-    <button type="button" data-org-action="select-all-role-shops">全选所有平台店铺</button>
-    <button type="button" data-org-action="clear-role-shops">清空</button>
-    <button type="button" data-org-action="save-role-shops" class="primary">保存店铺权限</button>
-  </div><div id="organizationRoleShopTable"></div><p class="note" id="roleShopStatus" role="status"></p>`;
-  dashboardTable('organizationRoleShopTable','授权店铺',scopeDescriptions[role.scope],['店铺','平台'],
-    allShops.map(shop=>({channel:shop.channel,search:shop.name,
-      get cells(){
-        return [`<label class="role-shop-cell"><input type="checkbox" data-role-shop value="${esc(shop.name)}" ${selected.has(shop.name)?'checked':''}> ${esc(shop.name)}</label>`,
-          esc(shop.channel)];
-      }
-    })),[['channel','平台',Object.keys(storeDirectory)]]);
-  byId('organizationRoleShopTable').onchange=event=>{
-    if(!event.target.matches('[data-role-shop]'))return;
-    const shop=event.target.value;
-    if(event.target.checked)selected.add(shop);else selected.delete(shop);
-    byId('roleShopCount').textContent='已选 '+selected.size+' 家店铺';
-    byId('roleShopStatus').textContent='';
+    ${editable?'<button type="button" id="userShopSelectAll">全选所有可授权店铺</button><button type="button" id="userShopClear">清空</button>':''}
+  </div>
+  <div class="role-shop-layout">
+    <aside class="role-shop-platforms"><h3>平台列表</h3><div id="roleShopPlatforms"></div></aside>
+    <section class="role-shop-content" aria-label="当前平台店铺">
+      <div class="role-shop-filters">
+        <select id="roleShopSite" aria-label="筛选站点"></select>
+        <input id="roleShopSearch" type="search" placeholder="搜索店铺名称" aria-label="搜索店铺名称">
+        <button type="button" id="roleShopReset">重置</button>
+      </div>
+      <div class="role-shop-overview">
+        <label class="role-shop-cell" ${editable?'':'hidden'}><input type="checkbox" id="roleShopSelectVisible"> 当前筛选结果全选</label>
+        <small id="roleShopPlatformCount"></small>
+      </div>
+      <div id="roleShopGroups"></div>
+    </section>
+  </div>`;
+  function updateSelection(){
+    const visible=matchingShops();
+    const count=visible.filter(shop=>selected.has(shop.name)).length;
+    const checkbox=byId('roleShopSelectVisible');
+    checkbox.disabled=!visible.length;
+    checkbox.checked=visible.length>0&&count===visible.length;
+    checkbox.indeterminate=count>0&&count<visible.length;
+    byId('roleShopCount').textContent=(editable?'已选 ':'可访问 ')+available.filter(shop=>selected.has(shop.name)).length+' 家店铺';
+    byId('roleShopPlatformCount').textContent='当前平台已选 '+platformShops().filter(shop=>selected.has(shop.name)).length+' / '+platformShops().length+' 家 · 筛选结果 '+visible.length+' 家';
+    byId('roleShopPlatforms').innerHTML=platforms.map(platform=>{
+      const shops=available.filter(shop=>shop.channel===platform);
+      return `<button type="button" data-role-shop-platform="${esc(platform)}" aria-current="${platform===draft.platform}" title="已选 / 店铺总数"><span>${esc(platform)}</span><small>${shops.filter(shop=>selected.has(shop.name)).length}/${shops.length}</small></button>`;
+    }).join('');
+    byId('roleShopGroups').querySelectorAll('[data-role-shop]').forEach(input=>input.checked=selected.has(input.value));
+    byId('roleShopGroups').querySelectorAll('[data-role-shop-site]').forEach(button=>{
+      const shops=visible.filter(shop=>siteFor(shop)===button.dataset.roleShopSite);
+      button.textContent=shops.every(shop=>selected.has(shop.name))?'取消全选':'全选';
+    });
+  }
+  function renderGroups(){
+    const groups=new Map();
+    for(const shop of matchingShops()){
+      const site=siteFor(shop);
+      if(!groups.has(site))groups.set(site,[]);
+      groups.get(site).push(shop);
+    }
+    byId('roleShopGroups').innerHTML=[...groups].map(([site,shops])=>`<section class="role-shop-group">
+      <h4>${esc(site)}站点 <small>${shops.length} 家</small>${editable?`<button type="button" data-role-shop-site="${esc(site)}">全选</button>`:''}</h4>
+      <div class="role-shop-grid">${shops.map(shop=>`<label class="role-shop-cell" title="${esc(shop.name)}"><input type="checkbox" data-role-shop value="${esc(shop.name)}" ${editable?'':'disabled'}> <span>${esc(shop.name)}</span></label>`).join('')}</div>
+    </section>`).join('')||'<p class="note">没有匹配的店铺</p>';
+    updateSelection();
+  }
+  function renderFilters(){
+    const platformSites=[...new Set(platformShops().map(siteFor))];
+    byId('roleShopSite').innerHTML='<option value="">全部站点</option>'+platformSites.map(site=>`<option value="${esc(site)}">${esc(site)}</option>`).join('');
+    byId('roleShopSite').value=draft.site;
+    byId('roleShopSearch').value=draft.query;
+    renderGroups();
+  }
+  function selectShops(shops,checked){
+    for(const shop of shops){
+      if(checked)selected.add(shop.name);else selected.delete(shop.name);
+    }
+    updateSelection();
+  }
+  if(editable){
+    byId('userShopSelectAll').onclick=()=>selectShops(available,true);
+    byId('userShopClear').onclick=()=>selectShops(available,false);
+  }
+  byId('roleShopPlatforms').onclick=event=>{
+    const button=event.target.closest('[data-role-shop-platform]');
+    if(!button)return;
+    draft.platform=button.dataset.roleShopPlatform;
+    draft.site='';
+    draft.query='';
+    renderFilters();
+    byId('roleShopPlatforms').querySelector('[aria-current="true"]')?.focus();
   };
+  byId('roleShopSite').onchange=event=>{draft.site=event.target.value;renderGroups()};
+  byId('roleShopSearch').oninput=event=>{draft.query=event.target.value;renderGroups()};
+  byId('roleShopReset').onclick=()=>{draft.site='';draft.query='';renderFilters()};
+  byId('roleShopSelectVisible').onchange=event=>selectShops(matchingShops(),event.target.checked);
+  byId('roleShopGroups').onclick=event=>{
+    const button=event.target.closest('[data-role-shop-site]');
+    if(!button)return;
+    const shops=matchingShops().filter(shop=>siteFor(shop)===button.dataset.roleShopSite);
+    selectShops(shops,!shops.every(shop=>selected.has(shop.name)));
+  };
+  byId('roleShopGroups').onchange=event=>{
+    if(!event.target.matches('[data-role-shop]'))return;
+    selectShops([{name:event.target.value}],event.target.checked);
+  };
+  renderFilters();
 }
+function openUserData(user){
+  userDataDraft={user,scope:user.dataScope,selected:new Set(user.shops),limited:Boolean(user.shopLimit),
+    limit:new Set(user.shopLimit??allShops.map(shop=>shop.name))};
+  byId('userDataTitle').textContent=user.name+' · 数据权限';
+  byId('userDataScope').innerHTML=orgOptions(Object.entries(accessScopes),userDataDraft.scope);
+  byId('userDataLimit').checked=userDataDraft.limited;
+  refreshUserDataPicker();
+  byId('userDataDialog').showModal();
+}
+function refreshUserDataPicker(){
+  const {user,scope,selected,limited,limit}=userDataDraft;
+  const available=allShops.filter(shop=>roleFor(user.role).audience==='owner'||branchFor(shop.channel)===user.branch);
+  byId('userDataDescription').textContent=scopeDescriptions[scope]+(scope==='department'&&limited?' 下方勾选的是继承范围上限，实际权限仍取决于成员授权。':'');
+  byId('userDataLimitRow').hidden=scope!=='department';
+  const holder=byId('userDataShops');
+  if(scope==='assigned'){
+    renderUserShopPicker(holder,available,selected,true);
+  }else if(scope==='department'&&limited){
+    renderUserShopPicker(holder,available,limit,true);
+  }else{
+    const preview={...user,dataScope:scope,shopLimit:null,status:'active'};
+    const shops=allShops.filter(shop=>accountCanSeeShop(preview,shop.name));
+    renderUserShopPicker(holder,scope==='company'?allShops:available,new Set(shops.map(shop=>shop.name)),false);
+  }
+}
+byId('userDataScope').onchange=event=>{userDataDraft.scope=event.target.value;refreshUserDataPicker()};
+byId('userDataLimit').onchange=event=>{userDataDraft.limited=event.target.checked;refreshUserDataPicker()};
+byId('saveUserData').onclick=()=>{
+  const {user,scope,selected,limited,limit}=userDataDraft;
+  user.dataScope=scope;
+  user.shops=allShops.filter(shop=>selected.has(shop.name)&&(roleFor(user.role).audience==='owner'||branchFor(shop.channel)===user.branch)).map(shop=>shop.name);
+  if(scope==='department'&&limited)user.shopLimit=allShops.filter(shop=>limit.has(shop.name)).map(shop=>shop.name);
+  else delete user.shopLimit;
+  saveOrganization();
+  byId('userDataDialog').close();
+  renderOrganization();
+};
 function renderOrganization(){
   const page=state.page;
   byId('title').textContent=organizationPages[page];
@@ -5743,14 +5911,13 @@ function renderOrganization(){
     dashboardTable('organizationUsers','用户列表','',['账号 / 姓名','联系方式','状态','所属部门','角色','可访问店铺','操作'],organization.users.map(row=>{
       const role=roleFor(row.role);
       const shops=userShops(row);
-      const basis=role.scope==='department'?'来源：角色授权内的'+(departmentFor(row.department)?.name??'本部门')+'及下级店铺':
-        role.scope==='company'?'来源：角色授权（跨平台）':'来源：角色及账号均授权';
+      const basis=accessScopes[row.dataScope]+(row.shopLimit?'（限定继承范围）':'');
       const scope=shops.length?organizationButton('show-access',shops.length+' 家店铺 · 查看名单',row.name)+'<br><small>'+esc(basis)+'</small>':
-        row.status==='disabled'?'账号停用':'0 家店铺';
+        row.status==='disabled'?'账号停用':'0 家店铺<br><small>'+esc(basis)+'</small>';
       return {...row,search:[userSearch(row),...shops.map(shop=>shop.name)].join(' '),
         cells:[esc(row.name)+(row.realName&&row.realName!==row.name?'<br><small>'+esc(row.realName)+'</small>':''),[row.phone,row.email].filter(Boolean).map(esc).join('<br>')||'—',
           statusBadge(row),esc(departmentPath(row.department)),esc(role.name),scope,
-          organizationButton('edit-user','编辑',row.name)]};
+          organizationButton('edit-user','编辑',row.name)+' '+organizationButton('edit-data','数据权限',row.name)]};
     }),[['department','部门',organization.departments.map(row=>[row.id,departmentPath(row.id)])],
       ['role','角色',organization.roles.map(row=>[row.id,row.name])],['status','状态',Object.entries(accountStatus)]]);
   }else renderOrganizationRole();
@@ -5761,12 +5928,6 @@ const orgSelect=(label,id,entries,selected)=>`<label>${label}<select id="${id}" 
 const orgInput=(label,id,value,locked=false,required=true)=>`<label>${label}<input type="text" id="${id}" ${required?'required':''} maxlength="80" value="${esc(value)}" ${locked?'readonly':''}></label>`;
 const orgChecks=(entries,selected,kind)=>`<div class="org-checks">${entries.map(([id,label])=>
   `<label><input type="checkbox" data-org-check="${kind}" value="${esc(id)}" ${selected.includes(id)?'checked':''}> ${esc(label)}</label>`).join('')}</div>`;
-function refreshShopEditor(){
-  const holder=byId('orgShopChoices'),branch=byId('orgBranch').value,role=roleFor(byId('orgRole').value);
-  holder.hidden=role.scope!=='assigned';
-  holder.innerHTML='<legend>授权店铺</legend>'+orgChecks(allShops.filter(row=>branchFor(row.channel)===branch&&role.stores.includes(row.name))
-    .map(row=>[row.name,row.name]),organizationDraft.shops??[],'shop');
-}
 function openOrganizationEditor(kind,id=''){
   const dept=kind==='dept',user=kind==='user';
   const row=dept?departmentFor(id):user?organization.users.find(item=>item.name===id):roleFor(id);
@@ -5790,25 +5951,12 @@ function openOrganizationEditor(kind,id=''){
       orgSelect('所属部门','orgDepartment',organization.departments.map(item=>[item.id,departmentPath(item.id)]),row?.department??selectedDepartment)+
       orgSelect('业务线','orgBranch',[['amazon','亚马逊'],['multi','多平台']],row?.branch??'amazon')+
       orgSelect('角色','orgRole',organization.roles.map(item=>[item.id,item.name]),row?.role??'operator')+
-      orgSelect('账号状态','orgStatus',Object.entries(accountStatus),row?.status??'active')+
-      '<fieldset id="orgShopChoices"></fieldset>';
+      orgSelect('账号状态','orgStatus',Object.entries(accountStatus),row?.status??'active');
   }else{
-    const scopes=Object.entries(accessScopes).filter(([key])=>row?.audience==='owner'?key==='company':key!=='company');
     markup=orgInput('角色名称','orgName',row?.name??'')+
-      (row?'':orgSelect('看板类型','orgAudience',[['operator','运营'],['lead','运营负责人']],'operator'))+
-      orgSelect('店铺数据范围','orgScope',scopes,row?.scope??'assigned');
+      (row?'':orgSelect('看板类型','orgAudience',[['operator','运营'],['lead','运营负责人']],'operator'));
   }
   byId('organizationFields').innerHTML=markup;
-  if(user){
-    refreshShopEditor();
-    byId('orgRole').onchange=refreshShopEditor;
-    byId('orgBranch').onchange=refreshShopEditor;
-    byId('orgShopChoices').onchange=event=>{
-      const choice=event.target;
-      if(choice.checked)organizationDraft.shops=[...new Set([...organizationDraft.shops,choice.value])];
-      else organizationDraft.shops=organizationDraft.shops.filter(shop=>shop!==choice.value);
-    };
-  }
   byId('organizationDialog').showModal();
 }
 function openOrganizationAssignment(target){
@@ -5862,18 +6010,18 @@ function saveOrganizationEditor(event){
     if(organization.users.some(row=>row!==existing&&row.name===name))return error('该登录账号已存在。');
     const department=byId('orgDepartment').value,role=byId('orgRole').value,branch=byId('orgBranch').value,status=byId('orgStatus').value;
     if(!departmentFor(department)||!roleFor(role))return error('请选择有效的部门和角色。');
-    const shops=allShops.filter(row=>branchFor(row.channel)===branch&&organizationDraft.shops.includes(row.name)).map(row=>row.name);
+    const shops=allShops.filter(row=>(roleFor(role).audience==='owner'||branchFor(row.channel)===branch)&&organizationDraft.shops.includes(row.name)).map(row=>row.name);
     const [realName,phone,email]=['orgRealName','orgPhone','orgEmail'].map(field=>byId(field).value.trim());
     if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return error('请输入有效的邮箱地址。');
-    const row={name,realName,phone,email,department,role,branch,status,shops};
+    const row={name,realName,phone,email,department,role,branch,status,shops,dataScope:existing?.dataScope??defaultDataScope(roleFor(role).audience)};
     if(existing)Object.assign(existing,row);
     else organization.users.push(row);
     clearFormerSupervisor(row);
   }else{
     const existing=roleFor(id);
     if(organization.roles.some(row=>row!==existing&&row.name===name))return error('该角色名称已存在。');
-    const audience=existing?.audience??byId('orgAudience').value,scope=byId('orgScope').value;
-    const row={id:id||'role-'+Date.now(),name,audience,scope,menus:existing?.menus??['work'],stores:existing?.stores??[]};
+    const audience=existing?.audience??byId('orgAudience').value;
+    const row={id:id||'role-'+Date.now(),name,audience,menus:existing?.menus??['work']};
     if(existing)Object.assign(existing,row);
     else organization.roles.push(row);
     selectedOrganizationRole=row.id;
@@ -5882,6 +6030,7 @@ function saveOrganizationEditor(event){
   }
   saveOrganization();
   byId('organizationDialog').close();renderOrganization();
+  if(kind==='user'&&!id&&state.page==='users')openUserData(organization.users.find(user=>user.name===name));
 }
 byId('organizationForm').onsubmit=saveOrganizationEditor;
 byId('includeChildDepartments').onchange=()=>{
@@ -5904,7 +6053,6 @@ byId('organizationPage').onclick=event=>{
   const roleButton=event.target.closest('[data-organization-role]');
   if(roleButton){
     selectedOrganizationRole=roleButton.dataset.organizationRole;selectedRoleTab='users';
-    roleShopDraft=undefined;
     byId('organizationRoleMembersReset')?.click();renderOrganizationRole();return;
   }
   const tab=event.target.closest('[data-role-tab]');
@@ -5912,19 +6060,9 @@ byId('organizationPage').onclick=event=>{
   const button=event.target.closest('[data-org-action]');
   if(!button)return;
   const {orgAction,orgId}=button.dataset;
-  if(['select-all-role-shops','clear-role-shops','save-role-shops'].includes(orgAction)){
-    const role=roleFor(selectedOrganizationRole);
-    if(selectedRoleTab!=='data'||roleShopDraft?.id!==role.id)return;
-    const {selected}=roleShopDraft;
-    if(orgAction==='save-role-shops'){
-      role.stores=allShops.filter(shop=>selected.has(shop.name)).map(shop=>shop.name);
-      saveOrganization();
-      byId('roleShopStatus').textContent='已保存 · '+role.stores.length+' 家店铺';
-    }else{
-      selected.clear();
-      if(orgAction==='select-all-role-shops')for(const shop of allShops)selected.add(shop.name);
-      renderOrganizationRole();
-    }
+  if(orgAction==='edit-data'){
+    const user=organization.users.find(row=>row.name===orgId);
+    if(user)openUserData(user);
     return;
   }
   if(orgAction==='check-menus'||orgAction==='clear-menus'){
@@ -5944,7 +6082,7 @@ byId('organizationPage').onclick=event=>{
     if(!user)return;
     const shops=userShops(user);
     byId('organizationAccessTitle').textContent=user.name+' · 可访问店铺';
-    dashboardTable('organizationAccessTable','店铺名单',scopeDescriptions[roleFor(user.role).scope],['平台','店铺'],
+    dashboardTable('organizationAccessTable','店铺名单',scopeDescriptions[user.dataScope],['平台','店铺'],
       shops.map(shop=>({channel:shop.channel,search:shop.name,cells:[esc(shop.channel),esc(shop.name)]})),
       [['channel','平台',[...new Set(shops.map(shop=>shop.channel))]]]);
     byId('organizationAccessTableReset').click();
