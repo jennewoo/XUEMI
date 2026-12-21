@@ -134,6 +134,24 @@
 
 #collectionDialog .collection-plan-template { display: grid; gap: 4px; width: min(100%, 320px); margin: 12px 0; }
 
+#collectionDialog .collection-plan-question { display: grid; gap: 7px; margin: 18px 0 8px; }
+#collectionDialog .collection-plan-question textarea { width: 100%; min-height: 120px; box-sizing: border-box; resize: vertical; padding: 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; line-height: 1.6; color: inherit; background: white; }
+#collectionDialog .collection-preset-questions { gap: 8px; margin: 8px 0 16px; }
+
+#collectionDialog .collection-template-fields { display: grid; gap: 14px; }
+#collectionDialog .collection-template-fields label { display: grid; gap: 6px; }
+#collectionDialog .collection-template-fields input[type=file] { max-width: 100%; }
+
+#collectionMain .collection-prompt-preview { display: block; max-width: 270px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+#collectionDialog .collection-prompt-full { white-space: pre-wrap; line-height: 1.75; padding: 14px; border: 1px solid var(--line); border-radius: 7px; overflow-wrap: anywhere; }
+
+#collectionDialog .collection-prompt-tabs { display: flex; flex-wrap: wrap; gap: 4px 14px; border-bottom: 1px solid var(--line); }
+#collectionDialog .collection-prompt-tabs [role=tab] { padding: 9px 2px 8px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--sub); white-space: nowrap; }
+#collectionDialog .collection-prompt-tabs [role=tab][aria-selected=true] { color: var(--blue); border-bottom-color: var(--blue); font-weight: 650; }
+#collectionDialog .collection-prompt-tabs [role=tab][data-edited]::after { content: ''; display: inline-block; margin-left: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); vertical-align: middle; }
+#collectionDialog #plan-prompt-panel .collection-plan-question { margin: 10px 0 6px; }
+#collectionDialog .collection-prompt-scope { display: block; margin-bottom: 16px; color: var(--sub); }
+
 </style>
 <style>
 :root{color-scheme:light;--ink:#16263c;--sub:#66768a;--line:#e2e9f1;--blue:#2858cb;--bg:#f4f7fb;--green:#117453;--amber:#945105}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #3969e4;outline-offset:3px}[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1310px;margin:auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{display:grid;place-items:center;width:34px;height:34px;background:#1d3b72;color:white;border-radius:10px}.preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.muted,small{color:var(--sub)}button,select{border:1px solid #d7e1ee;background:white;color:var(--ink);border-radius:7px;padding:7px 11px}button:hover{border-color:#6f90d0}button[aria-pressed=true]{background:#eaf0ff;color:#244eb9;border-color:#c7d6f7}.primary{background:#2858cb;color:white;border-color:#2858cb}.subtle{background:transparent}.preview button,.preview select{font-size:12px}.preview label{font-size:12px;color:var(--sub)}main{max-width:1310px;margin:auto;padding:24px 26px 48px}nav{display:flex;gap:8px;margin-bottom:18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;background:#142c51;color:white;border-radius:14px;padding:23px 25px}.hero p,.hero small{color:#c0d2f4;margin:4px 0 0}.hero h1{margin:3px 0;font-size:28px}.eyebrow{color:#b0c8fa;font-size:12px;letter-spacing:.08em}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.panel,.metric{background:white;border:1px solid var(--line);border-radius:11px}.metric{padding:15px 17px}.metric b{display:block;font-size:25px;margin:4px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 17px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:4px 0 0}.filters{display:flex;gap:6px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#53647a;font-size:12px;white-space:nowrap}td strong{display:block}.nowrap{white-space:nowrap}.badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:5px;background:#eaf0ff;color:#244eb9;white-space:nowrap}.badge.warn{background:#fff0dc;color:var(--amber)}.badge.ok{background:#e7f5ee;color:var(--green)}.foot{padding:11px 16px;color:var(--sub);font-size:12px}.empty{padding:28px;text-align:center;color:var(--sub)}dialog{border:0;border-radius:13px;padding:0;color:var(--ink);box-shadow:0 14px 48px #142c5155;max-width:calc(100% - 24px);width:780px;max-height:90dvh}dialog::backdrop{background:#14243d73}.dialog-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:start;position:sticky;top:0;background:white}.dialog-head h2{margin:3px 0}.dialog-body{padding:17px 20px 22px}.dialog-body h3{margin:18px 0 8px}.box{background:#f5f8fe;border:1px solid var(--line);padding:13px;border-radius:8px;margin:10px 0}.box p{margin:6px 0}.pills{display:flex;gap:7px;flex-wrap:wrap}.pills button{font-size:12px}.result{border-left:3px solid #4e71cd;padding-left:12px;margin-top:13px}.bars{display:grid;gap:6px}.bar-row{display:grid;grid-template-columns:105px 1fr 75px;align-items:center;gap:8px;font-size:12px}.track{height:8px;background:#e4ecf7;border-radius:6px;overflow:hidden}.track i{display:block;height:100%;background:#597ed8}.track.negative i{background:#cd795a}.controls{display:flex;flex-wrap:wrap;gap:8px}.note{font-size:12px;color:var(--sub)}@media(max-width:650px){.top,main{padding-left:12px;padding-right:12px}.hero{padding:16px}.cards{gap:6px}.metric{padding:9px}.metric b{font-size:19px}th,td{padding:9px}.table-wrap table{min-width:530px}.dialogs{padding:12px}}
@@ -346,6 +364,13 @@ th,.ai-prompts button{background:#edf4ff;color:#304d76}.metric{border-top:2px so
 <a href="#collection-tasks" title="采集任务"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 3h6v4H9zm0 8 1 1 2-2m-3 6 1 1 2-2m2-4h2m-2 5h2"/></svg><span class="admin-menu-label">采集任务</span></a>
 <a href="#collection-data" title="数据列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9m6-9v9"/></svg><span class="admin-menu-label">数据列表</span></a>
 <a href="#collection-plans" title="企划案列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18 M7 13h10 M7 16h6"/></svg><span class="admin-menu-label">企划案列表</span></a>
+<a href="#collection-templates" title="企划案 PPT 模板配置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18 M7 13h10 M7 16h6"/></svg><span class="admin-menu-label">企划案 PPT 模板配置</span></a>
+</div></details>
+<details id="aiConfigNav" class="admin-nav-group" name="admin-section">
+<summary title="AI 配置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z"/></svg><span class="admin-menu-label">AI 配置</span></summary>
+<div class="admin-subnav">
+<div class="admin-subnav-heading">AI 配置</div>
+<a href="#ai-prompts" title="提示词配置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5zM8 9h8m-8 4h5"/></svg><span class="admin-menu-label">提示词配置</span></a>
 </div></details>
 <details id="organizationNav" class="admin-nav-group" name="admin-section">
 <summary title="组织与权限"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.6 7.5 7 10 4.4-2.5 7-5.7 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span class="admin-menu-label">组织与权限</span></summary>
@@ -1308,13 +1333,110 @@ copy of the Program in return for a fee.
   const taskPage = 'collection-tasks';
   const dataPage = 'collection-data';
   const planPage = 'collection-plans';
-  const planTemplates = {
-    standard: { name: '标准提案', cover: 'F2F6FD', accent: '2459CB', title: '18243A', body: '40536B' },
-    review: { name: '深色评审', cover: '19334C', accent: '7CD1BD', title: 'FFFFFF', body: 'D8E9F2' }
-  };
-  const templateFor = key => planTemplates[key] ?? planTemplates.standard;
+  const templatePage = 'collection-templates';
+  const promptPage = 'ai-prompts';
+  const planPromptModule = '产品企划案';
+  const commonDepartment = '全部部门';
   const department = '硬件产品部';
-  const demoPlan = { id: 'QH-0001', row: 'CJ-0001-P002', version: 0, at: '2026-12-04T02:30:00.000Z', creator: '陈晨' };
+  const presetQuestions = {
+    comprehensive: { name: '完整产品企划', text: `请以硬件产品经理的视角，基于所选数据及最新补充版本，形成一份可用于内部评审的完整产品企划案。请重点回答：
+1、市场分析：目标市场的规模、需求趋势、季节性、价格带和竞争格局如何，是否值得进入？
+2、竞品分析：主流竞品的价格、配置、销量、评价及卖点有哪些，哪些需求尚未得到充分满足？
+3、用户分析：核心用户是谁，主要使用场景、购买动机、痛点和决策因素是什么？
+4、新品定义：提出产品定位、目标人群、核心功能、关键规格、目标售价和差异化价值。
+5、机会点：梳理潜在突破口，按需求强度、竞争和实现难度排序，提出验证方案。
+6、利润分析：结合售价、成本、平台费用、物流和广告等数据，测算不同情景下的利润及盈亏平衡条件。
+最后给出研发或立项建议、关键风险、待补充数据及下一步行动。请用结论先行、图表与分点说明相结合的方式输出，并区分已知事实、假设和待验证结论。` },
+    review: { name: '立项决策评审', text: `假设你正在参加硬件新品立项评审，请站在产品负责人和投资决策者的角度，判断该方向是否值得投入。请回答：
+1、市场分析：市场需求是否真实、稳定且具备增长空间？入场时机如何？
+2、竞品分析与用户分析：现有产品为什么无法充分满足用户，是否有明确的差异化依据？
+3、新品定义与机会点：建议做什么产品、优先满足哪些需求、形成什么核心卖点？哪些方案需要取舍？
+4、利润分析：目标售价、成本结构、贡献利润和盈亏平衡是否支持商业可行性？
+5、从研发、供应链、交付与市场验证角度说明关键风险、资源投入和前置条件。
+请在结尾明确建议立项、继续验证或暂缓，并逐项给出判断依据和验证标准。数据不足时列出待补充项，不编造结论。` },
+    exploration: { name: '市场机会探索', text: `我们正在寻找下一款值得开发的硬件产品。请综合采集数据，回答我们应该优先关注什么市场、什么人群、什么产品方向：
+1、市场分析：识别需求变化、增长趋势、价格带、季节性和竞争集中度，说明样本覆盖范围。
+2、用户分析：结合关键词、评价和补充数据，识别潜在消费人群、使用场景与未满足需求。
+3、竞品分析：比较代表性竞品和替代方案，发现配置、体验、价格及品牌策略上的空白。
+4、机会点：提出多个值得验证的产品方向，按需求强度、差异化潜力、竞争和落地难度比较排序。
+5、新品定义：为优先方向给出初步定位、核心卖点、目标售价和验证计划。
+请输出机会清单、证据及风险，明确推荐优先探索的方向。对未知市场规模或用户比例列出验证方法。` },
+    challenge: { name: '竞品突破与产品差异化', text: `请以竞争策略顾问的视角，围绕如何做出更有竞争力的产品进行系统分析：
+1、市场分析：目标细分市场的主流价格区间、需求及竞争程度是什么？
+2、竞品分析：选择可比竞品，整理功能、规格、价格、销量、评分、卖点和不足，形成对比矩阵。
+3、用户分析：现有竞品的哪些体验或功能问题会影响购买及使用？哪些是普遍需求，哪些有待验证？
+4、机会点与新品定义：提出明确的差异化方案，包括目标人群、功能取舍、关键规格和价格策略。
+5、利润分析：判断差异化方案的增量成本、合理售价及商业价值，说明需要验证的成本和收益。
+请用竞品数据支撑判断，输出优先突破点和可执行的样机或市场验证方案。` },
+    userFirst: { name: '用户需求与新品方案', text: `请站在用户和产品设计团队的角度，从用户为什么购买、如何使用、为什么不满意出发，形成新品方案：
+1、用户分析：梳理目标人群、使用场景、购买动机、核心痛点及需求优先级。
+2、结合市场分析和竞品分析，验证这些需求是否具备市场代表性，识别现有解决方案的不足。
+3、新品定义：明确产品定位、必须具备和可选功能、关键规格、结构材质、使用体验、质量与安全要求。
+4、机会点：提出多个可选方案，比较用户价值、实现难度、目标价格与差异化程度。
+5、说明优先方案及取舍理由，给出样机验证指标、用户访谈重点和仍待确认的研发条件。
+请输出需求优先级表与产品方案，明确证据来源，避免把个别样本直接当作普遍需求。` },
+    commercial: { name: '商业可行性与收益测算', text: `请以商业经营负责人和财务评审者的视角，评估该产品的盈利能力和规模化经营可行性：
+1、市场分析：当前需求、销量或搜索趋势、主流价格区间是否能够支撑预期销售？
+2、竞品分析：竞品定价、成本相关信息、渠道竞争和产品定位对我方定价有什么影响？
+3、新品定义：结合机会点与用户需求，明确建议的产品配置、目标售价和成本目标。
+4、利润分析：建立单件成本收益模型，区分毛利、贡献利润与净利润，纳入可用的采购、物流、税费、平台、广告及售后成本。
+5、分别列出基准、乐观和保守情景，测算利润率、盈亏平衡条件，并讨论售价、成本、销量变化的敏感性。
+6、给出商业可行性结论、主要经营风险、成本控制重点及待核实数据。
+请说明计算口径、币种和假设。所有测算以可核实的数据为依据，缺失数据单独列出。` }
+  };
+  const defaultPromptRecords = Object.fromEntries(Object.entries(presetQuestions).map(([key, item]) => [key, {
+    ...item, department, module: planPromptModule, enabled: true, updated: '2026-12-04T02:00:00.000Z'
+  }]));
+  const promptStorageKey = 'xuemi.ai-prompts.v1';
+  function loadPromptRecords() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(promptStorageKey) || 'null');
+      if (saved && typeof saved === 'object' && !Array.isArray(saved) && Object.values(saved).every(item =>
+        item && ['name', 'department', 'module', 'text', 'updated'].every(field => typeof item[field] === 'string') && typeof item.enabled === 'boolean')) return saved;
+    } catch {}
+    return defaultPromptRecords;
+  }
+  const promptRecords = loadPromptRecords();
+  function savePromptRecords() {
+    try { localStorage.setItem(promptStorageKey, JSON.stringify(promptRecords)); }
+    catch { return false; }
+    return true;
+  }
+  let departmentNames = [department];
+  const availablePrompts = (name, module) => Object.entries(promptRecords).filter(([, item]) =>
+    item.enabled && item.module === module && (item.department === name || item.department === commonDepartment));
+  const samplePlanStyle = { name: '标准提案', cover: 'F2F6FD', accent: '2459CB', title: '18243A', body: '40536B' };
+  const sampleTemplateDefinitions = {
+    standard: { ...samplePlanStyle, outline: ['市场分析', '竞品分析', '用户分析', '新品定义', '机会点', '利润分析'] },
+    research: { name: '市场调研分析', cover: 'F0F7F5', accent: '087E77', title: '153E42', body: '355D60', outline: ['市场分析', '竞品分析', '用户分析', '机会点'] },
+    review: { name: '新品立项评审', cover: '19334C', accent: '7CD1BD', title: 'FFFFFF', body: 'D8E9F2', outline: ['新品定义', '机会点', '利润分析', '立项评审建议'] }
+  };
+  const planTemplates = Object.fromEntries(Object.entries(sampleTemplateDefinitions).map(([key, sample]) => [key, {
+    name: sample.name, fileName: sample.name + '.pptx', sample, enabled: true, at: '2026-12-04T02:00:00.000Z'
+  }]));
+  async function templateFile(item) {
+    if (item.file) return item.file;
+    const sample = item.sample;
+    const presentation = new window.PptxGenJS();
+    presentation.layout = 'LAYOUT_WIDE';
+    presentation.title = sample.name;
+    const font = { fontFace: 'Microsoft YaHei', margin: 0 };
+    const cover = presentation.addSlide();
+    cover.background = { color: sample.cover };
+    cover.addText(sample.name, { ...font, x: .85, y: 1.75, w: 11.5, h: 1.2, fontSize: 40, bold: true, color: sample.title });
+    cover.addText('产品企划案 · 示例模板', { ...font, x: .85, y: 3.25, w: 11.5, h: .6, fontSize: 24, color: sample.accent });
+    cover.addText('产品 / 关键词    |    来源任务    |    企划日期', { ...font, x: .85, y: 6.25, w: 11.5, h: .4, fontSize: 16, color: sample.body });
+    for (const title of sample.outline) {
+      const slide = presentation.addSlide();
+      slide.addText(title, { ...font, x: .85, y: .65, w: 11.5, h: .65, fontSize: 32, bold: true, color: sample.accent });
+      slide.addText('核心发现 / 数据依据 / 分析结论', { ...font, x: .85, y: 1.7, w: 11.5, h: .5, fontSize: 20, color: '40536B' });
+      slide.addText('待填写分析内容及图表', { ...font, x: .85, y: 3.15, w: 11.5, h: .5, fontSize: 22, color: '73839A', align: 'center' });
+    }
+    return finalizePresentation(presentation);
+  }
+  const templateOf = plan => plan.templateSnapshot ?? samplePlanStyle;
+  const enabledTemplates = () => Object.entries(planTemplates).filter(([, item]) => item.enabled !== false);
+  const demoPlan = { id: 'QH-0001', row: 'CJ-0001-P002', version: 0, at: '2026-12-04T02:30:00.000Z', creator: '陈晨', templateSnapshot: { ...samplePlanStyle } };
   const sites = { US: '美国站', UK: '英国站' };
   const kinds = { product: '选产品', keyword: '关键词选品' };
   const platforms = { amazon: '亚马逊' };
@@ -1588,6 +1710,7 @@ copy of the Program in return for a fee.
   }
 
   const nav = document.querySelector('#collectionNav');
+  const aiNav = document.querySelector('#aiConfigNav');
   const existingMain = document.querySelector('.admin-shell main');
   const dashboardPreview = document.querySelector('header .preview');
   const main = document.createElement('main');
@@ -1659,6 +1782,8 @@ copy of the Program in return for a fee.
   }
   function renderShell() {
     if (route === planPage) { renderPlanShell(); return; }
+    if (route === templatePage) { renderTemplateShell(); return; }
+    if (route === promptPage) { renderPromptShell(); return; }
     const isTasks = route === taskPage;
     const activeTask = scopedTask(requestedTask);
     const productData = !isTasks && dataKind === 'product';
@@ -1728,15 +1853,138 @@ copy of the Program in return for a fee.
   function planListRow({ plan, row, task }) {
     return `<tr><td>${escape(plan.id)}</td><td>${escape(row.name)}</td>
       <td><a class="drill-link" href="${dataLink(task.id)}">${escape(task.name)}</a></td>
-      <td>V${plan.version}</td><td>${templateFor(plan.template).name}</td>
-      <td>${plan.dimensions.map(key => sections[key].label).join('、')}</td>
+      <td>V${plan.version}</td><td>${escape(templateOf(plan).name)}</td>
+      <td>${plan.dimensions.map(key => sections[key].label).join('、') || '自定义提问'}</td>
       <td>${escape(plan.creator)}</td><td>${displayTime(plan.at)}</td>
       <td><button type="button" data-action="download-plan" data-id="${escape(plan.id)}" aria-haspopup="dialog">下载 PPTX</button></td></tr>`;
+  }
+  function renderTemplateShell() {
+    main.innerHTML = `<div class="page-head collection-head"><h1>企划案 PPT 模板配置</h1><button class="primary" data-action="new-template">＋ 新建模板</button></div>
+      <section class="panel" aria-label="企划案 PPT 模板配置">
+        <div class="collection-toolbar"><input type="search" data-filter="query" aria-label="搜索模板" placeholder="模板名称 / 文件名">
+          ${filter('status', { enabled: '已启用', disabled: '已停用' }, '全部状态')}<button data-action="reset">重置</button></div>
+        <div class="table-wrap"><table><thead><tr><th>模板名称</th><th>模板文件</th><th>上传时间</th><th>状态</th><th>操作</th></tr></thead><tbody id="collectionRows"></tbody></table></div>
+        <div id="collectionPager" class="foot collection-pager"></div>
+      </section><p id="collectionStatus" role="status"></p>`;
+  }
+  function templateListRow({ key, item }) {
+    const enabled = item.enabled !== false;
+    return `<tr><td>${escape(item.name)}</td><td>${escape(item.fileName)}</td>
+      <td>${displayTime(item.at)}</td><td>${badge(enabled ? '已启用' : '已停用', enabled ? 'ok' : '')}</td>
+      <td><button data-action="edit-template" data-id="${key}">编辑</button> <button data-action="download-template" data-id="${key}">下载</button> <button data-action="toggle-template" data-id="${key}">${enabled ? '停用' : '启用'}</button></td></tr>`;
+  }
+  function editTemplate(key) {
+    const item = key ? planTemplates[key] : null;
+    modal(key ? '编辑模板' : '新建模板', `<form id="templateForm">
+      <div class="collection-template-fields"><label>模板名称<input name="name" maxlength="40" required value="${item ? escape(item.name) : ''}"></label>
+      <label>PPT 模板文件<input name="file" type="file" accept=".pptx" ${item ? '' : 'required'}></label>
+      ${item ? `<small>当前文件：${escape(item.fileName)}</small>` : ''}</div>
+      <output class="collection-error" role="alert"></output><div class="collection-dialog-actions"><button class="primary">保存</button></div></form>`);
+    const form = inside('#templateForm');
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const output = form.querySelector('output');
+      const button = form.querySelector('button.primary');
+      output.textContent = '';
+      button.disabled = true;
+      try {
+        const data = new FormData(form);
+        const name = data.get('name').trim();
+        if (!name || Object.entries(planTemplates).some(([id, value]) => id !== key && value.name.toLowerCase() === name.toLowerCase())) throw Error('请输入唯一的模板名称。');
+        const uploaded = form.elements.file.files[0];
+        if ((!uploaded && !item) || (uploaded && !/\.pptx$/i.test(uploaded.name))) throw Error('请上传 PPTX 模板文件。');
+        if (uploaded) {
+          try {
+            const archive = await window.JSZip.loadAsync(uploaded);
+            if (!archive.file('ppt/presentation.xml') || !archive.file('[Content_Types].xml')) throw Error();
+          } catch { throw Error('无法读取 PPTX 文件，请检查文件格式。'); }
+        }
+        if (!dialog.open || !form.isConnected) return;
+        const id = key || 'template-' + Object.keys(planTemplates).length;
+        planTemplates[id] = uploaded
+          ? { name, file: uploaded, fileName: uploaded.name, at: timestamp(), enabled: item?.enabled !== false }
+          : { ...item, name };
+        dialog.close();
+        renderRows();
+        notify('模板已保存。');
+      } catch (error) {
+        output.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    };
+  }
+  function renderPromptShell() {
+    const modules = [...new Set([planPromptModule, '通用 AI 提问', ...Object.values(promptRecords).map(item => item.module)])];
+    const departments = [commonDepartment, ...departmentNames];
+    main.innerHTML = `<div class="page-head collection-head"><h1>提示词配置</h1><button class="primary" data-action="new-prompt">＋ 新建提示词</button></div>
+      <section class="panel" aria-label="提示词配置">
+        <div class="collection-toolbar"><input type="search" data-filter="query" aria-label="搜索提示词" placeholder="提示词名称 / 内容">
+          ${filter('department', keyedLabels(departments), '全部适用范围')}
+          ${filter('module', keyedLabels(modules), '全部功能模块')}
+          ${filter('status', { enabled: '已启用', disabled: '已停用' }, '全部状态')}
+          <button data-action="reset">重置</button></div>
+        <div class="table-wrap"><table><thead><tr><th>提示词名称</th><th>适用部门</th><th>功能模块</th><th>提示词内容</th><th>状态</th><th>更新时间</th><th>操作</th></tr></thead><tbody id="collectionRows"></tbody></table></div>
+        <div id="collectionPager" class="foot collection-pager"></div>
+      </section><p id="collectionStatus" role="status"></p>`;
+  }
+  function promptListRow({ key, item }) {
+    return `<tr><td>${escape(item.name)}</td><td>${escape(item.department)}</td><td>${escape(item.module)}</td>
+      <td><button class="collection-dialog-link collection-prompt-preview" data-action="view-prompt" data-id="${key}" title="查看完整提示词">${escape(item.text.split('\n')[0])}</button></td>
+      <td>${badge(item.enabled ? '已启用' : '已停用', item.enabled ? 'ok' : '')}</td>
+      <td>${displayTime(item.updated)}</td>
+      <td><button data-action="edit-prompt" data-id="${key}">编辑</button> <button data-action="toggle-prompt" data-id="${key}">${item.enabled ? '停用' : '启用'}</button></td></tr>`;
+  }
+  function viewPrompt(key) {
+    const item = promptRecords[key];
+    if (!item) return;
+    modal(escape(item.name), `<p>${escape(item.department)} · ${escape(item.module)}</p><div class="collection-prompt-full">${escape(item.text)}</div>`);
+  }
+  function editPrompt(key) {
+    const item = key ? promptRecords[key] : null;
+    const departments = [commonDepartment, ...departmentNames];
+    const modules = [...new Set([planPromptModule, '通用 AI 提问', ...Object.values(promptRecords).map(record => record.module)])];
+    modal(key ? '编辑提示词' : '新建提示词', `<form id="promptForm">
+      <div class="collection-fields">
+        <label>提示词名称<input name="name" required maxlength="40" value="${escape(item?.name || '')}"></label>
+        <label>适用部门<select name="department" required>${options(keyedLabels(departments), '请选择适用部门')}</select></label>
+        <label>功能模块<input name="module" list="promptModuleOptions" required maxlength="40" value="${escape(item?.module || '')}" placeholder="选择或输入功能模块"><datalist id="promptModuleOptions">${modules.map(name => `<option value="${escape(name)}"></option>`).join('')}</datalist></label>
+        <label>状态<select name="enabled"><option value="true">已启用</option><option value="false">已停用</option></select></label>
+      </div>
+      <label class="collection-plan-question">提示词内容<textarea name="text" required rows="12" maxlength="5000" placeholder="输入分析目标、分点提问及输出要求">${escape(item?.text || '')}</textarea></label>
+      <output class="collection-error" role="alert"></output><div class="collection-dialog-actions"><button class="primary">保存</button></div></form>`);
+    const form = inside('#promptForm');
+    form.elements.department.value = item?.department || department;
+    form.elements.enabled.value = String(item?.enabled !== false);
+    validateForm(form, data => {
+      const name = data.get('name').trim();
+      const module = data.get('module').trim();
+      const scope = data.get('department');
+      const text = data.get('text').trim();
+      if (!name || !module || !departments.includes(scope) || !text) throw Error('请完整填写提示词信息。');
+      if (Object.entries(promptRecords).some(([id, value]) => id !== key && value.name === name && value.department === scope && value.module === module)) throw Error('同一部门及功能模块下的提示词名称不能重复。');
+      promptRecords[key || 'prompt-' + Object.keys(promptRecords).length] = { name, module, department: scope, text, enabled: data.get('enabled') === 'true', updated: timestamp() };
+      const saved = savePromptRecords();
+      dialog.close();
+      renderPromptShellWithFilters();
+      notify(saved ? '提示词已保存。' : '提示词已更新，本次浏览器无法保存配置。', !saved);
+    });
+  }
+  function renderPromptShellWithFilters() {
+    const filters = Object.fromEntries([...main.querySelectorAll('[data-filter]')].map(control => [control.dataset.filter, control.value]));
+    renderPromptShell();
+    main.querySelectorAll('[data-filter]').forEach(control => { control.value = filters[control.dataset.filter] || ''; });
+    renderRows();
   }
   function filtered() {
     const params = Object.fromEntries([...main.querySelectorAll('[data-filter]')].map(control => [control.dataset.filter, control.value]));
     const query = params.query.trim().toLowerCase();
     const contains = values => values.some(value => (value ?? '').toLowerCase().includes(query));
+    if (route === promptPage) return Object.entries(promptRecords).map(([key,item]) => ({key,item})).filter(({item}) =>
+      contains([item.name, item.text]) && (!params.department || item.department === params.department) &&
+      (!params.module || item.module === params.module) && (!params.status || params.status === (item.enabled ? 'enabled' : 'disabled')));
+    if (route === templatePage) return Object.entries(planTemplates).map(([key,item]) => ({key,item})).filter(({item}) =>
+      contains([item.name, item.fileName]) && (!params.status || params.status === (item.enabled === false ? 'disabled' : 'enabled')));
     if (route === planPage) {
       return planRecords().filter(({ plan, row, task }) =>
         contains([plan.id, row.name, row.asin, task.name, task.id]) &&
@@ -1912,7 +2160,7 @@ copy of the Program in return for a fee.
     const empty = (!isTasks && {
       empty: '此采集任务未返回数据', queued: '此采集任务等待执行', failed: '此采集任务失败，请返回采集任务重试'
     }[task?.status]) || '没有符合条件的记录';
-    find('#collectionRows').innerHTML = displayedRows.map(isTasks ? taskRow : route === planPage ? planListRow : dataRow).join('') ||
+    find('#collectionRows').innerHTML = displayedRows.map(isTasks ? taskRow : route === planPage ? planListRow : route === templatePage ? templateListRow : route === promptPage ? promptListRow : dataRow).join('') ||
       `<tr><td class="empty" colspan="${find('thead tr').cells.length}">${empty}</td></tr>`;
     find('#collectionPager').innerHTML = `<small>共 ${rows.length} 条${rows.length ? ` · 显示 ${start + 1}–${start + displayedRows.length} 条` : ''}</small>
       <select data-page-size aria-label="每页条数">${[10, 20, 50].map(size => `<option value="${size}" ${size === pager.size ? 'selected' : ''}>${size} 条 / 页</option>`).join('')}</select>
@@ -2441,8 +2689,8 @@ copy of the Program in return for a fee.
     return plans.length ? `<div class="table-wrap collection-table collection-plan-history"><table>
       <thead><tr><th>企划编号</th><th>生成人</th><th>生成时间</th><th>数据版本</th><th>PPT 模板</th><th>企划章节</th><th>操作</th></tr></thead>
       <tbody>${plans.map(plan => `<tr><td>${escape(plan.id)}</td>
-        <td>${escape(plan.creator)}</td><td>${displayTime(plan.at)}</td><td>V${plan.version}</td><td>${templateFor(plan.template).name}</td>
-        <td>${plan.dimensions.map(key => sections[key].label).join('、')}</td>
+        <td>${escape(plan.creator)}</td><td>${displayTime(plan.at)}</td><td>V${plan.version}</td><td>${escape(templateOf(plan).name)}</td>
+        <td>${plan.dimensions.map(key => sections[key].label).join('、') || '自定义提问'}</td>
         <td><button type="button" data-download-plan="${escape(plan.id)}" aria-label="下载 ${escape(plan.id)}" aria-haspopup="dialog">下载</button></td></tr>`).join('')}</tbody></table></div>`
       : '<p class="muted">暂无企划记录</p>';
   }
@@ -2463,10 +2711,10 @@ copy of the Program in return for a fee.
     presentation.author = plan.creator;
     presentation.title = `${row.name} · 产品企划案`;
     presentation.lang = 'zh-CN';
-    presentation.subject = templateFor(plan.template).name;
+    presentation.subject = templateOf(plan).name;
     const font = { fontFace: 'Microsoft YaHei', lang: 'zh-CN', margin: 0 };
     const cover = presentation.addSlide();
-    const template = templateFor(plan.template);
+    const template = { ...samplePlanStyle, ...templateOf(plan).sample, ...templateOf(plan) };
     cover.background = { color: template.cover };
     cover.addText('产品企划案', { ...font, x: .85, y: 1.12, w: 11.6, h: .5, fontSize: 25, color: template.accent, bold: true });
     cover.addText(row.name, { ...font, x: .85, y: 1.82, w: 11.6, h: 1.55, fontSize: 44, bold: true, color: template.title, valign: 'top', fit: 'shrink' });
@@ -2477,17 +2725,31 @@ copy of the Program in return for a fee.
     ].join('\n'), { ...font, x: .86, y: 4.48, w: 11.5, h: 1.35, fontSize: 17, color: template.body, valign: 'top', fit: 'shrink' });
     cover.addText('示例草案', { ...font, x: .86, y: 6.48, w: 11.5, h: .35, fontSize: 13, color: template.body });
     const currency = currencies[task.site];
+    if (plan.question) {
+      const paragraphs = plan.question.split(/\n+/).filter(Boolean);
+      const pages = paragraphs.flatMap(text => text.match(/[\s\S]{1,320}/g) || []);
+      pages.forEach((text, index) => {
+        const slide = presentation.addSlide();
+        slide.addText(pages.length > 1 ? `分析提问（${index + 1}/${pages.length}）` : '分析提问', { ...font, x:.85,y:.78,w:11.65,h:.65,fontSize:32,bold:true,color:'18243A' });
+        slide.addText(text, { ...font, x:.85,y:1.75,w:11.5,h:4.9,fontSize:20,fit:'shrink',valign:'top' });
+        if (!plan.dimensions.length && index === pages.length - 1) slide.addText('自定义提问待智能体处理。', { ...font,x:.85,y:6.8,w:11.5,h:.3,fontSize:14 });
+      });
+    }
     for (const key of plan.dimensions) {
       const section = chaptersFor(task)[key];
       const slide = presentation.addSlide();
       slide.addText(section.label, { ...font, x: .85, y: .78, w: 11.65, h: .65, fontSize: 34, bold: true, color: '18243A' });
-      const text = section.describe(plan.snapshot, currency).replace(/\s+/g, ' ').trim();
+      const missing = section.needs.filter(field => !present(plan.snapshot[field]));
+      const text = missing.length ? '待补充数据：' + missing.map(field => labelsFor(task)[field]).join('、') + '。待补充后进一步分析。' : section.describe(plan.snapshot, currency).replace(/\s+/g, ' ').trim();
       slide.addText(text, {
         ...font, x: .85, y: 1.75, w: 11.5, h: 4.7, fontSize: text.length > 300 ? 19 : 25,
         color: '263B54', breakLine: false, valign: 'top', fit: 'shrink'
       });
       slide.addText(`${plan.id} · 数据 V${plan.version}`, { ...font, x: .85, y: 6.87, w: 11.65, h: .3, fontSize: 12, color: '536680' });
     }
+    return finalizePresentation(presentation);
+  }
+  async function finalizePresentation(presentation) {
     const draft = await presentation.write({ outputType: 'arraybuffer' });
     const archive = await window.JSZip.loadAsync(draft);
     const manifest = '[Content_Types].xml';
@@ -2533,50 +2795,70 @@ copy of the Program in return for a fee.
     if (!currentCreator) throw Error('请使用有效账号生成企划。');
     const task = scopedTask(rows[0].task);
     const chapters = chaptersFor(task);
-    const labels = labelsFor(task);
+    const prompts = [...availablePrompts(task.department, planPromptModule).map(([key, item]) => ({ key, ...item })),
+      { key: 'custom-question', name: '自定义提问', text: '' }];
+    let activePrompt = prompts[0];
+    const drafts = new Map(prompts.map(item => [item.key, item.text]));
     const expected = new Map(rows.map(row => [row.id, currentVersion(row)]));
-    const missingFields = (row, keys) => {
-      const values = valuesFor(row);
-      return [...new Set(keys.flatMap(key => chapters[key].needs))].filter(key => !present(values[key]));
-    };
     modal('生成产品企划案', `<form id="collectionPlanForm">
-      <div class="box"><p>本次勾选 ${rows.length} 条${recordLabel(task)}记录。每条生成一份草案，并锁定确认时显示的数据版本。可再次选择其他章节生成。</p></div>
       <label class="collection-plan-template">PPT 模板
-        <select name="template" aria-label="PPT 模板" required>${options(Object.fromEntries(Object.entries(planTemplates).map(([key, item]) => [key, item.name + '（PPTX）'])), '请选择 PPT 模板')}</select>
+        <select name="template" aria-label="PPT 模板" required>${options(Object.fromEntries(enabledTemplates().map(([key,item]) => [key,item.name])), '请选择 PPT 模板')}</select>
       </label>
-      <div class="collection-plan-layout">
-        <fieldset class="collection-plan-chapters"><legend>企划章节</legend>${Object.entries(chapters).map(([key, section]) =>
-          `<label><input type="checkbox" name="dimension" value="${key}" aria-label="${section.label}"><span><b>${section.label}</b>
-            <small>所需字段：${section.needs.map(field => labels[field]).join('、')}</small></span></label>`).join('')}</fieldset>
-        <div class="collection-plan-preview"><div class="table-wrap"><table><colgroup><col><col><col></colgroup>
-          <thead><tr><th>${recordLabel(task)} / 来源任务</th><th>引用版本</th><th>字段校验</th></tr></thead>
-          <tbody data-plan-preview></tbody></table></div></div>
+      ${enabledTemplates().length ? '' : '<p>请先在企划案 PPT 模板配置中上传并启用模板。</p>'}
+      <h3>确认来源任务</h3><div class="table-wrap collection-table"><table><thead><tr><th>${recordLabel(task)}</th><th>来源任务</th><th>引用版本</th></tr></thead><tbody>
+      ${rows.map(row => `<tr><td>${escape(row.name)}</td><td>${escape(scopedTask(row.task).name)}<small> · ${escape(row.task)}</small></td><td>V${expected.get(row.id)}</td></tr>`).join('')}</tbody></table></div>
+      <h3>提问</h3>
+      <div class="collection-prompt-tabs" role="tablist" aria-label="提问方向">
+        ${prompts.map((item, index) => `<button type="button" role="tab" id="plan-prompt-tab-${index}" data-preset-question="${escape(item.key)}" aria-selected="${index === 0}" aria-controls="plan-prompt-panel" tabindex="${index === 0 ? 0 : -1}">${escape(item.name)}</button>`).join('')}
+      </div>
+      <div id="plan-prompt-panel" role="tabpanel" aria-labelledby="plan-prompt-tab-0">
+        <label class="collection-plan-question"><textarea name="question" aria-label="提问内容" rows="9" required maxlength="5000" placeholder="请输入希望智能体分析的内容">${escape(activePrompt.text)}</textarea></label>
+        <small class="collection-prompt-scope">仅使用当前页签的提问生成企划案，各页签的修改在切换时会保留。</small>
       </div>
       <output class="collection-error" role="alert"></output>
       <div class="collection-dialog-actions"><button class="primary" data-generate disabled>确认生成</button></div></form>`);
     const form = inside('#collectionPlanForm');
-    const validate = () => {
-      const keys = new FormData(form).getAll('dimension');
-      inside('[data-plan-preview]').innerHTML = rows.map(row => {
-        const missing = missingFields(row, keys);
-        const version = expected.get(row.id);
-        return `<tr><td>${escape(row.name)}<br><small>${row.asin || row.id} · ${row.task}</small></td>
-          <td>${version ? `补充 V${version}` : '原始 V0'}</td><td>${!keys.length ? '请选择章节' :
-          missing.length ? `<span class="collection-error">缺少 ${missing.map(key => labels[key]).join('、')}</span>` : badge('字段齐全', 'ok')}</td></tr>`;
-      }).join('');
-      inside('output').textContent = keys.length && rows.some(row => missingFields(row, keys).length)
-        ? '请补齐标出的字段，或调整所选企划章节。' : '';
-      inside('[data-generate]').disabled = !form.elements.template.value || !keys.length || rows.some(row => missingFields(row, keys).length);
+    const input = form.elements.question;
+    const tabs = [...form.querySelectorAll('[data-preset-question]')];
+    const validate = () => { inside('[data-generate]').disabled = !form.elements.template.value || !input.value.trim(); };
+    const remember = () => {
+      drafts.set(activePrompt.key, input.value);
+      const tab = tabs.find(button => button.dataset.presetQuestion === activePrompt.key);
+      tab.toggleAttribute('data-edited', input.value !== activePrompt.text);
     };
+    const switchPrompt = button => {
+      remember();
+      activePrompt = prompts.find(item => item.key === button.dataset.presetQuestion);
+      input.value = drafts.get(activePrompt.key);
+      tabs.forEach(tab => {
+        tab.setAttribute('aria-selected', String(tab === button));
+        tab.tabIndex = tab === button ? 0 : -1;
+      });
+      inside('#plan-prompt-panel').setAttribute('aria-labelledby', button.id);
+      inside('output').textContent = '';
+      validate();
+    };
+    input.oninput = () => { remember(); validate(); };
     form.onchange = validate;
+    tabs.forEach((button, index) => {
+      button.onclick = () => switchPrompt(button);
+      button.onkeydown = event => {
+        const destination = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        tabs[destination].focus();
+        switchPrompt(tabs[destination]);
+      };
+    });
     validate();
     validateForm(form, data => {
       const creator = currentCreator;
       if (!creator) throw Error('请使用有效账号生成企划。');
       const template = data.get('template');
-      if (!Object.hasOwn(planTemplates, template)) throw Error('请选择 PPT 模板。');
-      const dimensions = data.getAll('dimension');
-      if (!dimensions.length) throw Error('请至少选择一个企划章节。');
+      if (!enabledTemplates().some(([id]) => id === template)) throw Error('请选择已启用的 PPT 模板。');
+      const question = data.get('question').trim();
+      if (!question) throw Error('请输入提问。');
+      const dimensions = Object.keys(chapters).filter(key => question.includes(chapters[key].label));
       const next = load();
       const taskIds = new Set(next.tasks.filter(task => task.department === department).map(task => task.id));
       const fresh = next.rows.filter(row => expected.has(row.id) && taskIds.has(row.task));
@@ -2585,13 +2867,12 @@ copy of the Program in return for a fee.
         renderRows();
         throw Error('有记录的数据版本已更新。关闭后重新打开生成确认，核对最新版本。');
       }
-      if (fresh.some(row => missingFields(row, dimensions).length)) throw Error('存在缺失字段，请调整后重新提交。');
       const at = timestamp();
       const previousCount = next.plans.length + (next.archivedPrototypePlans?.length ?? 0);
       for (const [index, row] of fresh.entries()) {
         next.plans.push({
           id: 'QH-' + String(previousCount + index + 1).padStart(4, '0'), row: row.id,
-          version: currentVersion(row), at, creator, template, dimensions, snapshot: valuesFor(row)
+          version: currentVersion(row), at, creator, template, templateSnapshot: {...planTemplates[template]}, question, dimensions, snapshot: valuesFor(row)
         });
       }
       commit(next);
@@ -2691,6 +2972,30 @@ copy of the Program in return for a fee.
           break;
         }
         case 'plan': showPlan(selectedRows()); break;
+        case 'new-prompt': editPrompt(); break;
+        case 'edit-prompt': editPrompt(button.dataset.id); break;
+        case 'view-prompt': viewPrompt(button.dataset.id); break;
+        case 'toggle-prompt': {
+          const item = promptRecords[button.dataset.id];
+          if (!item) break;
+          item.enabled = !item.enabled;
+          item.updated = timestamp();
+          const saved = savePromptRecords();
+          renderRows(); notify(saved ? (item.enabled ? '提示词已启用。' : '提示词已停用。') : '状态已更新，本次浏览器无法保存配置。', !saved); break;
+        }
+        case 'new-template': editTemplate(); break;
+        case 'edit-template': editTemplate(button.dataset.id); break;
+        case 'download-template': {
+          const item = planTemplates[button.dataset.id];
+          if (item) downloadFile(await templateFile(item), item.fileName, 'pptx', 'PPT模板');
+          break;
+        }
+        case 'toggle-template': {
+          const item = planTemplates[button.dataset.id];
+          if (!item) break;
+          item.enabled = item.enabled === false;
+          renderRows(); notify(item.enabled ? '模板已启用。' : '模板已停用。'); break;
+        }
         case 'download-plan': {
           const record = planRecords().find(({ plan }) => plan.id === button.dataset.id);
           if (record) confirmPlanDownload(record.row, record.plan);
@@ -2703,12 +3008,14 @@ copy of the Program in return for a fee.
   });
 
   function hasPage(path) {
-    return path === taskPage || path === dataPage || path === planPage;
+    return path === taskPage || path === dataPage || path === planPage || path === templatePage || path === promptPage;
   }
-  function renderRoute(page, memberView, creator) {
+  function renderRoute(page, memberView, creator, organizations = []) {
+    departmentNames = [...new Set([department, ...organizations, ...Object.values(promptRecords).map(item => item.department).filter(name => name !== commonDepartment)])];
     currentCreator = creator?.trim() ?? '';
     const active = hasPage(page) && !memberView;
     nav.hidden = memberView;
+    aiNav.hidden = memberView;
     main.hidden = !active;
     existingMain.hidden = active;
     dashboardPreview.hidden = active;
@@ -2717,14 +3024,14 @@ copy of the Program in return for a fee.
       if (fileDownloadDialog.open) fileDownloadDialog.close();
       if (categoryDialog.open) categoryDialog.close();
       if (dialog.open) dialog.close();
-      nav.querySelectorAll('a').forEach(link => link.removeAttribute('aria-current'));
+      [nav, aiNav].forEach(group => group.querySelectorAll('a').forEach(link => link.removeAttribute('aria-current')));
       return false;
     }
-    nav.querySelectorAll('a').forEach(link => {
+    [nav, aiNav].flatMap(group => [...group.querySelectorAll('a')]).forEach(link => {
       if (link.hash === '#' + page) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    document.querySelectorAll('.admin-nav-group:not(#collectionNav) a[aria-current=page]')
+    document.querySelectorAll('.admin-nav-group:not(#collectionNav):not(#aiConfigNav) a[aria-current=page]')
       .forEach(link => link.setAttribute('aria-current', 'false'));
     if (route !== page || routeKey !== location.hash) {
       if (fileDownloadDialog.open) fileDownloadDialog.close();
@@ -3893,7 +4200,7 @@ function syncAdminNavigation(){
   });
 }
 function render(){
-  if(window.dataCollection?.renderRoute(state.page, Boolean(memberDashboard), activeManagedAccount()?.name)){
+  if(window.dataCollection?.renderRoute(state.page, Boolean(memberDashboard), activeManagedAccount()?.name, organization.departments.filter(item=>item.parent).map(item=>item.name))){
     syncAdminNavigation();
     return;
   }
