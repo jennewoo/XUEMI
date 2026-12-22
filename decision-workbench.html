@@ -152,6 +152,20 @@
 #collectionDialog #plan-prompt-panel .collection-plan-question { margin: 10px 0 6px; }
 #collectionDialog .collection-prompt-scope { display: block; margin-bottom: 16px; color: var(--sub); }
 
+#collectionDialog .collection-plan-attachments { border: 1px solid var(--line); border-radius: 7px; padding: 12px; display: grid; gap: 8px; }
+#collectionDialog .collection-plan-attachments label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#collectionDialog .collection-attachment-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+#collectionDialog .collection-attachment-row span { flex: 1; overflow-wrap: anywhere; min-width: 0; }
+
+#collectionFileDownloadDialog:has(.collection-plan-basis) { width: min(860px, calc(100vw - 32px)); }
+.collection-plan-basis h3 { margin: 18px 0 8px; }
+.collection-basis-question { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #f8fafc; }
+.collection-plan-basis .collection-table { max-height: 320px; overflow: auto; }
+.collection-basis-attachment { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.collection-basis-attachment > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.collection-basis-attachment small { display: block; color: var(--sub); }
+.collection-plan-basis [data-attachment-preview] img { display: block; max-width: 100%; max-height: 360px; object-fit: contain; }
+.collection-plan-basis [data-attachment-preview] iframe { width: 100%; height: 420px; border: 1px solid var(--line); }
 </style>
 <style>
 :root{color-scheme:light;--ink:#16263c;--sub:#66768a;--line:#e2e9f1;--blue:#2858cb;--bg:#f4f7fb;--green:#117453;--amber:#945105}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #3969e4;outline-offset:3px}[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1310px;margin:auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{display:grid;place-items:center;width:34px;height:34px;background:#1d3b72;color:white;border-radius:10px}.preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.muted,small{color:var(--sub)}button,select{border:1px solid #d7e1ee;background:white;color:var(--ink);border-radius:7px;padding:7px 11px}button:hover{border-color:#6f90d0}button[aria-pressed=true]{background:#eaf0ff;color:#244eb9;border-color:#c7d6f7}.primary{background:#2858cb;color:white;border-color:#2858cb}.subtle{background:transparent}.preview button,.preview select{font-size:12px}.preview label{font-size:12px;color:var(--sub)}main{max-width:1310px;margin:auto;padding:24px 26px 48px}nav{display:flex;gap:8px;margin-bottom:18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;background:#142c51;color:white;border-radius:14px;padding:23px 25px}.hero p,.hero small{color:#c0d2f4;margin:4px 0 0}.hero h1{margin:3px 0;font-size:28px}.eyebrow{color:#b0c8fa;font-size:12px;letter-spacing:.08em}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.panel,.metric{background:white;border:1px solid var(--line);border-radius:11px}.metric{padding:15px 17px}.metric b{display:block;font-size:25px;margin:4px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 17px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:4px 0 0}.filters{display:flex;gap:6px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#53647a;font-size:12px;white-space:nowrap}td strong{display:block}.nowrap{white-space:nowrap}.badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:5px;background:#eaf0ff;color:#244eb9;white-space:nowrap}.badge.warn{background:#fff0dc;color:var(--amber)}.badge.ok{background:#e7f5ee;color:var(--green)}.foot{padding:11px 16px;color:var(--sub);font-size:12px}.empty{padding:28px;text-align:center;color:var(--sub)}dialog{border:0;border-radius:13px;padding:0;color:var(--ink);box-shadow:0 14px 48px #142c5155;max-width:calc(100% - 24px);width:780px;max-height:90dvh}dialog::backdrop{background:#14243d73}.dialog-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:start;position:sticky;top:0;background:white}.dialog-head h2{margin:3px 0}.dialog-body{padding:17px 20px 22px}.dialog-body h3{margin:18px 0 8px}.box{background:#f5f8fe;border:1px solid var(--line);padding:13px;border-radius:8px;margin:10px 0}.box p{margin:6px 0}.pills{display:flex;gap:7px;flex-wrap:wrap}.pills button{font-size:12px}.result{border-left:3px solid #4e71cd;padding-left:12px;margin-top:13px}.bars{display:grid;gap:6px}.bar-row{display:grid;grid-template-columns:105px 1fr 75px;align-items:center;gap:8px;font-size:12px}.track{height:8px;background:#e4ecf7;border-radius:6px;overflow:hidden}.track i{display:block;height:100%;background:#597ed8}.track.negative i{background:#cd795a}.controls{display:flex;flex-wrap:wrap;gap:8px}.note{font-size:12px;color:var(--sub)}@media(max-width:650px){.top,main{padding-left:12px;padding-right:12px}.hero{padding:16px}.cards{gap:6px}.metric{padding:9px}.metric b{font-size:19px}th,td{padding:9px}.table-wrap table{min-width:530px}.dialogs{padding:12px}}
@@ -1461,6 +1475,12 @@ copy of the Program in return for a fee.
       slide.addText('核心发现 / 数据依据 / 分析结论', { ...font, x: .85, y: 1.7, w: 11.5, h: .5, fontSize: 20, color: '40536B' });
       slide.addText('待填写分析内容及图表', { ...font, x: .85, y: 3.15, w: 11.5, h: .5, fontSize: 22, color: '73839A', align: 'center' });
     }
+    for (const attachment of plan.attachments || []) {
+      const slide = presentation.addSlide();
+      slide.addText('补充分析资料', { ...font, x:.85,y:.78,w:11.65,h:.65,fontSize:32,bold:true,color:'18243A' });
+      slide.addText(attachment.name, { ...font,x:.85,y:1.55,w:11.5,h:.6,fontSize:20,bold:true });
+      slide.addText(attachment.text ? attachment.text.slice(0, 800) : '原始附件已列入 AI 分析资料。', { ...font,x:.85,y:2.25,w:11.5,h:4.4,fontSize:16,fit:'shrink',valign:'top' });
+    }
     return finalizePresentation(presentation);
   }
   const templateOf = plan => plan.templateSnapshot ?? samplePlanStyle;
@@ -1885,7 +1905,7 @@ copy of the Program in return for a fee.
       <td>V${plan.version}</td><td>${escape(templateOf(plan).name)}</td>
       <td>${plan.dimensions.map(key => sections[key].label).join('、') || '自定义提问'}</td>
       <td>${escape(plan.creator)}</td><td>${displayTime(plan.at)}</td>
-      <td><button type="button" data-action="download-plan" data-id="${escape(plan.id)}" aria-haspopup="dialog">下载 PPTX</button></td></tr>`;
+      <td><button type="button" data-action="plan-basis" data-id="${escape(plan.id)}" aria-haspopup="dialog">查看生成依据</button> <button type="button" data-action="download-plan" data-id="${escape(plan.id)}" aria-haspopup="dialog">下载 PPTX</button></td></tr>`;
   }
   function renderTemplateShell() {
     main.innerHTML = `<div class="page-head collection-head"><h1>企划案 PPT 模板配置</h1><button class="primary" data-action="new-template">＋ 新建模板</button></div>
@@ -2720,7 +2740,7 @@ copy of the Program in return for a fee.
       <tbody>${plans.map(plan => `<tr><td>${escape(plan.id)}</td>
         <td>${escape(plan.creator)}</td><td>${displayTime(plan.at)}</td><td>V${plan.version}</td><td>${escape(templateOf(plan).name)}</td>
         <td>${plan.dimensions.map(key => sections[key].label).join('、') || '自定义提问'}</td>
-        <td><button type="button" data-download-plan="${escape(plan.id)}" aria-label="下载 ${escape(plan.id)}" aria-haspopup="dialog">下载</button></td></tr>`).join('')}</tbody></table></div>`
+        <td><button type="button" data-plan-basis="${escape(plan.id)}" aria-haspopup="dialog">查看生成依据</button> <button type="button" data-download-plan="${escape(plan.id)}" aria-label="下载 ${escape(plan.id)}" aria-haspopup="dialog">下载</button></td></tr>`).join('')}</tbody></table></div>`
       : '<p class="muted">暂无企划记录</p>';
   }
   function showPlanHistory(row) {
@@ -2729,9 +2749,74 @@ copy of the Program in return for a fee.
     bindPlanHistory(row, plans);
   }
   function bindPlanHistory(row, plans) {
+    dialog.querySelectorAll('[data-plan-basis]').forEach(button => {
+      button.onclick = () => showPlanBasis(row, plans.find(plan => plan.id === button.dataset.planBasis));
+    });
     dialog.querySelectorAll('[data-download-plan]').forEach(button => {
       button.onclick = () => confirmPlanDownload(row, plans.find(plan => plan.id === button.dataset.downloadPlan));
     });
+  }
+  function showPlanBasis(row, plan) {
+    const task = scopedTask(row.task);
+    const snapshot = plan.snapshot ?? {};
+    const attachments = plan.attachments ?? [];
+    const fields = recordedFields(labelsFor(task), snapshot);
+    fileDownloadDialog.innerHTML = `<div class="dialog-head"><h2 id="collectionFileDownloadTitle">查看生成依据 · ${escape(plan.id)}</h2>
+      <form method="dialog"><button>关闭</button></form></div>
+      <div class="dialog-body collection-plan-basis">
+        <div class="box"><strong>${escape(row.name)}</strong><p>${escape(task.name)} · 数据 V${plan.version} · ${displayTime(plan.at)}</p></div>
+        <h3>引用的采集数据</h3>
+        <div class="table-wrap collection-table"><table><thead><tr><th>字段</th><th>生成时引用值</th></tr></thead>
+          <tbody>${fields.map(([key, label]) => `<tr><td>${escape(label)}</td><td>${escape(shownMetric(key, fieldValue(key, snapshot[key], task), task))}</td></tr>`).join('') || '<tr><td colspan="2">暂无采集数据快照</td></tr>'}</tbody></table></div>
+        <h3>完整提问内容</h3><div class="collection-basis-question">${plan.question ? escape(plan.question) : '该历史记录暂无提问内容'}</div>
+        <h3>引用附件（${attachments.length}）</h3>
+        <div>${attachments.map((attachment, index) => `<div class="collection-basis-attachment"><div><strong>${escape(attachment.name)}</strong><small>${(attachment.size / 1024).toFixed(1)} KB · AI 自动识别用途</small></div><button type="button" data-preview-attachment="${index}" ${attachment.file?'':'disabled'}>查看</button><button type="button" data-save-attachment="${index}" ${attachment.file?'':'disabled'}>下载原件</button></div>`).join('') || '<p class="muted">本次生成未上传附件</p>'}</div>
+        <div data-attachment-preview hidden></div>
+      </div>`;
+    const preview = fileDownloadDialog.querySelector('[data-attachment-preview]');
+    let previewUrl;
+    const clearPreview = () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = undefined;
+    };
+    fileDownloadDialog.addEventListener('close', clearPreview, { once: true });
+    fileDownloadDialog.querySelectorAll('[data-save-attachment]').forEach(button => {
+      button.onclick = () => {
+        const attachment = attachments[Number(button.dataset.saveAttachment)];
+        const url = URL.createObjectURL(attachment.file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = attachment.name;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+    });
+    fileDownloadDialog.querySelectorAll('[data-preview-attachment]').forEach(button => {
+      button.onclick = () => {
+        clearPreview();
+        const attachment = attachments[Number(button.dataset.previewAttachment)];
+        const extension = attachment.name.split('.').pop().toLowerCase();
+        preview.hidden = false;
+        preview.innerHTML = `<h3>${escape(attachment.name)}</h3>`;
+        if (['jpg','jpeg','png','gif','webp','bmp','pdf'].includes(extension)) {
+          previewUrl = URL.createObjectURL(attachment.file);
+          const media = document.createElement(extension === 'pdf' ? 'iframe' : 'img');
+          media.src = previewUrl;
+          if (extension === 'pdf') media.title = attachment.name;
+          else media.alt = attachment.name;
+          preview.append(media);
+        } else {
+          const content = document.createElement('div');
+          content.className = 'collection-basis-question';
+          content.textContent = attachment.text || '本文件格式暂不支持网页内容预览，可下载原件查看。';
+          preview.append(content);
+        }
+        preview.scrollIntoView({ block: 'nearest' });
+      };
+    });
+    fileDownloadDialog.showModal();
   }
   async function buildPlanPresentation(row, plan, task) {
     if (!window.PptxGenJS) throw Error('无法加载 PPT 导出组件，请刷新后重试。');
@@ -2819,6 +2904,25 @@ copy of the Program in return for a fee.
     };
     fileDownloadDialog.showModal();
   }
+  async function preparePlanAttachment(file) {
+    const extension = file.name.split('.').pop().toLowerCase();
+    let text = '';
+    if (extension === 'txt') text = await file.text();
+    if (['pptx', 'xlsx', 'docx'].includes(extension)) {
+      const archive = await window.JSZip.loadAsync(await file.arrayBuffer());
+      const paths = Object.keys(archive.files).filter(path =>
+        extension === 'pptx' ? /^ppt\/slides\/slide\d+\.xml$/.test(path) :
+        extension === 'xlsx' ? /^xl\/(sharedStrings|worksheets\/sheet\d+)\.xml$/.test(path) :
+        path === 'word/document.xml');
+      for (const path of paths) {
+        const xml = new DOMParser().parseFromString(await archive.file(path).async('string'), 'application/xml');
+        const nodes = [...xml.getElementsByTagName('*')].filter(node => ['t', 'v'].includes(node.localName));
+        text += path + '\n' + nodes.map(node => node.textContent).join(' | ') + '\n';
+      }
+    }
+    return { name: file.name, size: file.size, type: file.type, file, text };
+  }
+
   function showPlan(rows) {
     if (!rows.length) return;
     if (!currentCreator) throw Error('请使用有效账号生成企划。');
@@ -2836,20 +2940,54 @@ copy of the Program in return for a fee.
       ${enabledTemplates().length ? '' : '<p>请先在企划案 PPT 模板配置中上传并启用模板。</p>'}
       <h3>确认来源任务</h3><div class="table-wrap collection-table"><table><thead><tr><th>${recordLabel(task)}</th><th>来源任务</th><th>引用版本</th></tr></thead><tbody>
       ${rows.map(row => `<tr><td>${escape(row.name)}</td><td>${escape(scopedTask(row.task).name)}<small> · ${escape(row.task)}</small></td><td>V${expected.get(row.id)}</td></tr>`).join('')}</tbody></table></div>
+      <h3>补充附件</h3>
+      <div class="collection-plan-attachments">
+        <label>上传附件 <input type="file" name="attachments" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.ppt,.pptx,.xls,.xlsx,.doc,.docx,.pdf,.txt"></label>
+        <small>单个文件最大 20 MB，总计最大 100 MB。</small>
+        <div data-plan-attachments></div>
+      </div>
       <h3>提问</h3>
       <div class="collection-prompt-tabs" role="tablist" aria-label="提问方向">
         ${prompts.map((item, index) => `<button type="button" role="tab" id="plan-prompt-tab-${index}" data-preset-question="${escape(item.key)}" aria-selected="${index === 0}" aria-controls="plan-prompt-panel" tabindex="${index === 0 ? 0 : -1}">${escape(item.name)}</button>`).join('')}
       </div>
       <div id="plan-prompt-panel" role="tabpanel" aria-labelledby="plan-prompt-tab-0">
         <label class="collection-plan-question"><textarea name="question" aria-label="提问内容" rows="9" required maxlength="5000" placeholder="请输入希望智能体分析的内容">${escape(activePrompt.text)}</textarea></label>
-        <small class="collection-prompt-scope">仅使用当前页签的提问生成企划案，各页签的修改在切换时会保留。</small>
       </div>
       <output class="collection-error" role="alert"></output>
       <div class="collection-dialog-actions"><button class="primary" data-generate disabled>确认生成</button></div></form>`);
     const form = inside('#collectionPlanForm');
+    const attachments = [];
+    const fileInput = form.elements.attachments;
+    const attachmentList = form.querySelector('[data-plan-attachments]');
+    const output = form.querySelector('output');
+    let generating = false;
+    function renderAttachments() {
+      attachmentList.innerHTML = attachments.map((file, index) => `<div class="collection-attachment-row"><span>${escape(file.name)}</span><small>${(file.size / 1024).toFixed(1)} KB</small><button type="button" data-remove-attachment="${index}">删除</button></div>`).join('') || '<small>尚未添加附件</small>';
+    }
+    fileInput.onchange = () => {
+      output.textContent = '';
+      const accepted = /\.(jpe?g|png|gif|webp|bmp|pptx?|xlsx?|docx?|pdf|txt)$/i;
+      for (const file of fileInput.files) {
+        if (!accepted.test(file.name) || !file.size || file.size > 20 * 1024 * 1024 ||
+            attachments.reduce((sum, item) => sum + item.size, 0) + file.size > 100 * 1024 * 1024) {
+          output.textContent = '部分附件格式或大小不符合要求，请检查后重新选择。';
+          continue;
+        }
+        if (!attachments.some(item => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) attachments.push(file);
+      }
+      fileInput.value = '';
+      renderAttachments();
+    };
+    attachmentList.onclick = event => {
+      const button = event.target.closest('[data-remove-attachment]');
+      if (!button || generating) return;
+      attachments.splice(Number(button.dataset.removeAttachment), 1);
+      renderAttachments();
+    };
+    renderAttachments();
     const input = form.elements.question;
     const tabs = [...form.querySelectorAll('[data-preset-question]')];
-    const validate = () => { inside('[data-generate]').disabled = !form.elements.template.value || !input.value.trim(); };
+    const validate = () => { inside('[data-generate]').disabled = generating || !form.elements.template.value || !input.value.trim(); };
     const remember = () => {
       drafts.set(activePrompt.key, input.value);
       const tab = tabs.find(button => button.dataset.presetQuestion === activePrompt.key);
@@ -2880,7 +3018,17 @@ copy of the Program in return for a fee.
       };
     });
     validate();
-    validateForm(form, data => {
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (generating) return;
+      const data = new FormData(form);
+      generating = true;
+      fileInput.disabled = true;
+      validate();
+      output.textContent = '正在准备采集数据、提问内容及全部附件…';
+      try {
+      const analysisAttachments = await Promise.all(attachments.map(preparePlanAttachment));
+      if (!form.isConnected || !dialog.open) return;
       const creator = currentCreator;
       if (!creator) throw Error('请使用有效账号生成企划。');
       const template = data.get('template');
@@ -2901,7 +3049,7 @@ copy of the Program in return for a fee.
       for (const [index, row] of fresh.entries()) {
         next.plans.push({
           id: 'QH-' + String(previousCount + index + 1).padStart(4, '0'), row: row.id,
-          version: currentVersion(row), at, creator, template, templateSnapshot: {...planTemplates[template]}, question, dimensions, snapshot: valuesFor(row)
+          version: currentVersion(row), at, creator, template, templateSnapshot: {...planTemplates[template]}, question, dimensions, snapshot: valuesFor(row), attachments: analysisAttachments
         });
       }
       commit(next);
@@ -2909,7 +3057,14 @@ copy of the Program in return for a fee.
       dialog.close();
       renderRows();
       notify(`已生成 ${fresh.length} 份示例企划草案。可在企划案列表查看和下载。`);
-    });
+      } catch (error) {
+        output.textContent = '生成失败：' + error.message;
+      } finally {
+        generating = false;
+        fileInput.disabled = false;
+        if (form.isConnected && dialog.open) validate();
+      }
+    };
   }
 
   function applyTaskFilter() {
@@ -3025,6 +3180,11 @@ copy of the Program in return for a fee.
           item.enabled = item.enabled === false;
           renderRows(); notify(item.enabled ? '模板已启用。' : '模板已停用。'); break;
         }
+        case 'plan-basis': {
+          const record = planRecords().find(({ plan }) => plan.id === button.dataset.id);
+          if (record) showPlanBasis(record.row, record.plan);
+          break;
+        }
         case 'download-plan': {
           const record = planRecords().find(({ plan }) => plan.id === button.dataset.id);
           if (record) confirmPlanDownload(record.row, record.plan);
@@ -3086,7 +3246,6 @@ copy of the Program in return for a fee.
   }
   window.dataCollection = { hasPage, renderRoute };
 })();
-
 </script>
 <script>
 'use strict';
