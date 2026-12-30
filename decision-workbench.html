@@ -157,15 +157,58 @@
 #collectionDialog .collection-attachment-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 #collectionDialog .collection-attachment-row span { flex: 1; overflow-wrap: anywhere; min-width: 0; }
 
-#collectionFileDownloadDialog:has(.collection-plan-basis) { width: min(860px, calc(100vw - 32px)); }
-.collection-plan-basis h3 { margin: 18px 0 8px; }
-.collection-basis-question { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #f8fafc; }
-.collection-plan-basis .collection-table { max-height: 320px; overflow: auto; }
-.collection-basis-attachment { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.collection-basis-attachment > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.collection-basis-attachment small { display: block; color: var(--sub); }
 .collection-plan-basis [data-attachment-preview] img { display: block; max-width: 100%; max-height: 360px; object-fit: contain; }
 .collection-plan-basis [data-attachment-preview] iframe { width: 100%; height: 420px; border: 1px solid var(--line); }
+#collectionMain .plan-actions { display:flex; flex-wrap:wrap; gap:5px 10px; min-width:175px; max-width:235px; }
+#collectionMain .plan-actions button { padding:3px 0; color:var(--blue); border:0; background:transparent; white-space:nowrap; }
+#collectionMain .plan-actions button:hover { text-decoration:underline; }
+#collectionDialog [data-progress-id] progress { width:100%; height:12px; margin:12px 0; accent-color:var(--blue); }
+#collectionDialog .plan-step { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); }
+
+#collectionDialog:has(.plan-chat) { width:min(820px,96vw); }
+#collectionDialog:has(.plan-chat) .dialog-body { padding:0; }
+.plan-chat { display:flex; flex-direction:column; height:min(680px,75dvh); padding:12px 20px 18px; gap:12px; }
+.chat-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.chat-log { overflow:auto; flex:1; overflow-wrap:anywhere; padding:10px 6px 0; }
+.chat-user,.chat-reply { margin-bottom:20px; white-space:pre-wrap; line-height:1.7; }
+.chat-user { background:#edf3ff; width:fit-content; max-width:82%; margin-left:auto; padding:10px 14px; border-radius:14px 14px 3px 14px; }
+.chat-reply strong { display:block; color:var(--blue); margin-bottom:4px; }
+.chat-user small { display:block; color:var(--sub); }
+.chat-compose [data-plan-attachments] { max-height:100px; overflow:auto; }
+.chat-compose { border:1px solid var(--line); padding:12px; border-radius:12px; }
+.chat-compose:focus-within { border-color:#83a8ef; }
+.chat-compose textarea { display:block; width:100%; resize:none; border:0; font:inherit; margin:4px 0; }
+#collectionFileDownloadDialog[open]:has(.collection-plan-basis) { display:flex; flex-direction:column; width:min(930px,96vw); overflow:hidden; border-radius:9px; }
+#collectionFileDownloadDialog:has(.collection-plan-basis) .dialog-head,.basis-footer { display:flex; align-items:center; flex:none; padding:12px 20px; gap:12px; }
+#collectionFileDownloadDialog:has(.collection-plan-basis) h2 { margin:0 auto 0 0; font-size:16px; }
+[data-basis-select] { max-width:58%; min-width:0; }
+.basis-x { border:none; font-size:20px; color:#8992a3; padding:0 3px; }
+.basis-footer { border-top:1px solid var(--line); justify-content:flex-end; }
+.basis-footer button { min-width:72px; }
+#collectionFileDownloadDialog .collection-plan-basis { background:#f7f9fc; overflow:auto; padding:20px; font-size:13px; }
+.basis-meta { padding:14px; border:1px solid #d6e6ff; border-radius:6px; background:#edf5ff; overflow-wrap:anywhere; }
+.basis-meta strong { font-size:16px; }
+.basis-meta>span { float:right; border:1px solid #d3e5ff; padding:1px 6px; border-radius:4px; background:#f5faff; color:#1965ef; }
+.basis-meta p { display:flex; flex-wrap:wrap; gap:5px 20px; margin:9px 0 0; color:#52657c; font-size:12px; }
+.basis-meta b { color:#1965ef; }
+.collection-plan-basis h3 { font-size:14px; margin:18px 0 9px; display:flex; align-items:center; gap:8px; }
+.collection-plan-basis h3:before { content:""; width:3px; height:15px; background:#409cff; border-radius:3px; }
+.basis-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.collection-basis-attachment,.collection-basis-question { background:white; border:1px solid #dce5f2; border-radius:6px; padding:12px; overflow-wrap:anywhere; }
+.collection-basis-attachment { display:flex; align-items:center; gap:10px; min-height:62px; }
+.collection-basis-attachment + .collection-basis-attachment { margin-top:6px; }
+.collection-basis-attachment div { flex:1; min-width:0; }
+.collection-basis-attachment small,.collection-plan-basis small { display:block; color:#788495; font-size:12px; }
+.basis-icon { flex:none; width:32px; height:36px; display:grid; place-items:end center; padding-bottom:4px; border-radius:5px; font-size:10px; font-weight:700; background:linear-gradient(45deg,#dceaff 84%,#99baff 84%); color:#2459bb; }
+.basis-icon.green { color:#16813d; background:linear-gradient(45deg,#dcf8e3 84%,#8cdba5 84%); }
+.basis-icon.red { color:#c53839; background:linear-gradient(45deg,#ffe6e4 84%,#fea8a4 84%); }
+.collection-plan-basis button { color:#1463dc; font-size:12px; white-space:nowrap; }
+.collection-plan-basis .basis-download { background:#f2f7ff; border-color:#b6d1ff; padding:5px 12px; }
+.collection-plan-basis .basis-link { border:none; background:transparent; padding:3px; }
+.basis-question-head { display:flex; align-items:baseline; justify-content:space-between; }
+.collection-basis-question { white-space:pre-wrap; line-height:1.85; padding:16px; }
+.collection-plan-basis .collection-table { max-height:260px; overflow:auto; margin-top:8px; }
+@media(max-width:650px){.basis-pair{grid-template-columns:1fr;gap:0}.collection-basis-attachment{flex-wrap:wrap}.collection-basis-attachment div{min-width:50%}}
 </style>
 <style>
 :root{color-scheme:light;--ink:#16263c;--sub:#66768a;--line:#e2e9f1;--blue:#2858cb;--bg:#f4f7fb;--green:#117453;--amber:#945105}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #3969e4;outline-offset:3px}[hidden]{display:none!important}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1310px;margin:auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{display:grid;place-items:center;width:34px;height:34px;background:#1d3b72;color:white;border-radius:10px}.preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.muted,small{color:var(--sub)}button,select{border:1px solid #d7e1ee;background:white;color:var(--ink);border-radius:7px;padding:7px 11px}button:hover{border-color:#6f90d0}button[aria-pressed=true]{background:#eaf0ff;color:#244eb9;border-color:#c7d6f7}.primary{background:#2858cb;color:white;border-color:#2858cb}.subtle{background:transparent}.preview button,.preview select{font-size:12px}.preview label{font-size:12px;color:var(--sub)}main{max-width:1310px;margin:auto;padding:24px 26px 48px}nav{display:flex;gap:8px;margin-bottom:18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;background:#142c51;color:white;border-radius:14px;padding:23px 25px}.hero p,.hero small{color:#c0d2f4;margin:4px 0 0}.hero h1{margin:3px 0;font-size:28px}.eyebrow{color:#b0c8fa;font-size:12px;letter-spacing:.08em}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.panel,.metric{background:white;border:1px solid var(--line);border-radius:11px}.metric{padding:15px 17px}.metric b{display:block;font-size:25px;margin:4px 0}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:15px 17px}.section-head h2{font-size:17px;margin:0}.section-head p{margin:4px 0 0}.filters{display:flex;gap:6px;flex-wrap:wrap}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}th{background:#f8fafc;color:#53647a;font-size:12px;white-space:nowrap}td strong{display:block}.nowrap{white-space:nowrap}.badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:5px;background:#eaf0ff;color:#244eb9;white-space:nowrap}.badge.warn{background:#fff0dc;color:var(--amber)}.badge.ok{background:#e7f5ee;color:var(--green)}.foot{padding:11px 16px;color:var(--sub);font-size:12px}.empty{padding:28px;text-align:center;color:var(--sub)}dialog{border:0;border-radius:13px;padding:0;color:var(--ink);box-shadow:0 14px 48px #142c5155;max-width:calc(100% - 24px);width:780px;max-height:90dvh}dialog::backdrop{background:#14243d73}.dialog-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:start;position:sticky;top:0;background:white}.dialog-head h2{margin:3px 0}.dialog-body{padding:17px 20px 22px}.dialog-body h3{margin:18px 0 8px}.box{background:#f5f8fe;border:1px solid var(--line);padding:13px;border-radius:8px;margin:10px 0}.box p{margin:6px 0}.pills{display:flex;gap:7px;flex-wrap:wrap}.pills button{font-size:12px}.result{border-left:3px solid #4e71cd;padding-left:12px;margin-top:13px}.bars{display:grid;gap:6px}.bar-row{display:grid;grid-template-columns:105px 1fr 75px;align-items:center;gap:8px;font-size:12px}.track{height:8px;background:#e4ecf7;border-radius:6px;overflow:hidden}.track i{display:block;height:100%;background:#597ed8}.track.negative i{background:#cd795a}.controls{display:flex;flex-wrap:wrap;gap:8px}.note{font-size:12px;color:var(--sub)}@media(max-width:650px){.top,main{padding-left:12px;padding-right:12px}.hero{padding:16px}.cards{gap:6px}.metric{padding:9px}.metric b{font-size:19px}th,td{padding:9px}.table-wrap table{min-width:530px}.dialogs{padding:12px}}
@@ -1475,12 +1518,6 @@ copy of the Program in return for a fee.
       slide.addText('核心发现 / 数据依据 / 分析结论', { ...font, x: .85, y: 1.7, w: 11.5, h: .5, fontSize: 20, color: '40536B' });
       slide.addText('待填写分析内容及图表', { ...font, x: .85, y: 3.15, w: 11.5, h: .5, fontSize: 22, color: '73839A', align: 'center' });
     }
-    for (const attachment of plan.attachments || []) {
-      const slide = presentation.addSlide();
-      slide.addText('补充分析资料', { ...font, x:.85,y:.78,w:11.65,h:.65,fontSize:32,bold:true,color:'18243A' });
-      slide.addText(attachment.name, { ...font,x:.85,y:1.55,w:11.5,h:.6,fontSize:20,bold:true });
-      slide.addText(attachment.text ? attachment.text.slice(0, 800) : '原始附件已列入 AI 分析资料。', { ...font,x:.85,y:2.25,w:11.5,h:4.4,fontSize:16,fit:'shrink',valign:'top' });
-    }
     return finalizePresentation(presentation);
   }
   const templateOf = plan => plan.templateSnapshot ?? samplePlanStyle;
@@ -1710,6 +1747,55 @@ copy of the Program in return for a fee.
     const last = tasks.reduce((largest, task) => Math.max(largest, Number(task.id.slice(3)) || 0), 0);
     return `CJ-${String(last + 1).padStart(4, '0')}`;
   }
+  function sampleDialoguePlan(row) {
+    function documentFile(name, content) {
+      const text = '示例资料 · ' + row.name + '\n\n' + content;
+      const file = new File([text], name + '.txt', { type: 'text/plain;charset=utf-8' });
+      return { name: file.name, type: file.type, size: file.size, text, file };
+    }
+    const turns = [
+      {
+        at: '2026-12-04T04:18:00Z',
+        request: '请结合访谈记录和差评摘录，重新梳理目标人群。重点说明夜间阅读时遇到的问题，并区分用户反馈与待验证的产品假设。',
+        attachments: [
+          documentFile('夜间阅读访谈纪要', '受访者 A：睡前只想照亮书页，担心打扰身边的人。\n受访者 B：熄灯后很难摸到开关，希望能记住上次的亮度。'),
+          documentFile('同类阅读灯差评摘录', '反馈 1：最低档还是刺眼，近距离阅读不舒服。\n反馈 2：灯体调好角度后会慢慢下滑。')
+        ],
+        summary: '将目标人群聚焦到共享卧室的睡前阅读者。低档刺眼和角度下滑来自示例反馈，亮度记忆能否改善体验需要样机验证。'
+      },
+      {
+        at: '2026-12-04T05:42:00Z',
+        request: '沿用刚才的用户定位，根据报价单补充定价测算。比较 21.99 和 24.99 美元两档售价，注明尚未计入的费用。',
+        attachments: [documentFile('供应商报价与费用假设', '单位为美元，每件采购成本 7.20，包装及头程 1.30，履约费 3.91。\n平台佣金按售价的 15% 估算。未含广告、退货及税费。')],
+        summary: '按报价假设，两档售价扣除已列成本后的单件余额分别为 6.28 和 8.83 美元。已将广告、退货和税费列为待补充项。'
+      },
+      {
+        at: '2026-12-04T07:10:00Z',
+        request: '请保留上一轮的两档定价，在结尾增加试销计划。结合评审意见和样机验收清单，说明什么情况下可以追加首批订单。',
+        attachments: [
+          documentFile('新品评审意见', '优先验证低亮度体验和支架稳定性。样机通过后小批量试销，按两档售价分别记录转化率和实际单件收益。'),
+          documentFile('样机验收清单', '检查项目：最低亮度阅读舒适度、连续使用 30 分钟的角度稳定性、关机后亮度记忆。\n验收状态：待测试。')
+        ],
+        summary: '已补充样机验收和两档试销安排。建议样机验收通过、扣除实际费用后单件收益为正且没有重复出现的关键质量问题时，再评审追加订单。'
+      }
+    ];
+    return {
+      ...demoPlan, id: 'QH-0005', row: row.id, at: '2026-12-04T03:05:00Z',
+      snapshot: valuesFor(row), version: currentVersion(row), status: 'done', template: 'standard',
+      templateSnapshot: { ...planTemplates.standard }, dimensions: ['market', 'competitor'],
+      question: '请根据美国站采集数据和选品简报，为磁吸充电阅读灯制作一份产品企划案。先分析市场和竞品，再给出目标人群、卖点及需要验证的风险。所有数字请标注来源。',
+      attachments: [documentFile('美国站选品简报', '方向：磁吸充电阅读灯。\n场景：床头阅读、小空间照明。\n关注点：便于拆装、低亮度调节和固定可靠性。')],
+      turns,
+      slides: [
+        { title: row.name, body: '美国站新品企划 · 多轮修改示例' },
+        { title: '市场与竞品', body: `美国站采集样例价格为 $${row.original.price}，评分 ${row.original.rating}。单个样本仅供价格参考。竞品差评提示需核查最低亮度及灯体固定效果。` },
+        { title: '目标用户与产品假设', body: turns[0].summary },
+        { title: '定价测算', body: '售价 $21.99 / $24.99。单件余额 = 售价 × 85% − $7.20 − $1.30 − $3.91。\n' + turns[1].summary },
+        { title: '试销与追加订单条件', body: '样机先检查低亮度、30 分钟角度稳定性和亮度记忆。验收通过后分两档记录转化率与单件收益。\n' + turns[2].summary }
+      ]
+    };
+  }
+
   function seed() {
     const fixtures = [
       ['桌面照明 · 美国站首轮调研', 'US', '桌面照明', 14, 'done', 14],
@@ -1727,8 +1813,20 @@ copy of the Program in return for a fee.
     rows[1].revisions.push({ number: 1, at: time, fields: { pain: '近距离使用时最低档仍偏亮', cost: 8.5, fees: 5 }, keys: ['pain', 'cost', 'fees'] });
     const plans = [{
       ...demoPlan, dimensions: ['market', 'competitor'],
-      snapshot: { ...rows[1].original }
+      snapshot: { ...rows[1].original }, status: 'done', template: 'standard'
+    }, {
+      ...demoPlan, id: 'QH-0002', row: rows[2].id, snapshot: { ...rows[2].original },
+      template: 'standard', question: '请完成市场分析和竞品分析。', dimensions: ['market', 'competitor'],
+      status: 'failed', step: 1, error: '示例任务：分析服务响应超时，请重新生成。' 
     }];
+    // Keep the running example available until the user tries cancellation.
+    for (const [id, row, status] of [['QH-0003', rows[3], 'running'], ['QH-0004', rows[4], 'cancelled']]) {
+      plans.push({
+        ...demoPlan, id, row: row.id, snapshot: { ...row.original }, status, step: 2,
+        template: 'standard', question: '请完成市场分析和竞品分析。', dimensions: ['market', 'competitor']
+      });
+    }
+    plans.push(sampleDialoguePlan(rows[0]));
     const additionalTasks = [
       ['充电配件 · 英国站关键词调研', 'keyword', 'UK', '充电配件', 4, 'done', 4, '周凯'],
       ['充电配件 · 美国站竞品扩样', 'product', 'US', '充电配件', 52, 'partial', 12, '林悦'],
@@ -1790,6 +1888,7 @@ copy of the Program in return for a fee.
   let dataKind = 'product';
   let currentCreator = '';
   let displayedRows = [];
+  const planStates = { queued: '排队中', running: '生成中', done: '生成成功', failed: '生成失败', cancelled: '已取消' };
   let store = seed();
   const find = selector => main.querySelector(selector);
   const inside = selector => dialog.querySelector(selector);
@@ -1800,7 +1899,7 @@ copy of the Program in return for a fee.
     return store.rows.filter(row => taskIds.has(row.task));
   };
   const history = row => store.plans.filter(plan => plan.row === row.id).slice().reverse();
-  const hasPlan = row => store.plans.some(plan => plan.row === row.id);
+  const hasPlan = row => history(row)[0]?.status === 'done';
 
   function options(values, label) {
     return `<option value="">${label}</option>` + Object.entries(values)
@@ -1889,11 +1988,12 @@ copy of the Program in return for a fee.
         <div class="collection-toolbar">
           <input type="search" data-filter="query" aria-label="搜索企划案" placeholder="企划编号 / 产品 / 关键词 / 任务">
           ${filter('kind', kinds, '全部任务类型')}
+          ${filter('planState', planStates, '全部生成状态')}
           ${filter('creator', creators, '全部生成人')}
           <button type="button" data-action="reset">重置</button>
         </div>
         <div class="table-wrap" tabindex="0" aria-label="企划案表，可横向滚动">
-          <table><thead><tr>${['企划编号','产品 / 关键词','来源任务','数据版本','PPT 模板','企划章节','生成人','生成时间','操作']
+          <table><thead><tr>${['企划编号','产品 / 关键词','来源任务','数据版本','PPT 模板','企划章节','生成状态','生成人','提交时间','操作']
             .map(label => `<th>${label}</th>`).join('')}</tr></thead><tbody id="collectionRows"></tbody></table>
         </div>
         <div id="collectionPager" class="foot collection-pager"></div>
@@ -1903,9 +2003,92 @@ copy of the Program in return for a fee.
     return `<tr><td>${escape(plan.id)}</td><td>${escape(row.name)}</td>
       <td><a class="drill-link" href="${dataLink(task.id)}">${escape(task.name)}</a></td>
       <td>V${plan.version}</td><td>${escape(templateOf(plan).name)}</td>
-      <td>${plan.dimensions.map(key => sections[key].label).join('、') || '自定义提问'}</td>
+      <td>${plan.dimensions.map(key => sections[key].label).join('、') || '自定义提问'}</td><td>${planStatus(plan)}</td>
       <td>${escape(plan.creator)}</td><td>${displayTime(plan.at)}</td>
-      <td><button type="button" data-action="plan-basis" data-id="${escape(plan.id)}" aria-haspopup="dialog">查看生成依据</button> <button type="button" data-action="download-plan" data-id="${escape(plan.id)}" aria-haspopup="dialog">下载 PPTX</button></td></tr>`;
+      <td><div class="plan-actions">${planActions(plan)}</div></td></tr>`;
+  }
+  function planSteps(plan) {
+    return ['读取采集数据', ...(plan.attachments?.length ? ['解析上传附件', '识别附件用途'] : []),
+      'AI 综合分析', '生成企划案内容', '生成 PPT 文件'];
+  }
+  function planStatus(plan) {
+    const progress = plan.status === 'running' ? ' ' + Math.floor(plan.step * 100 / planSteps(plan).length) + '%' : '';
+    return badge(planStates[plan.status] + progress, plan.status === 'done' ? 'ok' : plan.status === 'failed' ? 'warn' : '');
+  }
+  const canRegenerate = plan => ['failed', 'cancelled'].includes(plan.status);
+  function planActions(plan) {
+    const action = (key, label) => `<button type="button" data-action="${key}" data-id="${escape(plan.id)}">${label}</button>`;
+    const actions = [];
+    if (['queued','running'].includes(plan.status)) {
+      actions.push(action('progress', '查看进度'), action('cancel-plan', '取消生成'));
+    } else {
+      if (plan.status === 'done') actions.push(action('chat-plan', '继续修改'), action('download-plan', '下载 PPTX'));
+      if (plan.status === 'failed') actions.push(action('progress', '失败原因'));
+      if (canRegenerate(plan)) actions.push(action('regenerate', '重新生成'));
+    }
+    actions.push(action('plan-basis', '查看生成依据'));
+    return actions.join('');
+  }
+  function refreshPlanViews() {
+    if (route === planPage || route === dataPage) renderRows();
+    const panel = dialog.querySelector('[data-progress-id]');
+    if (dialog.open && panel) {
+      const plan = store.plans.find(item => item.id === panel.dataset.progressId);
+      if (plan) panel.innerHTML = progressBody(plan);
+    }
+    if (dialog.open && dialog.querySelector('.collection-plan-history')) {
+      const row = rowsInScope().find(row => history(row).some(plan => plan.id === inside('[data-plan-basis]')?.dataset.planBasis));
+      if (row) {
+        inside('.collection-plan-history').outerHTML = planHistoryTable(history(row));
+        bindPlanHistory(row, history(row));
+      }
+    }
+  }
+  function progressBody(plan) {
+    const steps = planSteps(plan);
+    const completed = plan.status === 'done' ? steps.length : plan.step;
+    return `<div>${planStatus(plan)} · 已完成 ${completed} / ${steps.length} 步</div>
+      <progress max="${steps.length}" value="${completed}"></progress>
+      ${steps.map((name, index) => {
+        let label = index < completed ? '已完成' : '待执行';
+        if (index >= completed && plan.status === 'cancelled') label = '已取消';
+        if (index === completed && plan.status === 'running') label = '进行中';
+        if (index === completed && plan.status === 'failed') label = '失败';
+        return `<div class="plan-step"><span>${name}</span>${badge(label, index < completed ? 'ok' : '')}</div>`;
+      }).join('')}
+      ${plan.error ? `<p class="collection-error">${escape(plan.error)}</p>` : ''}
+      <p class="note">原型模拟生成。关闭弹窗后任务继续，刷新或关闭页面将结束本次会话。</p>`;
+  }
+  function queuePlan(plan) {
+    const id = plan.id;
+    const attempt = (plan.attempt || 0) + 1;
+    Object.assign(plan, { status: 'queued', attempt, step: 0, error: '' });
+    const current = () => store.plans.find(item => item.id === id && item.attempt === attempt &&
+      ['queued','running'].includes(item.status));
+    async function advance() {
+      const job = current();
+      if (!job) return;
+      if (job.status === 'running') job.step++;
+      job.status = 'running';
+      refreshPlanViews();
+      if (job.step < planSteps(job).length - 1) {
+        setTimeout(advance, 2500);
+        return;
+      }
+      try {
+        const row = store.rows.find(item => item.id === job.row);
+        const file = await buildPlanPresentation(row, job, scopedTask(row.task));
+        const latest = current();
+        if (!latest) return;
+        Object.assign(latest, { status: 'done', file });
+      } catch (error) {
+        const latest = current();
+        if (!latest) return;
+        Object.assign(latest, { status: 'failed', error: error.message || 'PPT 生成失败，请重新生成。' });
+      }
+      refreshPlanViews();
+    }
+    setTimeout(advance, 1500);
   }
   function renderTemplateShell() {
     main.innerHTML = `<div class="page-head collection-head"><h1>企划案 PPT 模板配置</h1><button class="primary" data-action="new-template">＋ 新建模板</button></div>
@@ -2036,7 +2219,7 @@ copy of the Program in return for a fee.
       contains([item.name, item.fileName]) && (!params.status || params.status === (item.enabled === false ? 'disabled' : 'enabled')));
     if (route === planPage) {
       return planRecords().filter(({ plan, row, task }) =>
-        contains([plan.id, row.name, row.asin, task.name, task.id]) &&
+        (!params.planState || params.planState === plan.status) && contains([plan.id, row.name, row.asin, task.name, task.id]) &&
         (!params.kind || task.kind === params.kind) && (!params.creator || plan.creator === params.creator));
     }
     if (route === taskPage) {
@@ -2156,8 +2339,9 @@ copy of the Program in return for a fee.
   }
   function recordWorkflowCells(row, task) {
     const version = currentVersion(row);
-    const planBadge = hasPlan(row)
-      ? `<button class="badge ok collection-dialog-link" data-action="plan-history" data-id="${row.id}" aria-haspopup="dialog">已生成</button>`
+    const latestPlan = history(row)[0];
+    const planBadge = latestPlan
+      ? `<button class="badge ${latestPlan.status === 'done' ? 'ok' : ''} collection-dialog-link" data-action="plan-history" data-id="${row.id}" aria-haspopup="dialog">${latestPlan.status === 'done' ? '已生成' : planStates[latestPlan.status]}</button>`
       : badge('未生成');
     const dataBadge = `<button class="badge ${version ? 'ok' : ''} collection-dialog-link" data-action="versions" data-id="${row.id}" aria-haspopup="dialog">
       ${version ? `已补充 · V${version}` : '未补充 · 原始 V0'}</button>`;
@@ -2736,11 +2920,11 @@ copy of the Program in return for a fee.
   }
   function planHistoryTable(plans) {
     return plans.length ? `<div class="table-wrap collection-table collection-plan-history"><table>
-      <thead><tr><th>企划编号</th><th>生成人</th><th>生成时间</th><th>数据版本</th><th>PPT 模板</th><th>企划章节</th><th>操作</th></tr></thead>
+      <thead><tr><th>企划编号</th><th>生成人</th><th>提交时间</th><th>数据版本</th><th>PPT 模板</th><th>企划章节</th><th>生成状态</th><th>操作</th></tr></thead>
       <tbody>${plans.map(plan => `<tr><td>${escape(plan.id)}</td>
         <td>${escape(plan.creator)}</td><td>${displayTime(plan.at)}</td><td>V${plan.version}</td><td>${escape(templateOf(plan).name)}</td>
         <td>${plan.dimensions.map(key => sections[key].label).join('、') || '自定义提问'}</td>
-        <td><button type="button" data-plan-basis="${escape(plan.id)}" aria-haspopup="dialog">查看生成依据</button> <button type="button" data-download-plan="${escape(plan.id)}" aria-label="下载 ${escape(plan.id)}" aria-haspopup="dialog">下载</button></td></tr>`).join('')}</tbody></table></div>`
+        <td>${planStatus(plan)}</td><td><button type="button" data-plan-basis="${escape(plan.id)}" aria-haspopup="dialog">查看生成依据</button> ${plan.status === 'done' ? `<button type="button" data-download-plan="${escape(plan.id)}" aria-label="下载 ${escape(plan.id)}" aria-haspopup="dialog">下载</button>` : '<a class="drill-link" href="#collection-plans">企划案列表</a>'}</td></tr>`).join('')}</tbody></table></div>`
       : '<p class="muted">暂无企划记录</p>';
   }
   function showPlanHistory(row) {
@@ -2759,20 +2943,105 @@ copy of the Program in return for a fee.
   function showPlanBasis(row, plan) {
     const task = scopedTask(row.task);
     const snapshot = plan.snapshot ?? {};
-    const attachments = plan.attachments ?? [];
+    const turns = plan.turns || [];
+    const entries = [
+      { request: plan.question, attachments: plan.attachments || [], at: plan.at },
+      ...turns
+    ];
+    const attachments = entries.flatMap(entry => entry.attachments);
     const fields = recordedFields(labelsFor(task), snapshot);
-    fileDownloadDialog.innerHTML = `<div class="dialog-head"><h2 id="collectionFileDownloadTitle">查看生成依据 · ${escape(plan.id)}</h2>
-      <form method="dialog"><button>关闭</button></form></div>
+    const template = templateOf(plan);
+    const sourceName = `${row.name}-${row.asin || row.id}-V${plan.version}.xlsx`;
+    const detailName = row.name + '_数据明细.xlsx';
+    const fileCard = (name, note, actions) => {
+      const ext = name.split('.').pop().toUpperCase();
+      const color = ext === 'XLSX' || ext === 'XLS' ? 'green' : ['PPT','PPTX','PDF'].includes(ext) ? 'red' : 'blue';
+      return `<div class="collection-basis-attachment">
+        <span class="basis-icon ${color}">${escape(ext.slice(0, 4))}</span>
+        <div><strong>${escape(name)}</strong><small>${escape(note)}</small></div>${actions}</div>`;
+    };
+    const download = key => `<button class="basis-download" data-basis-download="${key}">↓ 下载</button>`;
+    fileDownloadDialog.innerHTML = `<div class="dialog-head"><h2 id="collectionFileDownloadTitle">生成依据</h2>
+      ${turns.length ? `<select aria-label="查看生成或修改记录" data-basis-select>${entries.map((item, i) =>
+        `<option value="${i}">${i ? '修改记录 ' + i : '初次生成'} · ${displayTime(item.at)}${i === turns.length ? '（最新）' : ''}</option>`).reverse().join('')}</select>` : ''}
+      <form method="dialog"><button aria-label="关闭" class="basis-x">×</button></form></div>
       <div class="dialog-body collection-plan-basis">
-        <div class="box"><strong>${escape(row.name)}</strong><p>${escape(task.name)} · 数据 V${plan.version} · ${displayTime(plan.at)}</p></div>
-        <h3>引用的采集数据</h3>
-        <div class="table-wrap collection-table"><table><thead><tr><th>字段</th><th>生成时引用值</th></tr></thead>
+        <div class="basis-meta"><strong>${escape(row.name)}</strong><span>V${plan.version}</span>
+          <p><span>${escape(task.name)} · ${escape(task.id)}</span><span>引用版本 <b>V${plan.version}</b></span><span>创建时间 ${displayTime(plan.at)}</span></p></div>
+        <h3>来源数据快照</h3>
+        ${fileCard(sourceName,'生成时引用的采集数据',download('source')+'<button class="basis-link" data-show-source aria-expanded="false">查看来源数据</button>')}
+        <div class="table-wrap collection-table" data-source-fields hidden><table><thead><tr><th>字段</th><th>生成时引用值</th></tr></thead>
           <tbody>${fields.map(([key, label]) => `<tr><td>${escape(label)}</td><td>${escape(shownMetric(key, fieldValue(key, snapshot[key], task), task))}</td></tr>`).join('') || '<tr><td colspan="2">暂无采集数据快照</td></tr>'}</tbody></table></div>
-        <h3>完整提问内容</h3><div class="collection-basis-question">${plan.question ? escape(plan.question) : '该历史记录暂无提问内容'}</div>
-        <h3>引用附件（${attachments.length}）</h3>
-        <div>${attachments.map((attachment, index) => `<div class="collection-basis-attachment"><div><strong>${escape(attachment.name)}</strong><small>${(attachment.size / 1024).toFixed(1)} KB · AI 自动识别用途</small></div><button type="button" data-preview-attachment="${index}" ${attachment.file?'':'disabled'}>查看</button><button type="button" data-save-attachment="${index}" ${attachment.file?'':'disabled'}>下载原件</button></div>`).join('') || '<p class="muted">本次生成未上传附件</p>'}</div>
+        <div class="basis-pair"><section><h3>模板</h3>
+          ${fileCard(template.fileName || template.name + '.pptx', '', download('template'))}</section>
+          <section><h3>支撑文件</h3>${fileCard(detailName, '由来源数据快照生成',download('details'))}</section></div>
+        <div class="collection-error" role="alert"></div>
+        ${entries.map((entry, i) => `<section data-basis-entry="${i}" ${i === turns.length ? '' : 'hidden'}>
+          <h3>引用附件（${entry.attachments.length}）</h3>
+          ${entry.attachments.map(attachment => {
+            const index = attachments.indexOf(attachment);
+            return fileCard(attachment.name, (attachment.size / 1024).toFixed(1) + ' KB',
+              `<button class="basis-link" data-preview-attachment="${index}" ${attachment.file?'':'disabled'}>查看</button>
+              <button class="basis-download" data-save-attachment="${index}" ${attachment.file?'':'disabled'}>↓ 下载原件</button>`);
+          }).join('') || '<small>本次未上传附件</small>'}
+          <div class="basis-question-head"><h3>完整提问内容</h3>${entry.request ? `<button class="basis-link" data-copy-question="${i}">复制全文</button>` : ''}</div>
+          <div class="collection-basis-question">${escape(entry.request || '该历史记录暂无提问内容')}</div>
+          ${entry.summary ? `<h3>企划助手回复</h3><div class="collection-basis-question">${escape(entry.summary)}</div>` : ''}
+        </section>`).join('')}
         <div data-attachment-preview hidden></div>
-      </div>`;
+      </div><form class="basis-footer" method="dialog"><button>关闭</button></form>`;
+    const body = fileDownloadDialog.querySelector('.collection-plan-basis');
+    const picker = fileDownloadDialog.querySelector('[data-basis-select]');
+    if (picker) picker.onchange = () => {
+      clearPreview();
+      preview.hidden = true;
+      body.querySelectorAll('[data-basis-entry]').forEach(section => section.hidden = section.dataset.basisEntry !== picker.value);
+      body.scrollTop = 0;
+    };
+    const showSource = body.querySelector('[data-show-source]');
+    showSource.onclick = () => {
+      const table = body.querySelector('[data-source-fields]');
+      table.hidden = !table.hidden;
+      showSource.textContent = table.hidden ? '查看来源数据' : '收起来源数据';
+      showSource.setAttribute('aria-expanded', String(!table.hidden));
+    };
+    body.querySelectorAll('[data-basis-download]').forEach(button => {
+      button.onclick = async () => {
+        const error = body.querySelector('[role=alert]');
+        error.textContent = '';
+        button.disabled = true;
+        try {
+          if (button.dataset.basisDownload === 'template') {
+            const item = template.file || template.sample ? template : { sample: { ...sampleTemplateDefinitions.standard, ...template } };
+            downloadFile(await templateFile(item), template.fileName || template.name, 'pptx', '企划模板');
+          } else if (button.dataset.basisDownload === 'details') {
+            await downloadWorkbook([['字段','引用值'], ['来源任务',task.name], ['采集记录',row.id], ['数据版本','V'+plan.version],
+              ...fields.map(([key,label]) => [label, fieldValue(key, snapshot[key], task)])], detailName, '数据明细');
+          } else {
+            await downloadWorkbook([
+              ['采集任务编号','采集记录编号',recordLabel(task),'ASIN','站点','币种','数据版本',...fields.map(([,label]) => label)],
+              [task.id,row.id,row.name,row.asin || '',task.site,currencies[task.site],'V'+plan.version,...fields.map(([key]) => fieldValue(key,snapshot[key],task))]
+            ], sourceName, '来源数据快照');
+          }
+        } catch (err) {
+          error.textContent = err.message;
+        } finally {
+          button.disabled = false;
+        }
+      };
+    });
+    fileDownloadDialog.querySelectorAll('[data-copy-question]').forEach(button => {
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(entries[button.dataset.copyQuestion].request);
+          button.textContent = '已复制';
+        } catch {
+          const selection = window.getSelection();
+          selection.selectAllChildren(button.parentElement.nextElementSibling);
+          button.textContent = '已选中，请手动复制';
+        }
+      };
+    });
     const preview = fileDownloadDialog.querySelector('[data-attachment-preview]');
     let previewUrl;
     const clearPreview = () => {
@@ -2798,6 +3067,7 @@ copy of the Program in return for a fee.
         clearPreview();
         const attachment = attachments[Number(button.dataset.previewAttachment)];
         const extension = attachment.name.split('.').pop().toLowerCase();
+        button.closest('.collection-basis-attachment').after(preview);
         preview.hidden = false;
         preview.innerHTML = `<h3>${escape(attachment.name)}</h3>`;
         if (['jpg','jpeg','png','gif','webp','bmp','pdf'].includes(extension)) {
@@ -2817,6 +3087,206 @@ copy of the Program in return for a fee.
       };
     });
     fileDownloadDialog.showModal();
+    fileDownloadDialog.scrollTop = 0;
+  }
+  function initialSlides(row, plan, task) {
+    const slides = [{ title: row.name, body: '产品企划案' }];
+    const pages = (plan.question || '').split(/\n+/).flatMap(line => line.match(/[\s\S]{1,320}/g) || []);
+    pages.forEach((body, index) => slides.push({
+      title: pages.length > 1 ? `分析提问（${index + 1}/${pages.length}）` : '分析提问', body
+    }));
+    for (const key of plan.dimensions) {
+      const section = chaptersFor(task)[key];
+      const missing = section.needs.filter(field => !present(plan.snapshot[field]));
+      const body = missing.length ? '待补充数据：' + missing.map(field => labelsFor(task)[field]).join('、') + '。待补充后进一步分析。'
+        : section.describe(plan.snapshot, currencies[task.site]).replace(/\s+/g, ' ').trim();
+      slides.push({ title: section.label, body });
+    }
+    return slides;
+  }
+
+  function reviseSlides(record, request, selected, attachments) {
+    const next = structuredClone(record.slides);
+    const previous = record.turns.findLast(turn => turn.instruction);
+    if (/^(重复上次修改|重复上一轮|再执行一次)[。！]?$/.test(request) && previous) {
+      request = previous.instruction;
+    }
+    const round = request.match(/第(\d+)轮/);
+    const referenced = round && record.turns[Number(round[1]) - 1];
+    if (round && !referenced) throw Error('未找到该轮对话，请核对轮次。');
+    const sources = referenced ? [...referenced.attachments, ...attachments] :
+      [...(record.attachments || []), ...record.turns.flatMap(turn => turn.attachments), ...attachments];
+    if (/上次|上轮|上一轮/.test(request) && previous) selected = record.selectedPage;
+
+    const page = request.match(/第\s*(\d+)\s*页/);
+    let index = page ? Number(page[1]) - 1 : selected;
+    const named = next.findIndex(item => item.title && request.includes(item.title));
+    if (!page && named >= 0) index = named;
+    if (/封面/.test(request)) index = 0;
+    if (!next[index]) throw Error('页码超出范围，请选择已有页面。');
+    const clean = value => value.trim().replace(/^[“「"]|[”」"]$/g, '');
+    const replacement = request.match(/(?:将|把)?[“「"]([^”」"]+)[”」"]\s*(?:替换为|改为|改成)\s*[“「"]([^”」"]+)[”」"]/);
+    const edit = request.match(/(标题|正文|内容)\s*(?:修改为|改为|改成|换成|设为|[:：])\s*([\s\S]+)/);
+    const add = request.match(/(?:新增|增加|添加|加)(?:一|1)?页[：:\s]*(.+)/s);
+    const append = request.match(/(?:补充|追加)(?:内容)?[：:\s]*(.+)/s);
+    let summary;
+    if (replacement) {
+      const [ , from, to ] = replacement;
+      const targets = page || /封面/.test(request) ? [next[index]] : next;
+      if (!targets.some(item => item.title.includes(from) || item.body.includes(from))) throw Error('未找到要替换的文字，请核对原文。');
+      for (const item of targets) {
+        item.title = item.title.replaceAll(from, () => to);
+        item.body = item.body.replaceAll(from, () => to);
+      }
+      summary = '已替换匹配的文字。';
+    } else if (sources.length && !edit && (/附件|文档|资料/.test(request) || (attachments.length && !add && !append && !/删除|移除/.test(request)))) {
+      const files = /本次|本轮/.test(request) ? attachments : sources;
+      if (!files.length) throw Error('请先添加本轮附件。');
+      const excerpts = files.map(item => {
+        const text = item.text?.replace(/^(ppt|xl|word)\/.+\.xml$/gm, '').trim();
+        return item.name + (text ? ' · ' + text.slice(0, 180) : '（见附件原件）');
+      });
+      const title = add?.[1]?.replace(/^[，、。\s]+/, '') || '补充资料';
+      if (/新增|增加|添加一页|加一页/.test(request)) {
+        next.push({ title, body: '' });
+        index = next.length - 1;
+      }
+      const target = next[index];
+      const additions = excerpts.filter(line => !target.body.includes(line));
+      if (!additions.length) throw Error('当前页已有这些资料，请选择其他页面或补充新附件。');
+      target.body = [target.body, ...additions].filter(Boolean).join('\n');
+      summary = '已在「' + target.title + '」中补充以下资料。\n' + additions.join('\n');
+    } else if (add) {
+      const [title, ...body] = clean(add[1]).split(/[：:\n]/);
+      next.push({ title, body: body.join('\n').trim() });
+      index = next.length - 1;
+      summary = '已新增「' + title + '」。' + (body.length ? '\n' + next[index].body : '');
+    } else if (/^(删除|移除)(当前页|第\s*\d+\s*页)[。！]?$/.test(request)) {
+      if (!index) throw Error('封面需保留，可直接修改封面标题。');
+      const [removed] = next.splice(index, 1);
+      summary = '已删除「' + removed.title + '」。';
+      index = Math.min(index, next.length - 1);
+    } else if (edit || append) {
+      const field = edit?.[1] === '标题' ? 'title' : 'body';
+      const value = clean(edit ? edit[2] : append[1]);
+      if (!value) throw Error('请提供修改后的文字。');
+      next[index][field] = edit ? value : [next[index].body, value].filter(Boolean).join('\n');
+      summary = field === 'title' ? '标题已改为「' + value + '」。' : '「' + next[index].title + '」的正文已更新。\n' + next[index].body;
+    } else {
+      return { clarification: true, summary: '你希望怎么调整？请给出要修改的标题或具体文案，例如“封面标题改为新品上市计划”或“新增一页 市场风险：先小批量验证”。' };
+    }
+    return { slides: next, index, summary, instruction: request };
+  }
+
+  const planFileTypes = '.jpg,.jpeg,.png,.gif,.webp,.bmp,.ppt,.pptx,.xls,.xlsx,.doc,.docx,.pdf,.txt';
+  function bindAttachmentPicker(form, attachments, output) {
+    const fileInput = form.elements.attachments;
+    const attachmentList = form.querySelector('[data-plan-attachments]');
+    function renderAttachments() {
+      attachmentList.innerHTML = attachments.map((file, index) => `<div class="collection-attachment-row"><span>${escape(file.name)}</span><small>${(file.size / 1024).toFixed(1)} KB</small><button type="button" data-remove-attachment="${index}">删除</button></div>`).join('') || '';
+    }
+    fileInput.onchange = () => {
+      output.textContent = '';
+      const accepted = /\.(jpe?g|png|gif|webp|bmp|pptx?|xlsx?|docx?|pdf|txt)$/i;
+      for (const file of fileInput.files) {
+        if (!accepted.test(file.name) || !file.size || file.size > 20 * 1024 * 1024 ||
+            attachments.reduce((sum, item) => sum + item.size, 0) + file.size > 100 * 1024 * 1024) {
+          output.textContent = '部分附件为空、格式不支持或超限。单个文件最大 20 MB，每次合计最大 100 MB。';
+          continue;
+        }
+        if (!attachments.some(item => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) attachments.push(file);
+      }
+      fileInput.value = '';
+      renderAttachments();
+    };
+    attachmentList.onclick = event => {
+      const button = event.target.closest('[data-remove-attachment]');
+      if (!button || fileInput.disabled) return;
+      attachments.splice(Number(button.dataset.removeAttachment), 1);
+      renderAttachments();
+    };
+    renderAttachments();
+  }
+
+  function openPlanChat({ plan, row, task }) {
+    const id = plan.id;
+    const current = () => store.plans.find(item => item.id === id);
+    plan.slides ??= initialSlides(row, plan, task);
+    plan.turns ??= [];
+    plan.pendingFiles ??= [];
+    modal('继续修改 · ' + escape(row.name), `<div class="plan-chat">
+        <div class="chat-bar"><small>${escape(id)} · 模拟对话</small><div><button type="button" data-sources>查看生成依据</button> <button type="button" data-save-edition>下载 PPTX</button></div></div>
+        <div class="chat-log" role="log"></div>
+        <form class="chat-compose">
+          <div data-plan-attachments></div>
+          <textarea required maxlength="2000" rows="3" aria-label="修改要求" placeholder="告诉我你想如何修改这份企划案…"></textarea>
+          <div role="alert" class="collection-error"></div>
+          <input type="file" hidden multiple name="attachments" accept="${planFileTypes}">
+          <div class="chat-bar"><button type="button" data-upload title="单个文件最大 20 MB，每次合计最大 100 MB">＋ 上传附件</button><small>Shift + Enter 换行</small><button class="primary">发送</button></div>
+        </form></div>`);
+    const root = inside('.plan-chat');
+    const get = selector => root.querySelector(selector);
+    const input = get('textarea');
+    const log = get('.chat-log');
+    const form = get('form');
+    const pending = plan.pendingFiles;
+    bindAttachmentPicker(form, pending, get('[role=alert]'));
+    get('[data-upload]').onclick = () => form.elements.attachments.click();
+    input.value = plan.chatDraft || '';
+    input.oninput = () => { current().chatDraft = input.value; };
+    get('[data-sources]').onclick = () => showPlanBasis(row, current());
+    function renderChat() {
+      const { turns } = current();
+      log.innerHTML = '<div class="chat-reply"><strong>企划助手</strong><div>你想修改这份企划案的哪些内容？可以直接告诉我，也可以附上参考资料。</div></div>' +
+        turns.map(turn => `<div class="chat-user"><div>${escape(turn.request)}</div>${turn.attachments.map(item =>
+          `<small>${escape(item.name)}</small>`).join('')}</div><div class="chat-reply"><strong>企划助手</strong><div>${escape(turn.summary)}</div></div>`).join('');
+      log.scrollTop = log.scrollHeight;
+    }
+    get('[data-save-edition]').onclick = () => confirmPlanDownload(row, current());
+    input.onkeydown = event => {
+      if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (!root.inert) form.requestSubmit();
+      }
+    };
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const request = input.value.trim();
+      if (!request || root.inert) return;
+      const error = get('[role=alert]');
+      error.textContent = '';
+      root.inert = true;
+      get('.primary').textContent = '修改中…';
+      try {
+        const record = current();
+        const attachments = await Promise.all(pending.map(preparePlanAttachment));
+        for (const item of attachments) item.round = record.turns.length + 1;
+        const result = reviseSlides(record, request, record.selectedPage ?? 0, attachments);
+        const file = result.clarification ? null : await buildPlanPresentation(row, { ...record, slides: result.slides }, task);
+        if (!dialog.open || !root.isConnected) return;
+        const latest = current();
+        latest.turns.push({ at: timestamp(), request, attachments, summary: result.summary, instruction: result.instruction });
+        if (file) {
+          latest.slides = result.slides;
+          latest.selectedPage = result.index;
+          latest.file = file;
+        }
+        latest.pendingFiles = pending;
+        pending.length = 0;
+        get('[data-plan-attachments]').replaceChildren();
+        latest.chatDraft = input.value = '';
+        renderChat();
+        renderRows();
+      } catch (err) {
+        error.textContent = err.message;
+      } finally {
+        root.inert = false;
+        get('.primary').textContent = '发送';
+        if (dialog.open && root.isConnected) input.focus();
+      }
+    };
+    renderChat();
+    input.focus();
   }
   async function buildPlanPresentation(row, plan, task) {
     if (!window.PptxGenJS) throw Error('无法加载 PPT 导出组件，请刷新后重试。');
@@ -2827,34 +3297,21 @@ copy of the Program in return for a fee.
     presentation.lang = 'zh-CN';
     presentation.subject = templateOf(plan).name;
     const font = { fontFace: 'Microsoft YaHei', lang: 'zh-CN', margin: 0 };
+    const slides = plan.slides ?? initialSlides(row, plan, task);
     const cover = presentation.addSlide();
     const template = { ...samplePlanStyle, ...templateOf(plan).sample, ...templateOf(plan) };
     cover.background = { color: template.cover };
-    cover.addText('产品企划案', { ...font, x: .85, y: 1.12, w: 11.6, h: .5, fontSize: 25, color: template.accent, bold: true });
-    cover.addText(row.name, { ...font, x: .85, y: 1.82, w: 11.6, h: 1.55, fontSize: 44, bold: true, color: template.title, valign: 'top', fit: 'shrink' });
+    cover.addText(slides[0].body, { ...font, x: .85, y: 1.12, w: 11.6, h: .5, fontSize: 25, color: template.accent, bold: true });
+    cover.addText(slides[0].title, { ...font, x: .85, y: 1.82, w: 11.6, h: 1.55, fontSize: 44, bold: true, color: template.title, valign: 'top', fit: 'shrink' });
     cover.addText([
       `企划编号  ${plan.id}     ${row.asin ? 'ASIN  ' + row.asin : '关键词记录  ' + row.id}`,
       `采集任务  ${task.id} · V${plan.version}`,
       `生成人  ${plan.creator}     生成时间  ${displayTime(plan.at)}`
     ].join('\n'), { ...font, x: .86, y: 4.48, w: 11.5, h: 1.35, fontSize: 17, color: template.body, valign: 'top', fit: 'shrink' });
     cover.addText('示例草案', { ...font, x: .86, y: 6.48, w: 11.5, h: .35, fontSize: 13, color: template.body });
-    const currency = currencies[task.site];
-    if (plan.question) {
-      const paragraphs = plan.question.split(/\n+/).filter(Boolean);
-      const pages = paragraphs.flatMap(text => text.match(/[\s\S]{1,320}/g) || []);
-      pages.forEach((text, index) => {
-        const slide = presentation.addSlide();
-        slide.addText(pages.length > 1 ? `分析提问（${index + 1}/${pages.length}）` : '分析提问', { ...font, x:.85,y:.78,w:11.65,h:.65,fontSize:32,bold:true,color:'18243A' });
-        slide.addText(text, { ...font, x:.85,y:1.75,w:11.5,h:4.9,fontSize:20,fit:'shrink',valign:'top' });
-        if (!plan.dimensions.length && index === pages.length - 1) slide.addText('自定义提问待智能体处理。', { ...font,x:.85,y:6.8,w:11.5,h:.3,fontSize:14 });
-      });
-    }
-    for (const key of plan.dimensions) {
-      const section = chaptersFor(task)[key];
+    for (const {title, body: text} of slides.slice(1)) {
       const slide = presentation.addSlide();
-      slide.addText(section.label, { ...font, x: .85, y: .78, w: 11.65, h: .65, fontSize: 34, bold: true, color: '18243A' });
-      const missing = section.needs.filter(field => !present(plan.snapshot[field]));
-      const text = missing.length ? '待补充数据：' + missing.map(field => labelsFor(task)[field]).join('、') + '。待补充后进一步分析。' : section.describe(plan.snapshot, currency).replace(/\s+/g, ' ').trim();
+      slide.addText(title, { ...font, x: .85, y: .78, w: 11.65, h: .65, fontSize: 34, bold: true, color: '18243A', fit: 'shrink' });
       slide.addText(text, {
         ...font, x: .85, y: 1.75, w: 11.5, h: 4.7, fontSize: text.length > 300 ? 19 : 25,
         color: '263B54', breakLine: false, valign: 'top', fit: 'shrink'
@@ -2891,7 +3348,7 @@ copy of the Program in return for a fee.
       button.disabled = true;
       errorMessage.hidden = true;
       try {
-        const blob = await buildPlanPresentation(row, plan, scopedTask(row.task));
+        const blob = plan.file ?? await buildPlanPresentation(row, plan, scopedTask(row.task));
         if (!fileDownloadDialog.open || !button.isConnected) return;
         downloadFile(blob, `${row.name}-${plan.id}`, 'pptx', '产品企划案');
         fileDownloadDialog.close();
@@ -2923,26 +3380,27 @@ copy of the Program in return for a fee.
     return { name: file.name, size: file.size, type: file.type, file, text };
   }
 
-  function showPlan(rows) {
+  function showPlan(rows, original) {
     if (!rows.length) return;
     if (!currentCreator) throw Error('请使用有效账号生成企划。');
     const task = scopedTask(rows[0].task);
     const chapters = chaptersFor(task);
     const prompts = [...availablePrompts(task.department, planPromptModule).map(([key, item]) => ({ key, ...item })),
       { key: 'custom-question', name: '自定义提问', text: '' }];
+    if (original?.question) prompts.unshift({key: 'previous', name: '原提问', text: original.question});
     let activePrompt = prompts[0];
     const drafts = new Map(prompts.map(item => [item.key, item.text]));
     const expected = new Map(rows.map(row => [row.id, currentVersion(row)]));
-    modal('生成产品企划案', `<form id="collectionPlanForm">
+    modal(original ? '重新生成 · ' + escape(original.id) : '生成产品企划案', `<form id="collectionPlanForm">
       <label class="collection-plan-template">PPT 模板
         <select name="template" aria-label="PPT 模板" required>${options(Object.fromEntries(enabledTemplates().map(([key,item]) => [key,item.name])), '请选择 PPT 模板')}</select>
       </label>
       ${enabledTemplates().length ? '' : '<p>请先在企划案 PPT 模板配置中上传并启用模板。</p>'}
       <h3>确认来源任务</h3><div class="table-wrap collection-table"><table><thead><tr><th>${recordLabel(task)}</th><th>来源任务</th><th>引用版本</th></tr></thead><tbody>
-      ${rows.map(row => `<tr><td>${escape(row.name)}</td><td>${escape(scopedTask(row.task).name)}<small> · ${escape(row.task)}</small></td><td>V${expected.get(row.id)}</td></tr>`).join('')}</tbody></table></div>
+      ${rows.map(row => `<tr><td>${escape(row.name)}</td><td>${escape(scopedTask(row.task).name)}<small> · ${escape(row.task)}</small></td><td>V${original?.version ?? expected.get(row.id)}</td></tr>`).join('')}</tbody></table></div>
       <h3>补充附件</h3>
       <div class="collection-plan-attachments">
-        <label>上传附件 <input type="file" name="attachments" multiple accept=".jpg,.jpeg,.png,.gif,.webp,.bmp,.ppt,.pptx,.xls,.xlsx,.doc,.docx,.pdf,.txt"></label>
+        <label>上传附件 <input type="file" name="attachments" multiple accept="${planFileTypes}"></label>
         <small>单个文件最大 20 MB，总计最大 100 MB。</small>
         <div data-plan-attachments></div>
       </div>
@@ -2956,35 +3414,12 @@ copy of the Program in return for a fee.
       <output class="collection-error" role="alert"></output>
       <div class="collection-dialog-actions"><button class="primary" data-generate disabled>确认生成</button></div></form>`);
     const form = inside('#collectionPlanForm');
-    const attachments = [];
+    if (original) form.elements.template.value = original.template || 'standard';
+    const attachments = (original?.attachments || []).map(item => item.file);
     const fileInput = form.elements.attachments;
-    const attachmentList = form.querySelector('[data-plan-attachments]');
     const output = form.querySelector('output');
     let generating = false;
-    function renderAttachments() {
-      attachmentList.innerHTML = attachments.map((file, index) => `<div class="collection-attachment-row"><span>${escape(file.name)}</span><small>${(file.size / 1024).toFixed(1)} KB</small><button type="button" data-remove-attachment="${index}">删除</button></div>`).join('') || '<small>尚未添加附件</small>';
-    }
-    fileInput.onchange = () => {
-      output.textContent = '';
-      const accepted = /\.(jpe?g|png|gif|webp|bmp|pptx?|xlsx?|docx?|pdf|txt)$/i;
-      for (const file of fileInput.files) {
-        if (!accepted.test(file.name) || !file.size || file.size > 20 * 1024 * 1024 ||
-            attachments.reduce((sum, item) => sum + item.size, 0) + file.size > 100 * 1024 * 1024) {
-          output.textContent = '部分附件格式或大小不符合要求，请检查后重新选择。';
-          continue;
-        }
-        if (!attachments.some(item => item.name === file.name && item.size === file.size && item.lastModified === file.lastModified)) attachments.push(file);
-      }
-      fileInput.value = '';
-      renderAttachments();
-    };
-    attachmentList.onclick = event => {
-      const button = event.target.closest('[data-remove-attachment]');
-      if (!button || generating) return;
-      attachments.splice(Number(button.dataset.removeAttachment), 1);
-      renderAttachments();
-    };
-    renderAttachments();
+    bindAttachmentPicker(form, attachments, output);
     const input = form.elements.question;
     const tabs = [...form.querySelectorAll('[data-preset-question]')];
     const validate = () => { inside('[data-generate]').disabled = generating || !form.elements.template.value || !input.value.trim(); };
@@ -3049,14 +3484,23 @@ copy of the Program in return for a fee.
       for (const [index, row] of fresh.entries()) {
         next.plans.push({
           id: 'QH-' + String(previousCount + index + 1).padStart(4, '0'), row: row.id,
-          version: currentVersion(row), at, creator, template, templateSnapshot: {...planTemplates[template]}, question, dimensions, snapshot: valuesFor(row), attachments: analysisAttachments
+          version: original?.version ?? currentVersion(row), at, creator, template,
+          templateSnapshot: {...planTemplates[template]}, question, dimensions,
+          snapshot: original?.snapshot ?? valuesFor(row), attachments: analysisAttachments
         });
       }
       commit(next);
+      next.plans.slice(-fresh.length).forEach(queuePlan);
       checked.clear();
       dialog.close();
-      renderRows();
-      notify(`已生成 ${fresh.length} 份示例企划草案。可在企划案列表查看和下载。`);
+      if (route === planPage) {
+        renderPlanShell();
+        filtersChanged();
+      } else {
+        renderRows();
+        notify(`已提交 ${fresh.length} 份企划案。 `);
+        find('#collectionStatus').insertAdjacentHTML('beforeend', '<a class="drill-link" href="#collection-plans">查看生成进度</a>');
+      }
       } catch (error) {
         output.textContent = '生成失败：' + error.message;
       } finally {
@@ -3179,6 +3623,28 @@ copy of the Program in return for a fee.
           if (!item) break;
           item.enabled = item.enabled === false;
           renderRows(); notify(item.enabled ? '模板已启用。' : '模板已停用。'); break;
+        }
+        case 'chat-plan': {
+          const record = planRecords().find(({plan}) => plan.id === button.dataset.id && plan.status === 'done');
+          if (record) openPlanChat(record);
+          break;
+        }
+        case 'progress':
+        case 'cancel-plan':
+        case 'regenerate': {
+          const record = planRecords().find(({plan}) => plan.id === button.dataset.id);
+          if (!record) break;
+          const {plan, row} = record;
+          const action = button.dataset.action;
+          if (action === 'progress') {
+            modal('生成进度 · ' + escape(plan.id), `<h3>${escape(row.name)}</h3><div data-progress-id="${escape(plan.id)}">${progressBody(plan)}</div>`);
+          } else if (action === 'cancel-plan' && ['queued','running'].includes(plan.status)) {
+            if (confirm('确定取消 ' + plan.id + ' 的生成任务？取消后可通过重新生成创建新任务。')) plan.status = 'cancelled';
+          } else if (action === 'regenerate' && canRegenerate(plan)) {
+            showPlan([row], plan);
+          }
+          renderRows();
+          break;
         }
         case 'plan-basis': {
           const record = planRecords().find(({ plan }) => plan.id === button.dataset.id);
